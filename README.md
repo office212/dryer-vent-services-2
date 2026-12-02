@@ -1,6 +1,6 @@
 <p align="center">
   <a href="https://www.dryer-ventservices.com">
-    <img src="logo.webp" alt="Dryer Vent Services logo" width="240">
+    <img src=".github/readme/hero.webp" alt="Dryer Vent Services: Cleaning, Repairs, Installations. The homepage of dryer-ventservices.com shown on a desktop browser and a phone." width="100%">
   </a>
 </p>
 
@@ -12,13 +12,10 @@
 </p>
 
 <p align="center">
-  <a href="https://www.dryer-ventservices.com"><b>Live site</b></a>
-  &nbsp;·&nbsp;
-  <a href="https://www.dryer-ventservices.com/booking/"><b>Book online</b></a>
-  &nbsp;·&nbsp;
-  <a href="tel:+13472449382"><b>347-244-9382</b></a>
-  &nbsp;·&nbsp;
-  <a href="mailto:office@dryer-ventservices.com"><b>office@dryer-ventservices.com</b></a>
+  <a href="https://www.dryer-ventservices.com"><img src="https://img.shields.io/badge/Live_site-dryer--ventservices.com-1B365D?style=for-the-badge" alt="Live site: dryer-ventservices.com"></a>
+  <a href="https://www.dryer-ventservices.com/booking/"><img src="https://img.shields.io/badge/Book_online-%E2%86%92-C2570B?style=for-the-badge" alt="Book online"></a>
+  <a href="tel:+13472449382"><img src="https://img.shields.io/badge/Call-347--244--9382-1B365D?style=for-the-badge" alt="Call 347-244-9382"></a>
+  <a href="mailto:office@dryer-ventservices.com"><img src="https://img.shields.io/badge/Email-office%40dryer--ventservices.com-5D574D?style=for-the-badge" alt="Email office@dryer-ventservices.com"></a>
 </p>
 
 <p align="center">
@@ -26,23 +23,30 @@
   <a href="https://github.com/office212/dryer-vent-services-2/actions/workflows/update-google-numbers.yml"><img src="https://github.com/office212/dryer-vent-services-2/actions/workflows/update-google-numbers.yml/badge.svg" alt="Google rating update"></a>
 </p>
 
----
+<br>
 
-This repository is the complete source of **[dryer-ventservices.com](https://www.dryer-ventservices.com)**: a static website of plain HTML, CSS and JavaScript, published by GitHub Pages. There is no build step, no framework and no server code. **Whatever is on `main` is what visitors see.**
+> This repository is the complete source of **[dryer-ventservices.com](https://www.dryer-ventservices.com)**: a static website of plain HTML, CSS and JavaScript, published by GitHub Pages. There is no build step, no framework and no server code. **Whatever is on `main` is what visitors see.**
 
-## Contents
+<p align="center">
+  <a href="#at-a-glance"><b>At a glance</b></a> &nbsp;·&nbsp;
+  <a href="#the-business"><b>The business</b></a> &nbsp;·&nbsp;
+  <a href="#pages"><b>Pages</b></a> &nbsp;·&nbsp;
+  <a href="#how-the-site-is-built"><b>How it is built</b></a> &nbsp;·&nbsp;
+  <a href="#design-system"><b>Design system</b></a> &nbsp;·&nbsp;
+  <a href="#images"><b>Images</b></a>
+  <br>
+  <a href="#booking-and-contact"><b>Booking and contact</b></a> &nbsp;·&nbsp;
+  <a href="#automations"><b>Automations</b></a> &nbsp;·&nbsp;
+  <a href="#analytics-and-search"><b>Analytics and search</b></a> &nbsp;·&nbsp;
+  <a href="#making-a-change-safely"><b>Making a change safely</b></a> &nbsp;·&nbsp;
+  <a href="#keeping-this-readme-accurate"><b>Keeping this README accurate</b></a>
+</p>
 
-- [At a glance](#at-a-glance)
-- [The business](#the-business)
-- [Pages](#pages)
-- [How the site is built](#how-the-site-is-built)
-- [Design system](#design-system)
-- [Images](#images)
-- [Booking and contact](#booking-and-contact)
-- [Automations](#automations)
-- [Analytics and search](#analytics-and-search)
-- [Making a change safely](#making-a-change-safely)
-- [Keeping this README accurate](#keeping-this-readme-accurate)
+<br>
+
+<p align="center">
+  <img src=".github/readme/screens.webp" alt="Four phone screens from the site: the homepage, the gallery with its before and after slider, an article, and the booking page." width="100%">
+</p>
 
 ## At a glance
 
@@ -55,6 +59,16 @@ This repository is the complete source of **[dryer-ventservices.com](https://www
 | **Booking** | Housecall Pro |
 | **Analytics** | Google Analytics 4, `G-X77CVTW1CD` |
 | **Publishing** | Merge into `main` → live within a few minutes |
+
+<table>
+  <tr>
+    <td align="center" width="20%"><h3>58</h3><sub>live pages</sub></td>
+    <td align="center" width="20%"><h3>6</h3><sub>services</sub></td>
+    <td align="center" width="20%"><h3>12</h3><sub>service areas</sub></td>
+    <td align="center" width="20%"><h3>28</h3><sub>articles</sub></td>
+    <td align="center" width="20%"><h3>0</h3><sub>build steps</sub></td>
+  </tr>
+</table>
 
 ## The business
 
@@ -72,6 +86,10 @@ It is a **service-area business**: customers are served at their homes, and ther
 | **Inspection** | Condition and airflow of an existing vent, to decide between cleaning, repair or replacement. | [`/services/inspection/`](services/inspection/index.html) |
 | **Bird nest removal** | Nesting material cleared out of the vent so the dryer can exhaust again. | [`/services/bird-nest/`](services/bird-nest/index.html) |
 | **Bird guard installation** | A guard over the exterior opening that keeps birds out while letting air through. | [`/services/bird-guard/`](services/bird-guard/index.html) |
+
+<p align="center">
+  <img src=".github/readme/before-after.webp" alt="Three before and after pairs from the site's slider: a vent packed with lint next to the same vent cleaned, a clogged exterior vent cover next to a clear one, and a blocked duct next to a clean one." width="100%">
+</p>
 
 ### Hours
 
@@ -178,10 +196,14 @@ A warm, light, editorial look: ivory backgrounds, deep navy headings and a singl
 
 ### Colors
 
+<p align="center">
+  <img src=".github/readme/palette.webp" alt="The six main colors: navy, orange, ivory, cream, hairline and warm grey." width="100%">
+</p>
+
 | Role | Hex | Used for |
 | --- | --- | --- |
 | **Navy** | `#1B365D` | Headings, brand name, links, page titles |
-| **Orange** | `#F47C20` | Buttons, calls to action, small labels, accents |
+| **Orange** | `#C2570B` | Buttons, calls to action, small labels, accents. Darkens to `#9A4B00` on hover. |
 | **Ivory** | `#FAF7F1` | Page heroes and page backgrounds |
 | **Cream** | `#FDF8F0` | Header, mobile menu, soft section backgrounds |
 | **White** | `#FFFFFF` | Cards and panels |
@@ -189,9 +211,13 @@ A warm, light, editorial look: ivory backgrounds, deep navy headings and a singl
 | **Warm grey** | `#5D574D` | Hero subtitles and body copy on ivory |
 | **Active link** | `#F7F9FC` | Light box behind the current page in the desktop menu |
 
-The footer is a light cream gradient with a 4px orange line along its top.
+The footer is a light cream gradient with a 4px orange line along its top. On the gallery's deep navy *Before and After* section, the small label uses a brighter orange (`#F47C20`) so it stays readable on the dark background.
 
 ### Fonts
+
+<p align="center">
+  <img src=".github/readme/type.webp" alt="Type specimen: Playfair Display for titles, Inter for body text, Manrope for small uppercase labels." width="100%">
+</p>
 
 | Font | Role |
 | --- | --- |
@@ -302,6 +328,8 @@ Where to make common changes:
 ## Keeping this README accurate
 
 This README describes the site as it is. When a phone number, email, opening hour, service, area, page, color, font, shared file or tracking ID changes, update the matching section **in the same pull request**, so the repository and the live site never drift apart.
+
+The pictures in this README are made from the site itself. After a visible change to the homepage, gallery, booking page, colors or fonts, rebuild them with `node .github/readme/build.js` (it needs [Playwright](https://playwright.dev)) and commit the new files from [`.github/readme/`](.github/readme).
 
 <br>
 
