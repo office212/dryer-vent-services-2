@@ -476,8 +476,10 @@ This README describes the site as it is. When a phone number, email, opening hou
 
 The pictures in this README are made from the site itself and live in [`.github/readme/`](.github/readme). There are two kinds:
 
-- **Composed graphics** (`before-after.webp`, `palette.webp`, `type.webp`, plus `hero.webp` and `screens.webp`, which this README no longer shows). Rebuild them with `node .github/readme/build.js` (it needs [Playwright](https://playwright.dev)) and commit the new files.
-- **Plain screenshots** (`shot-*.webp`). These are unedited captures of the local pages at twice the pixel density, saved as WebP. The build script does not make them, so retake them by hand after a visible change:
+- **Composed graphics** (`before-after.webp`, `palette.webp`, `type.webp`, plus `hero.webp` and `screens.webp`, which this README no longer shows).
+- **Plain screenshots** (`shot-*.webp`). These are unedited captures of the local pages at twice the pixel density, saved as WebP.
+
+After a visible change, rebuild both kinds with `node .github/readme/build.js` (it needs [Playwright](https://playwright.dev)) and commit the new files. The screenshots it takes are listed in `PLAIN` at the top of the script:
 
 | File | Page | Viewport | Position |
 | --- | --- | --- | --- |

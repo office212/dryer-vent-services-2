@@ -5,8 +5,10 @@
 // It opens the local pages in headless Chromium, takes fresh screenshots,
 // lays them out with the site's own fonts and colors, and writes
 // hero.webp, screens.webp, before-after.webp, palette.webp and type.webp.
-// Run it after a visible change to the homepage, gallery, booking page,
-// the "burning smell" article, the colors or the fonts.
+// It also writes the plain, unedited screenshots the README shows
+// (shot-*.webp). Run it after a visible change to the homepage, gallery,
+// booking page, inspection page, service areas page, the "burning smell"
+// article, the colors or the fonts.
 const { chromium } = require('playwright');
 const fs = require('fs');
 const path = require('path');
@@ -31,12 +33,27 @@ const CARDS = [
   ['palette', 'palette.webp', 0.92],
   ['type', 'type.webp', 0.92],
 ];
+// Plain screenshots, saved as they are: output file, path, viewport width
+// and height, heading to scroll to (null = top of the page), space kept
+// above that heading, output width in pixels, WebP quality.
+const PLAIN = [
+  ['shot-home.webp', '/', 1280, 760, null, 0, 2200, 0.82],
+  ['shot-booking.webp', '/booking/', 1280, 760, null, 0, 1800, 0.82],
+  ['shot-included.webp', '/booking/', 1280, 470, 'Included', 150, 1800, 0.84],
+  ['shot-airflow-test.webp', '/services/inspection/', 1280, 505, 'How We Test Your System', 120, 1800, 0.84],
+  ['shot-areas.webp', '/areas/', 1280, 675, 'New York Service Zones', 130, 1800, 0.8],
+  ['shot-phone-home.webp', '/', 390, 844, null, 0, 640, 0.82],
+  ['shot-phone-gallery.webp', '/gallery/', 390, 844, 'Before', 150, 640, 0.82],
+  ['shot-phone-article.webp', '/articles/burning-smell/', 390, 844, null, 0, 640, 0.82],
+  ['shot-phone-booking.webp', '/booking/', 390, 844, null, 0, 640, 0.82],
+];
 
 // Answer requests for the live domain from the working tree, so the
 // graphics always show the checked-out version of the site.
 async function serveLocal(context, layout) {
   await context.route(ORIGIN + '/**', (route) => {
     const rel = decodeURIComponent(new URL(route.request().url()).pathname);
+    if (rel === '/__blank__') return route.fulfill({ status: 200, contentType: 'text/html', body: '<!doctype html><title>blank</title>' });
     if (rel === '/__readme__') return route.fulfill({ status: 200, contentType: 'text/html', body: layout() });
     let file = path.join(ROOT, rel);
     if (fs.existsSync(file) && fs.statSync(file).isDirectory()) file = path.join(file, 'index.html');
@@ -81,6 +98,45 @@ async function serveLocal(context, layout) {
     }, ['data:image/png;base64,' + png.toString('base64'), quality]);
     fs.writeFileSync(path.join(__dirname, file), Buffer.from(webp, 'base64'));
     console.log('wrote', file);
+  }
+  await context.close();
+
+  for (const [file, url, width, height, heading, above, outWidth, quality] of PLAIN) {
+    const ctx = await browser.newContext({ viewport: { width, height }, deviceScaleFactor: 2, isMobile: width < 500, hasTouch: width < 500 });
+    await serveLocal(ctx);
+    const shotPage = await ctx.newPage();
+    await shotPage.goto(ORIGIN + url, { waitUntil: 'load' });
+    await shotPage.evaluate(() => document.fonts.ready);
+    await shotPage.waitForTimeout(1200);
+    if (heading) {
+      const found = await shotPage.evaluate(([text, gap]) => {
+        const el = [...document.querySelectorAll('h1,h2,h3')].find((h) => h.textContent.replace(/\s+/g, ' ').includes(text));
+        if (!el) return false;
+        window.scrollTo(0, el.getBoundingClientRect().top + window.scrollY - gap);
+        return true;
+      }, [heading, above]);
+      if (!found) throw new Error(`${file}: no heading containing "${heading}" on ${url}`);
+      await shotPage.waitForTimeout(1500);
+    }
+    const png = await shotPage.screenshot();
+    // The canvas has to live on a page of the site's own origin, so the
+    // screenshot is scaled and encoded on a blank page of that origin.
+    await shotPage.goto(ORIGIN + '/__blank__');
+    const webp = await shotPage.evaluate(async ([src, w, q]) => {
+      const img = new Image();
+      img.src = src;
+      await img.decode();
+      const canvas = document.createElement('canvas');
+      canvas.width = w;
+      canvas.height = Math.round(img.naturalHeight * w / img.naturalWidth);
+      const g = canvas.getContext('2d');
+      g.imageSmoothingQuality = 'high';
+      g.drawImage(img, 0, 0, canvas.width, canvas.height);
+      return canvas.toDataURL('image/webp', q).split(',')[1];
+    }, ['data:image/png;base64,' + png.toString('base64'), outWidth, quality]);
+    fs.writeFileSync(path.join(__dirname, file), Buffer.from(webp, 'base64'));
+    console.log('wrote', file);
+    await ctx.close();
   }
   await browser.close();
 })();
