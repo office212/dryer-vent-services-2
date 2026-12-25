@@ -14,11 +14,11 @@
 </p>
 
 <p align="center">
-  <a href="https://www.dryer-ventservices.com/booking/"><img src="https://img.shields.io/badge/Book_a_visit_online-%E2%86%92-C2570B?style=for-the-badge" alt="Book a visit online" height="38"></a>
+  <a href="https://www.dryer-ventservices.com/booking/"><img src="https://img.shields.io/badge/Book_a_visit_online_%E2%86%92-C2570B?style=for-the-badge" alt="Book a visit online" height="38"></a>
 </p>
 
 <p align="center">
-  or call <a href="tel:+13472449382"><b>347-244-9382</b></a>
+  or call <b>347-244-9382</b>
   &nbsp;·&nbsp; <a href="https://www.dryer-ventservices.com">visit the live site</a>
   &nbsp;·&nbsp; <a href="#behind-the-site">read how the site is built</a>
 </p>
@@ -505,7 +505,7 @@ No contribution process for outside contributors is documented. The site is main
 </p>
 
 <p align="center">
-  <a href="https://www.dryer-ventservices.com/booking/"><img src="https://img.shields.io/badge/Book_a_visit_online-%E2%86%92-C2570B?style=for-the-badge" alt="Book a visit online" height="38"></a>
+  <a href="https://www.dryer-ventservices.com/booking/"><img src="https://img.shields.io/badge/Book_a_visit_online_%E2%86%92-C2570B?style=for-the-badge" alt="Book a visit online" height="38"></a>
 </p>
 
 <p align="center">
