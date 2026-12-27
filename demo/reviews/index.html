@@ -6,80 +6,65 @@
 <title>Demo: Dryer Vent Cleaning Reviews | NY &amp; NJ</title>
 <meta name="description" content="Read customer reviews for Dryer Vent Services—trusted, honest and thorough dryer vent cleaning and repairs across Staten Island, NYC and New Jersey.">
 <meta name="robots" content="noindex, nofollow">
-<meta name="theme-color" content="#07090d">
+<meta name="theme-color" content="#f3f4f1">
 <link rel="icon" href="/favicon.ico">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800;900&family=Hanken+Grotesk:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap">
 <link rel="stylesheet" href="/demo/site.css">
+<script>try{var t=localStorage.getItem('dvs-theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
 </head>
 <body class="pg-reviews">
 <a class="sr" href="#main">Skip to content</a>
-<canvas class="air" id="air" aria-hidden="true"></canvas><div class="air-veil" aria-hidden="true"></div>
 <header class="top">
-  <div class="top-in">
-    <a class="brand" href="/demo/" aria-label="Dryer Vent Services, home"><svg class="brand-mark" viewBox="0 0 40 40" fill="none" aria-hidden="true"><circle cx="20" cy="20" r="18.5" stroke="currentColor" stroke-width="2"/><path d="M8 15c6-3 10 3 16 0s6-2 8-1M8 21c6-3 10 3 16 0s6-2 8-1M8 27c6-3 10 3 16 0s6-2 8-1" stroke="#ff5b1f" stroke-width="2.2" stroke-linecap="round"/></svg><span class="brand-name">Dryer Vent<br><span>Services</span></span></a>
-    <nav class="top-nav" aria-label="Main"><a href="/demo/services/">Services</a><a href="/demo/areas/">Areas</a><a href="/demo/articles/">Articles</a><a href="/demo/reviews/" aria-current="page">Reviews</a><a href="/demo/about/">About</a></nav>
-    <a class="link phone" href="tel:+13472449382">347-244-9382</a>
-    <a class="btn small" href="/demo/booking/">Book<svg class="arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16M13 5l7 7-7 7"/></svg></a>
-    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu"><span class="bars" aria-hidden="true"></span><span class="menu-btn-label">Menu</span></button>
+  <div class="wrap top-in">
+    <a class="brand" href="/demo/" aria-label="Dryer Vent Services, home"><img src="/logo.webp" alt="Dryer Vent Services" width="600" height="351"></a>
+    <nav class="top-nav" id="nav" aria-label="Main"><a href="/demo/services/">Services</a><a href="/demo/areas/">Service Areas</a><a href="/demo/gallery/">Gallery</a><a href="/demo/reviews/" aria-current="page">Reviews</a><a href="/demo/articles/">Articles</a><a href="/demo/about/">About</a><a href="/demo/faq/">FAQ</a><a href="/demo/contact/">Contact</a></nav>
+    <a class="top-tel" href="tel:+13472449382">347-244-9382</a>
+    <a class="btn small" href="/demo/booking/">Book<svg class="arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a>
+    <button class="theme-btn" type="button" aria-pressed="false" aria-label="Dark theme"><i aria-hidden="true"></i><span>Dark</span></button>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
   </div>
 </header>
-<div class="menu" id="menu">
-  <div class="menu-in">
-    <nav aria-label="All pages"><ul class="menu-list"><li><a href="/demo/">Home</a></li><li><a href="/demo/services/">Services</a></li><li><a href="/demo/areas/">Service Areas</a></li><li><a href="/demo/gallery/">Gallery</a></li><li><a href="/demo/reviews/" aria-current="page">Reviews</a></li><li><a href="/demo/articles/">Articles</a></li><li><a href="/demo/about/">About</a></li><li><a href="/demo/faq/">FAQ</a></li><li><a href="/demo/contact/">Contact</a></li></ul></nav>
-    <div class="menu-side">
-      <div><h3>Call</h3><a class="big-phone" href="tel:+13472449382">347-244-9382</a></div>
-      <div><h3>Write</h3><ul><li><a class="link" href="mailto:office@dryer-ventservices.com">office@dryer-ventservices.com</a></li><li><a class="link" href="https://wa.me/13472449382" target="_blank" rel="noopener">WhatsApp Business</a></li></ul></div>
-      <div><a class="btn" href="/demo/booking/">Book Online Now<svg class="arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16M13 5l7 7-7 7"/></svg></a></div>
-    </div>
-  </div>
-</div>
 <main id="main">
 <section class="ph">
-  <div class="wrap ph-grid">
-    <div class="ph-text">
-      <nav class="crumbs" aria-label="Breadcrumb"><a href="/demo/">Home</a><span aria-hidden="true">/</span><span>Reviews</span></nav>
-      <h1 class="d2" data-split>Reviews</h1>
-      <p class="lead">What our customers say about Dryer Vent Services.</p>
-      <div class="actions"><a class="btn" href="/demo/booking/">Book Now<svg class="arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16M13 5l7 7-7 7"/></svg></a><a class="link phone" href="tel:+13472449382">Call 347-244-9382</a></div>
+  <div class="wrap">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="/demo/">Home</a><i aria-hidden="true">/</i><span aria-current="page">Reviews</span></nav>
+    <div class="ph-grid">
+      <div class="ph-text">
+        <h1 class="h1">Reviews</h1>
+        <p class="lead">What our customers say about Dryer Vent Services.</p>
+        <div class="actions"><a class="btn" href="/demo/booking/">Book Now<svg class="arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a><a class="tel" href="tel:+13472449382">Call 347-244-9382</a></div>
+      </div>
+      
     </div>
-    
   </div>
 </section>
-<section class="sec-tight"><div class="wrap"><div class="nums" data-reveal><div class="num"><b data-count>5.0</b><span>Google rating</span></div><div class="num"><b data-count>103</b><span>Google reviews</span></div><div class="num"><b data-count>2,000+</b><span>Happy Customers</span></div><div class="num"><b data-count>2020</b><span>Serving NY &amp; NJ since</span></div></div></div></section>
-<section class="sec-tight">
-  <div class="wrap"><div class="sec-head split"><h2 class="d2" data-split>What Your Neighbors Say</h2><p class="lead" data-reveal>Real reviews from Google.</p></div></div>
-  <div data-reveal><div class="rail" tabindex="0" role="region" aria-label="Customer reviews, scroll sideways"><figure class="quote panel"><div><div class="stars" aria-label="5 out of 5 stars">★★★★★</div><blockquote style="margin-top:16px">“Fast, professional, and thorough. They cleared out lint from my dryer vent and the difference is huge. Dryer runs faster, less heat in the laundry room, and I feel safer knowing the fire risk is gone. Booking was easy and the tech was on time. Highly recommend!”</blockquote></div>
-<footer><b>Jacob Friedman</b><span>5 months ago</span></footer></figure><figure class="quote panel"><div><div class="stars" aria-label="5 out of 5 stars">★★★★★</div><blockquote style="margin-top:16px">“Chanoch did a great job cleaning my dryer vents at home. Showed up on time, took the time to fully clear the line out, and left the area cleaner than he found it. Polite, professional, and clearly knows what he&#x27;s doing - dryer runs noticeably better now and cycles are way faster. Easy to recommend if you need this done right.”</blockquote></div>
-<footer><b>Y. C.</b><span>5 months ago</span></footer></figure><figure class="quote panel"><div><div class="stars" aria-label="5 out of 5 stars">★★★★★</div><blockquote style="margin-top:16px">“Chanoch was super kind and easy to work with! Walked me through everything on the phone and then came to follow up and take care of our vent. When it needed more work than I thought, he was happy to come back the next day to finish the job! I highly recommend working with him!”</blockquote></div>
-<footer><b>Andrew Muschel</b><span>11 months ago</span></footer></figure><figure class="quote panel"><div><div class="stars" aria-label="5 out of 5 stars">★★★★★</div><blockquote style="margin-top:16px">“Chanoch was very professional and walked me through what was stopping my dryer from working properly. He even showed me some burnt lint. He did a wonderful job and I highly recommend.”</blockquote></div>
-<footer><b>Regina Iannizzotto</b><span>6 months ago</span></footer></figure><figure class="quote panel"><div><div class="stars" aria-label="5 out of 5 stars">★★★★★</div><blockquote style="margin-top:16px">“Very fast and efficient. Very easy to work with. Very nice and knowledgeable service technicians. Very thorough work. Great customer service across the board. Highly recommended.”</blockquote></div>
-<footer><b>Yitzy Grun</b><span>4 months ago</span></footer></figure><figure class="quote panel"><div><div class="stars" aria-label="5 out of 5 stars">★★★★★</div><blockquote style="margin-top:16px">“Amazing service at a great price! Everything was cleaned perfectly. Dryer is working great!! Wonderful experience!!”</blockquote></div>
-<footer><b>jacob kasirer</b><span>3 months ago</span></footer></figure><figure class="quote panel"><div><div class="stars" aria-label="5 out of 5 stars">★★★★★</div><blockquote style="margin-top:16px">“This service was amazing and professional in every way , he was timely he did it quickly and educated me on how to keep the lint from backing up”</blockquote></div>
-<footer><b>Chana Mirsky</b><span>4 months ago</span></footer></figure><figure class="quote panel"><div><div class="stars" aria-label="5 out of 5 stars">★★★★★</div><blockquote style="margin-top:16px">“Prompt and on time - easy to book. Excellent service and very knowledgeable and helpful. Cleaned out and fixed the vent.”</blockquote></div>
-<footer><b>Hindy Garfinkel</b><span>6 months ago</span></footer></figure><figure class="quote panel"><div><div class="stars" aria-label="5 out of 5 stars">★★★★★</div><blockquote style="margin-top:16px">“I was very impressed with the way the visit went. I was kept informed about what was needed and given advice that was helpful. I would happily recommend your service.”</blockquote></div>
-<footer><b>Rebecca Berlin</b><span>4 months ago</span></footer></figure><figure class="quote panel"><div><div class="stars" aria-label="5 out of 5 stars">★★★★★</div><blockquote style="margin-top:16px">“The guy came on time. Did the service properly. He also was friendly and kind. I would recommend him to my friends.”</blockquote></div>
-<footer><b>Shoulamit Schwartz</b><span>4 months ago</span></footer></figure></div></div>
-</section>
-<section class="sec">
-  <div class="wrap"><h2 class="d2" data-split>Live Google Reviews</h2>
-    <div class="panel" style="margin-top:clamp(28px,4vw,60px);overflow:hidden;min-height:200px;display:grid;place-items:center;background:#fff" data-reveal><iframe data-src="https://client.housecallpro.com/reviews/widget/93a75d59-cc4b-477a-9c90-d0a5905fd2fa" title="Customer Reviews" height="1000" loading="lazy" style="width:100%;border:0"></iframe></div>
+<section class="sec first"><div class="wrap" data-reveal><dl class="nums"><div><dt>Google rating</dt><dd>5.0</dd></div><div><dt>Google reviews</dt><dd>103</dd></div><div><dt>Happy Customers</dt><dd>2,000+</dd></div><div><dt>Serving NY &amp; NJ since</dt><dd>2020</dd></div></dl></div></section>
+<section class="sec tint"><div class="wrap">
+  <div class="head"><h2 class="h2">What Your Neighbors Say</h2><p class="lead">Real reviews from Google.</p></div>
+  <div data-reveal><div class="quotes"><figure class="quote"><blockquote>“Fast, professional, and thorough. They cleared out lint from my dryer vent and the difference is huge. Dryer runs faster, less heat in the laundry room, and I feel safer knowing the fire risk is gone. Booking was easy and the tech was on time. Highly recommend!”</blockquote><figcaption><b>Jacob Friedman</b><span>5 months ago · Google · <span class="stars" aria-label="5 out of 5 stars">★★★★★</span></span></figcaption></figure><figure class="quote"><blockquote>“Chanoch did a great job cleaning my dryer vents at home. Showed up on time, took the time to fully clear the line out, and left the area cleaner than he found it. Polite, professional, and clearly knows what he&#x27;s doing - dryer runs noticeably better now and cycles are way faster. Easy to recommend if you need this done right.”</blockquote><figcaption><b>Y. C.</b><span>5 months ago · Google · <span class="stars" aria-label="5 out of 5 stars">★★★★★</span></span></figcaption></figure><figure class="quote"><blockquote>“Chanoch was super kind and easy to work with! Walked me through everything on the phone and then came to follow up and take care of our vent. When it needed more work than I thought, he was happy to come back the next day to finish the job! I highly recommend working with him!”</blockquote><figcaption><b>Andrew Muschel</b><span>11 months ago · Google · <span class="stars" aria-label="5 out of 5 stars">★★★★★</span></span></figcaption></figure><figure class="quote"><blockquote>“Chanoch was very professional and walked me through what was stopping my dryer from working properly. He even showed me some burnt lint. He did a wonderful job and I highly recommend.”</blockquote><figcaption><b>Regina Iannizzotto</b><span>6 months ago · Google · <span class="stars" aria-label="5 out of 5 stars">★★★★★</span></span></figcaption></figure><figure class="quote"><blockquote>“Very fast and efficient. Very easy to work with. Very nice and knowledgeable service technicians. Very thorough work. Great customer service across the board. Highly recommended.”</blockquote><figcaption><b>Yitzy Grun</b><span>4 months ago · Google · <span class="stars" aria-label="5 out of 5 stars">★★★★★</span></span></figcaption></figure><figure class="quote"><blockquote>“Amazing service at a great price! Everything was cleaned perfectly. Dryer is working great!! Wonderful experience!!”</blockquote><figcaption><b>jacob kasirer</b><span>3 months ago · Google · <span class="stars" aria-label="5 out of 5 stars">★★★★★</span></span></figcaption></figure><figure class="quote"><blockquote>“This service was amazing and professional in every way , he was timely he did it quickly and educated me on how to keep the lint from backing up”</blockquote><figcaption><b>Chana Mirsky</b><span>4 months ago · Google · <span class="stars" aria-label="5 out of 5 stars">★★★★★</span></span></figcaption></figure><figure class="quote"><blockquote>“Prompt and on time - easy to book. Excellent service and very knowledgeable and helpful. Cleaned out and fixed the vent.”</blockquote><figcaption><b>Hindy Garfinkel</b><span>6 months ago · Google · <span class="stars" aria-label="5 out of 5 stars">★★★★★</span></span></figcaption></figure><figure class="quote"><blockquote>“I was very impressed with the way the visit went. I was kept informed about what was needed and given advice that was helpful. I would happily recommend your service.”</blockquote><figcaption><b>Rebecca Berlin</b><span>4 months ago · Google · <span class="stars" aria-label="5 out of 5 stars">★★★★★</span></span></figcaption></figure><figure class="quote"><blockquote>“The guy came on time. Did the service properly. He also was friendly and kind. I would recommend him to my friends.”</blockquote><figcaption><b>Shoulamit Schwartz</b><span>4 months ago · Google · <span class="stars" aria-label="5 out of 5 stars">★★★★★</span></span></figcaption></figure></div></div>
+</div></section>
+<section class="sec "><div class="wrap">
+  <div class="head"><h2 class="h2">Live Google Reviews</h2></div>
+  <div data-reveal><div class="embed"><iframe data-src="https://client.housecallpro.com/reviews/widget/93a75d59-cc4b-477a-9c90-d0a5905fd2fa" title="Customer Reviews" height="1000" loading="lazy"></iframe></div></div>
+</div></section>
+<section class="closing">
+  <canvas class="flow" data-flow aria-hidden="true"></canvas>
+  <div class="wrap closing-in">
+    <div><h2 class="h1">Love our work?</h2><p class="lead">Click below to rate Dryer Vent Services on Google and share your experience with others.</p></div>
+    <div class="closing-act"><a class="btn light" href="https://g.page/r/CSb74Pe3W9RVEBE/review" target="_blank" rel="noopener">Rate us on Google<svg class="arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a><a class="tel" href="tel:+13472449382">Call 347-244-9382</a><a class="tel" href="https://wa.me/13472449382" target="_blank" rel="noopener">Chat on WhatsApp</a></div>
   </div>
 </section>
-<section class="closing"><div class="wrap"><h2 class="d2" data-split>Love our work?</h2><p class="lead" style="margin-top:24px" data-reveal>Click below to rate Dryer Vent Services on Google and share your experience with others.</p>
-<div class="closing-row" data-reveal><a class="btn big" href="https://g.page/r/CSb74Pe3W9RVEBE/review" target="_blank" rel="noopener">Rate us on Google<svg class="arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16M13 5l7 7-7 7"/></svg></a><a class="btn big ghost" href="/demo/booking/">Book Now<svg class="arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16M13 5l7 7-7 7"/></svg></a></div></div></section>
 </main>
 <footer class="foot">
   <div class="wrap">
-    <p class="tag">Call us</p>
-    <a class="foot-call" href="tel:+13472449382" aria-label="Call 347-244-9382">347-244-9382</a>
     <div class="foot-grid">
-      <div><span class="foot-logo"><img src="/logo.webp" alt="Dryer Vent Services logo" width="250" height="146" loading="lazy"></span>
-        <p class="dim" style="margin-top:18px;max-width:22em">Staten Island, New York<br>Serving homes across the area</p></div>
-      <nav aria-label="Explore"><h3>Explore</h3><ul><li><a href="/demo/">Home</a></li><li><a href="/demo/about/">About</a></li><li><a href="/demo/gallery/">Gallery</a></li><li><a href="/demo/reviews/">Reviews</a></li><li><a href="/demo/faq/">FAQ</a></li><li><a href="/demo/articles/">Articles</a></li></ul></nav>
-      <nav aria-label="Services"><h3>Services</h3><ul><li><a href="/demo/services/cleaning/">Dryer Vent Cleaning</a></li><li><a href="/demo/services/repairs/">Vent Repair</a></li><li><a href="/demo/services/installations/">Vent Installation</a></li><li><a href="/demo/areas/">Service Areas</a></li><li><a href="/demo/booking/">Book Online</a></li></ul></nav>
-      <div><h3>Get in touch</h3><ul><li><a href="tel:+13472449382">347-244-9382</a></li><li><a href="mailto:office@dryer-ventservices.com">office@dryer-ventservices.com</a></li><li><a href="https://wa.me/13472449382" target="_blank" rel="noopener">WhatsApp Business</a></li></ul></div>
+      <div><span class="foot-logo"><img src="/logo.webp" alt="Dryer Vent Services logo" width="600" height="351" loading="lazy"></span>
+        <p>Staten Island, New York<br>Serving homes across the area</p></div>
+      <nav aria-label="Explore"><h3 class="label">Explore</h3><ul><li><a href="/demo/">Home</a></li><li><a href="/demo/about/">About</a></li><li><a href="/demo/gallery/">Gallery</a></li><li><a href="/demo/reviews/">Reviews</a></li><li><a href="/demo/faq/">FAQ</a></li><li><a href="/demo/articles/">Articles</a></li></ul></nav>
+      <nav aria-label="Services"><h3 class="label">Services</h3><ul><li><a href="/demo/services/cleaning/">Dryer Vent Cleaning</a></li><li><a href="/demo/services/repairs/">Vent Repair</a></li><li><a href="/demo/services/installations/">Vent Installation</a></li><li><a href="/demo/areas/">Service Areas</a></li><li><a href="/demo/booking/">Book Online</a></li></ul></nav>
+      <div><h3 class="label">Get in touch</h3><ul><li><a href="tel:+13472449382">347-244-9382</a></li><li><a href="mailto:office@dryer-ventservices.com">office@dryer-ventservices.com</a></li><li><a href="https://wa.me/13472449382" target="_blank" rel="noopener">WhatsApp Business</a></li></ul></div>
     </div>
     <div class="foot-base"><span>© <span data-year>2026</span> Dryer Vent Services. All rights reserved.</span><span>Cleaning - Repairs - Installations</span><a href="https://pro.housecallpro.com/DryerVentServices/556059/terms" target="_blank" rel="noopener">Terms and conditions</a></div>
   </div>
@@ -87,7 +72,6 @@
 <nav class="dock" aria-label="Quick actions"><a href="/demo/booking/">Book Now</a><a href="tel:+13472449382">Call</a><a href="https://wa.me/13472449382" target="_blank" rel="noopener">WhatsApp</a></nav>
 <div class="demo-flag">Demo</div>
 <div class="toast" role="status" aria-live="polite"></div>
-<div class="curtain" aria-hidden="true"></div>
-<script src="/demo/vendor/gsap.min.js" defer></script><script src="/demo/vendor/ScrollTrigger.min.js" defer></script><script src="/demo/vendor/lenis.min.js" defer></script><script src="/demo/air.js" defer></script><script src="/demo/site.js" defer></script>
+<script src="/demo/site.js" defer></script>
 </body>
 </html>

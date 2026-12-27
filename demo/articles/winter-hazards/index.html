@@ -6,74 +6,65 @@
 <title>Demo: Winter Dryer Vent Safety Guide | Dryer Vent Services</title>
 <meta name="description" content="A winter storm in NY or NJ can block your dryer vent with snow and ice, causing severe fire and carbon monoxide hazards. Learn how to protect your home.">
 <meta name="robots" content="noindex, nofollow">
-<meta name="theme-color" content="#07090d">
+<meta name="theme-color" content="#f3f4f1">
 <link rel="icon" href="/favicon.ico">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800;900&family=Hanken+Grotesk:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap">
 <link rel="stylesheet" href="/demo/site.css">
+<script>try{var t=localStorage.getItem('dvs-theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
 </head>
 <body class="pg-article">
 <a class="sr" href="#main">Skip to content</a>
-<canvas class="air" id="air" aria-hidden="true"></canvas><div class="air-veil" aria-hidden="true"></div>
 <header class="top">
-  <div class="top-in">
-    <a class="brand" href="/demo/" aria-label="Dryer Vent Services, home"><svg class="brand-mark" viewBox="0 0 40 40" fill="none" aria-hidden="true"><circle cx="20" cy="20" r="18.5" stroke="currentColor" stroke-width="2"/><path d="M8 15c6-3 10 3 16 0s6-2 8-1M8 21c6-3 10 3 16 0s6-2 8-1M8 27c6-3 10 3 16 0s6-2 8-1" stroke="#ff5b1f" stroke-width="2.2" stroke-linecap="round"/></svg><span class="brand-name">Dryer Vent<br><span>Services</span></span></a>
-    <nav class="top-nav" aria-label="Main"><a href="/demo/services/">Services</a><a href="/demo/areas/">Areas</a><a href="/demo/articles/" aria-current="page">Articles</a><a href="/demo/reviews/">Reviews</a><a href="/demo/about/">About</a></nav>
-    <a class="link phone" href="tel:+13472449382">347-244-9382</a>
-    <a class="btn small" href="/demo/booking/">Book<svg class="arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16M13 5l7 7-7 7"/></svg></a>
-    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu"><span class="bars" aria-hidden="true"></span><span class="menu-btn-label">Menu</span></button>
+  <div class="wrap top-in">
+    <a class="brand" href="/demo/" aria-label="Dryer Vent Services, home"><img src="/logo.webp" alt="Dryer Vent Services" width="600" height="351"></a>
+    <nav class="top-nav" id="nav" aria-label="Main"><a href="/demo/services/">Services</a><a href="/demo/areas/">Service Areas</a><a href="/demo/gallery/">Gallery</a><a href="/demo/reviews/">Reviews</a><a href="/demo/articles/" aria-current="page">Articles</a><a href="/demo/about/">About</a><a href="/demo/faq/">FAQ</a><a href="/demo/contact/">Contact</a></nav>
+    <a class="top-tel" href="tel:+13472449382">347-244-9382</a>
+    <a class="btn small" href="/demo/booking/">Book<svg class="arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a>
+    <button class="theme-btn" type="button" aria-pressed="false" aria-label="Dark theme"><i aria-hidden="true"></i><span>Dark</span></button>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
   </div>
 </header>
-<div class="menu" id="menu">
-  <div class="menu-in">
-    <nav aria-label="All pages"><ul class="menu-list"><li><a href="/demo/">Home</a></li><li><a href="/demo/services/">Services</a></li><li><a href="/demo/areas/">Service Areas</a></li><li><a href="/demo/gallery/">Gallery</a></li><li><a href="/demo/reviews/">Reviews</a></li><li><a href="/demo/articles/" aria-current="page">Articles</a></li><li><a href="/demo/about/">About</a></li><li><a href="/demo/faq/">FAQ</a></li><li><a href="/demo/contact/">Contact</a></li></ul></nav>
-    <div class="menu-side">
-      <div><h3>Call</h3><a class="big-phone" href="tel:+13472449382">347-244-9382</a></div>
-      <div><h3>Write</h3><ul><li><a class="link" href="mailto:office@dryer-ventservices.com">office@dryer-ventservices.com</a></li><li><a class="link" href="https://wa.me/13472449382" target="_blank" rel="noopener">WhatsApp Business</a></li></ul></div>
-      <div><a class="btn" href="/demo/booking/">Book Online Now<svg class="arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16M13 5l7 7-7 7"/></svg></a></div>
-    </div>
-  </div>
-</div>
 <main id="main">
-<div class="progress" aria-hidden="true"></div><section class="ph long">
-  <div class="wrap ph-grid">
-    <div class="ph-text">
-      <nav class="crumbs" aria-label="Breadcrumb"><a href="/demo/">Home</a><span aria-hidden="true">/</span><a href="/demo/articles/">Articles</a><span aria-hidden="true">/</span><span>Winter Dryer Vent Safety: The Hidden Danger of Snow and Ice</span></nav>
-      <h1 class="d2" data-split>Winter Dryer Vent Safety: The Hidden Danger of Snow and Ice</h1>
-      <p class="lead">When a major winter storm hits Staten Island or New Jersey, most homeowners immediately think about shoveling the driveway and salting the walkways. However, one of the most critical winter maintenance tasks is often completely ignored: clearing the exterior dryer vent.</p>
+<div class="progress" aria-hidden="true"></div><section class="ph">
+  <div class="wrap">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="/demo/">Home</a><i aria-hidden="true">/</i><a href="/demo/articles/">Articles</a><i aria-hidden="true">/</i><span aria-current="page">Winter Dryer Vent Safety: The Hidden Danger of Snow and Ice</span></nav>
+    <div class="ph-grid">
+      <div class="ph-text">
+        <h1 class="h1">Winter Dryer Vent Safety: The Hidden Danger of Snow and Ice</h1>
+        <p class="lead">When a major winter storm hits Staten Island or New Jersey, most homeowners immediately think about shoveling the driveway and salting the walkways. However, one of the most critical winter maintenance tasks is often completely ignored: clearing the exterior dryer vent.</p>
+        
+      </div>
       
     </div>
-    
   </div>
 </section>
-<section class="paper sec-tight" data-progress-for>
+<section class="sec first" data-progress-for>
   <div class="wrap article">
-    <article class="article-body"><img src="/images/gallery/winter-hazards1.webp" alt="A dryer vent cover completely frozen shut with thick icicles" width="1408" height="768" decoding="async"><h2>How Snow and Ice Create a Blockage</h2><p>Exterior dryer vents are typically located close to the ground. During heavy snowfall, drifts can easily bury the vent cover. Even worse is the "ice dam" effect.</p><p>When you run your dryer, it pushes out hot, humid steam. As soon as that steam hits the freezing snow blocking the vent, it immediately turns into solid ice. After just one or two loads of laundry, your vent flaps can become completely frozen shut, sealing the exhaust pipe entirely.</p><h2>The Backdraft and Carbon Monoxide Risk</h2><p>When a vent is frozen shut, the hot air, lint, and moisture have absolutely nowhere to go but back inside your home.</p><p>If you have an electric dryer, this creates a massive fire hazard as the machine rapidly overheats. But if you have a <strong>gas dryer</strong>, the danger is even more immediate: a blocked exhaust will force odorless, deadly carbon monoxide gas back into your laundry room and living areas.</p><img src="/images/gallery/winter-hazards2.webp" alt="Technician clearing snow away from a residential exterior dryer vent" width="1408" height="768" loading="lazy" decoding="async"><h2>The "Wet Lint Freeze"</h2><p>Winter poses another hidden threat inside the walls. If your vent pipe is already partially clogged with lint, that lint absorbs the moisture from the drying cycle. In freezing temperatures, especially in unheated attics or crawlspaces, this wet lint can freeze solid, creating an impenetrable wall of icy debris deep inside the ductwork.</p><h2>What You Should Do</h2><ul><li><strong>Clear a 3-Foot Radius:</strong> After every snowstorm, grab a shovel and clear the snow at least 3 feet away from your exterior vent.</li><li><strong>Be Gentle:</strong> Never use a metal shovel, ice pick, or hammer to break ice off the vent cover. The plastic or thin metal louvers will shatter. Use warm water or a gentle brush to melt and wipe away the ice.</li><li><strong>Check Before You Run:</strong> Make it a habit to check the outside vent <em>before</em> you start a load of laundry on a snowy day.</li></ul></article>
+    <article class="prose"><figure><img src="/images/gallery/winter-hazards1.webp" alt="A dryer vent cover completely frozen shut with thick icicles" width="1408" height="768" decoding="async"></figure><h2>How Snow and Ice Create a Blockage</h2><p>Exterior dryer vents are typically located close to the ground. During heavy snowfall, drifts can easily bury the vent cover. Even worse is the "ice dam" effect.</p><p>When you run your dryer, it pushes out hot, humid steam. As soon as that steam hits the freezing snow blocking the vent, it immediately turns into solid ice. After just one or two loads of laundry, your vent flaps can become completely frozen shut, sealing the exhaust pipe entirely.</p><h2>The Backdraft and Carbon Monoxide Risk</h2><p>When a vent is frozen shut, the hot air, lint, and moisture have absolutely nowhere to go but back inside your home.</p><p>If you have an electric dryer, this creates a massive fire hazard as the machine rapidly overheats. But if you have a <strong>gas dryer</strong>, the danger is even more immediate: a blocked exhaust will force odorless, deadly carbon monoxide gas back into your laundry room and living areas.</p><figure><img src="/images/gallery/winter-hazards2.webp" alt="Technician clearing snow away from a residential exterior dryer vent" width="1408" height="768" loading="lazy" decoding="async"></figure><h2>The "Wet Lint Freeze"</h2><p>Winter poses another hidden threat inside the walls. If your vent pipe is already partially clogged with lint, that lint absorbs the moisture from the drying cycle. In freezing temperatures, especially in unheated attics or crawlspaces, this wet lint can freeze solid, creating an impenetrable wall of icy debris deep inside the ductwork.</p><h2>What You Should Do</h2><ul><li><strong>Clear a 3-Foot Radius:</strong> After every snowstorm, grab a shovel and clear the snow at least 3 feet away from your exterior vent.</li><li><strong>Be Gentle:</strong> Never use a metal shovel, ice pick, or hammer to break ice off the vent cover. The plastic or thin metal louvers will shatter. Use warm water or a gentle brush to melt and wipe away the ice.</li><li><strong>Check Before You Run:</strong> Make it a habit to check the outside vent <em>before</em> you start a load of laundry on a snowy day.</li></ul></article>
     <aside class="aside">
-      <div class="aside-card"><p class="d4">Prepare Your Vent for Winter</p><p>The best defense against a frozen vent is a perfectly clean one. <strong>Dryer Vent Services</strong> provides expert deep cleanings to ensure maximum airflow and safety throughout the winter season in NY & NJ.</p><a class="btn small" href="/demo/booking/">Book a Winter Prep Cleaning<svg class="arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16M13 5l7 7-7 7"/></svg></a><a class="link phone" href="tel:+13472449382">Call 347-244-9382</a></div>
-      <div><h3>Keep Reading</h3><div class="aside-list" style="margin-top:12px"><a href="/demo/articles/gas/">The Hidden Danger of Gas Dryers: Carbon Monoxide</a><a href="/demo/articles/exterior-signs/">5 Exterior Warning Signs Your Dryer Vent is Clogged</a></div></div>
+      <div class="aside-card"><p class="h3">Prepare Your Vent for Winter</p><p>The best defense against a frozen vent is a perfectly clean one. <strong>Dryer Vent Services</strong> provides expert deep cleanings to ensure maximum airflow and safety throughout the winter season in NY & NJ.</p><a class="btn" href="/demo/booking/">Book a Winter Prep Cleaning<svg class="arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a><a class="tel" href="tel:+13472449382">Call 347-244-9382</a></div>
+      <div><h3 class="label">Keep Reading</h3><ul class="aside-list"><li><a href="/demo/articles/gas/">The Hidden Danger of Gas Dryers: Carbon Monoxide</a></li><li><a href="/demo/articles/exterior-signs/">5 Exterior Warning Signs Your Dryer Vent is Clogged</a></li></ul></div>
     </aside>
   </div>
 </section>
-<div class="solid"><section class="closing">
-  <div class="wrap">
-    <h2 class="d2" data-split>Keep Snow and Ice From Blocking Your Vent</h2>
-    <p class="lead" style="margin-top:24px" data-reveal>Book a winter vent check to keep your exterior vent clear through cold weather.</p>
-    <div class="closing-row" data-reveal><a class="btn big" href="/demo/booking/">Book Now<svg class="arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16M13 5l7 7-7 7"/></svg></a><a class="link phone" href="tel:+13472449382">Call 347-244-9382</a><a class="link" href="https://wa.me/13472449382" target="_blank" rel="noopener">Chat on WhatsApp</a></div>
+<section class="closing">
+  <canvas class="flow" data-flow aria-hidden="true"></canvas>
+  <div class="wrap closing-in">
+    <div><h2 class="h1">Keep Snow and Ice From Blocking Your Vent</h2><p class="lead">Book a winter vent check to keep your exterior vent clear through cold weather.</p></div>
+    <div class="closing-act"><a class="btn light" href="/demo/booking/">Book Now<svg class="arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a><a class="tel" href="tel:+13472449382">Call 347-244-9382</a><a class="tel" href="https://wa.me/13472449382" target="_blank" rel="noopener">Chat on WhatsApp</a></div>
   </div>
-</section></div>
+</section>
 </main>
 <footer class="foot">
   <div class="wrap">
-    <p class="tag">Call us</p>
-    <a class="foot-call" href="tel:+13472449382" aria-label="Call 347-244-9382">347-244-9382</a>
     <div class="foot-grid">
-      <div><span class="foot-logo"><img src="/logo.webp" alt="Dryer Vent Services logo" width="250" height="146" loading="lazy"></span>
-        <p class="dim" style="margin-top:18px;max-width:22em">Staten Island, New York<br>Serving homes across the area</p></div>
-      <nav aria-label="Explore"><h3>Explore</h3><ul><li><a href="/demo/">Home</a></li><li><a href="/demo/about/">About</a></li><li><a href="/demo/gallery/">Gallery</a></li><li><a href="/demo/reviews/">Reviews</a></li><li><a href="/demo/faq/">FAQ</a></li><li><a href="/demo/articles/">Articles</a></li></ul></nav>
-      <nav aria-label="Services"><h3>Services</h3><ul><li><a href="/demo/services/cleaning/">Dryer Vent Cleaning</a></li><li><a href="/demo/services/repairs/">Vent Repair</a></li><li><a href="/demo/services/installations/">Vent Installation</a></li><li><a href="/demo/areas/">Service Areas</a></li><li><a href="/demo/booking/">Book Online</a></li></ul></nav>
-      <div><h3>Get in touch</h3><ul><li><a href="tel:+13472449382">347-244-9382</a></li><li><a href="mailto:office@dryer-ventservices.com">office@dryer-ventservices.com</a></li><li><a href="https://wa.me/13472449382" target="_blank" rel="noopener">WhatsApp Business</a></li></ul></div>
+      <div><span class="foot-logo"><img src="/logo.webp" alt="Dryer Vent Services logo" width="600" height="351" loading="lazy"></span>
+        <p>Staten Island, New York<br>Serving homes across the area</p></div>
+      <nav aria-label="Explore"><h3 class="label">Explore</h3><ul><li><a href="/demo/">Home</a></li><li><a href="/demo/about/">About</a></li><li><a href="/demo/gallery/">Gallery</a></li><li><a href="/demo/reviews/">Reviews</a></li><li><a href="/demo/faq/">FAQ</a></li><li><a href="/demo/articles/">Articles</a></li></ul></nav>
+      <nav aria-label="Services"><h3 class="label">Services</h3><ul><li><a href="/demo/services/cleaning/">Dryer Vent Cleaning</a></li><li><a href="/demo/services/repairs/">Vent Repair</a></li><li><a href="/demo/services/installations/">Vent Installation</a></li><li><a href="/demo/areas/">Service Areas</a></li><li><a href="/demo/booking/">Book Online</a></li></ul></nav>
+      <div><h3 class="label">Get in touch</h3><ul><li><a href="tel:+13472449382">347-244-9382</a></li><li><a href="mailto:office@dryer-ventservices.com">office@dryer-ventservices.com</a></li><li><a href="https://wa.me/13472449382" target="_blank" rel="noopener">WhatsApp Business</a></li></ul></div>
     </div>
     <div class="foot-base"><span>© <span data-year>2026</span> Dryer Vent Services. All rights reserved.</span><span>Cleaning - Repairs - Installations</span><a href="https://pro.housecallpro.com/DryerVentServices/556059/terms" target="_blank" rel="noopener">Terms and conditions</a></div>
   </div>
@@ -81,7 +72,6 @@
 <nav class="dock" aria-label="Quick actions"><a href="/demo/booking/">Book Now</a><a href="tel:+13472449382">Call</a><a href="https://wa.me/13472449382" target="_blank" rel="noopener">WhatsApp</a></nav>
 <div class="demo-flag">Demo</div>
 <div class="toast" role="status" aria-live="polite"></div>
-<div class="curtain" aria-hidden="true"></div>
-<script src="/demo/vendor/gsap.min.js" defer></script><script src="/demo/vendor/ScrollTrigger.min.js" defer></script><script src="/demo/vendor/lenis.min.js" defer></script><script src="/demo/air.js" defer></script><script src="/demo/site.js" defer></script>
+<script src="/demo/site.js" defer></script>
 </body>
 </html>
