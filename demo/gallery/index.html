@@ -1,346 +1,95 @@
 <!DOCTYPE html>
-<html lang="en" class="no-js">
+<html lang="en">
 <head>
-  <meta name="robots" content="noindex, nofollow">
-<script>document.documentElement.classList.remove("no-js");</script>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Demo: Dryer Vent Cleaning Photos & Real Results | Staten Island, NY/NJ</title>
-  <meta name="description" content="Before & after dryer vent cleaning and repair photos from local homes & businesses in Staten Island and the greater New York & New Jersey area.">
-
-  <link rel="stylesheet" href="/styles.css" />
-  <link rel="icon" href="/favicon.ico">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&amp;family=Manrope:wght@400;500;600;700;800&amp;family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600;1,700&amp;display=swap" rel="stylesheet">
-
-  <style>
-    /* התיקון הרשמי והאולטימטיבי לבועה של Housecall Pro בנייד */
-    @media (max-width: 767px) {
-      #proChatIframeContainer { 
-        z-index: 2147483647 !important; 
-        transform: translateY(-80px) !important; 
-      }
-    }
-
-    .gallery-grid{
-      display:grid;
-      grid-template-columns:1fr;
-      gap:18px;
-      margin:20px 0;
-    }
-    @media (min-width:768px){.gallery-grid{grid-template-columns:repeat(2,1fr)}}
-    @media (min-width:1100px){.gallery-grid{grid-template-columns:repeat(3,1fr)}}
-
-    .gallery-grid figure{
-      margin:0;
-      border-radius:18px;
-      overflow:hidden;
-      background:#f4f7fb;
-      box-shadow:0 6px 18px rgba(0,0,0,.06);
-      aspect-ratio:4/5;
-      max-height:clamp(460px,70vh,820px);
-    }
-    .gallery-grid img{
-      display:block;width:100%;height:100%;
-      object-fit:cover;object-position:center;
-      image-orientation:from-image;
-      transition: transform 0.3s ease;
-    }
-    .gallery-grid figure:hover img {
-      transform: scale(1.02);
-    }
-
-    .loadmore-wrap{display:flex;justify-content:center;margin:26px 0 10px}
-    #loadMore{
-      background:#C2570B;color:#fff;border:0;border-radius:999px;
-      padding:14px 26px;font-weight:700;cursor:pointer;
-      box-shadow:0 8px 20px rgba(194, 87, 11,.25);
-      transition:transform .08s ease, box-shadow .2s ease;
-    }
-    #loadMore:hover{transform:translateY(-2px)}
-    a.loadmore-link{
-      display:inline-block;background:#1B365D;color:#fff;text-decoration:none;
-      border-radius:999px;padding:14px 26px;font-weight:700;
-      box-shadow:0 8px 20px rgba(27,54,93,.25);
-    }
-
-    /* Approved Gallery design: warm ivory, Playfair headlines, hairline dividers, orange as a measured accent only. Scoped to this page. */
-    body[data-page="gallery"]{background:#fdf8f0;}
-    body[data-page="gallery"] h1,body[data-page="gallery"] h2{font-family:'Playfair Display',Georgia,'Times New Roman',serif;color:#1B365D;}
-    body[data-page="gallery"] .site-header{background:#fdf8f0;backdrop-filter:none;-webkit-backdrop-filter:none;border-bottom:1px solid #e8ddd0;}
-    body[data-page="gallery"] .brand-text strong{font-family:'Playfair Display',Georgia,serif;}
-    body[data-page="gallery"] .site-nav{gap:10px;}
-    body[data-page="gallery"] .site-nav a{padding:8px 8px;}
-    @media (max-width:760px){body[data-page="gallery"] .site-nav{background:#fdf8f0;border-bottom:1px solid #e8ddd0;gap:0;}body[data-page="gallery"] .site-nav a{font-family:'Inter',system-ui,sans-serif;padding:12px 4px;border-bottom:1px solid #e8ddd0;border-radius:0;}body[data-page="gallery"] .site-nav a:last-child{border-bottom:none;}body[data-page="gallery"] .site-nav a.active{background:transparent;}}
-    body[data-page="gallery"] .page-hero{background:#fdf8f0;border-bottom:1px solid #e8ddd0;padding:72px 0 56px;margin-bottom:0;}body[data-page="gallery"] .page-hero .gallery-eyebrow{display:flex;align-items:center;justify-content:center;gap:16px;font-family:Manrope,Inter,system-ui,sans-serif;font-size:12px;letter-spacing:.22em;font-weight:700;color:#C2570B;text-transform:uppercase;margin:0 auto 18px;}body[data-page="gallery"] .page-hero .gallery-eyebrow::before,body[data-page="gallery"] .page-hero .gallery-eyebrow::after{content:"";display:block;width:44px;height:1px;background:#e5dcc9;}
-    body[data-page="gallery"] .page-hero h1{font-size:clamp(38px,5vw,56px);}
-    body[data-page="gallery"] .page-hero p{color:#475569;font-size:1.1rem;}
-    body[data-page="gallery"] .hero-actions .gallery-call-link{color:#1b365d;font-weight:700;text-decoration:none;border-bottom:2px solid #C2570B;padding-bottom:3px;align-self:center;}
-    .hero-actions{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;align-items:center;margin-top:24px;}
-    body[data-page="gallery"] .ba-section{background:linear-gradient(160deg,#0c1a33 0%,#0f2347 50%,#0a1628 100%);color:#ffffff;padding:56px 0;}
-    body[data-page="gallery"] .ba-section h2{color:#ffffff;}
-    body[data-page="gallery"] .ba-section .muted{color:#cbd5e1;}
-    body[data-page="gallery"] .ba-section .section-label{color:#C2570B;letter-spacing:.18em;background:transparent;border:none;padding:0;}
-    body[data-page="gallery"] .ba-section .ba-wrap{border-radius:16px;}
-    .gallery-grid figure{background:#ffffff;border:1px solid #e8ddd0;border-radius:16px;box-shadow:none;aspect-ratio:auto;max-height:none;}
-    .gallery-grid img{height:420px;}
-    .gallery-grid figcaption{padding:14px 16px;color:#475569;font-size:.95rem;line-height:1.5;}
-    @media (max-width:600px){.gallery-grid img{height:340px;}}
-  body[data-page="gallery"] .back-to-top{background:#ffffff;color:#1b365d;border:1px solid #e5dcc9;width:48px;height:48px;border-radius:50%}body[data-page="gallery"] .back-to-top:hover{background:#C2570B;color:#ffffff;border-color:#C2570B} /* Burger unification fix (page-level, homepage match) */@media (max-width:760px){body[data-page="gallery"] .site-nav a{font-family:'Playfair Display',Georgia,'Times New Roman',serif}}</style>
-  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/demo/redesign.css">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Demo: Dryer Vent Cleaning Photos &amp; Real Results | Staten Island, NY/NJ</title>
+<meta name="description" content="Before &amp; after dryer vent cleaning and repair photos from local homes &amp; businesses in Staten Island and the greater New York &amp; New Jersey area.">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#07090d">
+<link rel="icon" href="/favicon.ico">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800;900&family=Hanken+Grotesk:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="/demo/site.css">
 </head>
-
-<body class="rd" data-page="gallery"> <div class="home-progress" aria-hidden="true"></div> <script> (function () { var progress = document.querySelector('.home-progress'); if (!progress) return; var ticking = false; function onScroll() { if (ticking) return; ticking = true; requestAnimationFrame(function () { ticking = false; var max = document.documentElement.scrollHeight - window.innerHeight; var pct = max > 0 ? Math.min(100, Math.max(0, (window.scrollY / max) * 100)) : 0; progress.style.width = pct + '%'; }); } window.addEventListener('scroll', onScroll, { passive: true }); onScroll(); })(); </script>
-<header class="site-header">
-  <div class="container nav-wrap">
-    <a class="brand" href="/demo/">
-      <img src="/logo.webp" alt="Dryer Vent Services logo" class="logo" loading="eager" onerror="this.onerror=null;this.src='/logo.png';" width="80" height="47">
-      <div class="brand-text">
-        <strong>Dryer Vent Services</strong>
-        <span class="tagline"><span class="tagline-first">Cleaning</span><span class="tagline-sep"> - </span><br class="tagline-break"><span class="tagline-rest">Repairs - Installations</span></span>
-      </div>
-    </a>
-
-    <nav class="site-nav" id="site-nav">
-      <a data-nav="home" href="/demo/">Home</a>
-      <a data-nav="services" href="/demo/services/">Services</a>
-      <a data-nav="gallery" class="active" href="/demo/gallery/">Gallery</a>
-      <a data-nav="reviews" href="/demo/reviews/">Reviews</a>
-      <a data-nav="faq" href="/demo/faq/">FAQ</a>
-      <a href="/demo/articles/">Articles</a>
-      <a data-nav="areas" href="/demo/areas/">Service Areas</a>
-      <a data-nav="booking" href="/demo/booking/">Book Online</a>
-        <a href="/demo/about/">About</a>
-      <a class="cta" data-nav="contact" href="/demo/contact/">Contact Us</a>
-    </nav>
-    <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false">
-      <span></span><span></span><span></span>
-    </button>
+<body class="pg-gallery">
+<a class="sr" href="#main">Skip to content</a>
+<canvas class="air" id="air" aria-hidden="true"></canvas><div class="air-veil" aria-hidden="true"></div>
+<header class="top">
+  <div class="top-in">
+    <a class="brand" href="/demo/" aria-label="Dryer Vent Services, home"><svg class="brand-mark" viewBox="0 0 40 40" fill="none" aria-hidden="true"><circle cx="20" cy="20" r="18.5" stroke="currentColor" stroke-width="2"/><path d="M8 15c6-3 10 3 16 0s6-2 8-1M8 21c6-3 10 3 16 0s6-2 8-1M8 27c6-3 10 3 16 0s6-2 8-1" stroke="#ff5b1f" stroke-width="2.2" stroke-linecap="round"/></svg><span class="brand-name">Dryer Vent<br><span>Services</span></span></a>
+    <nav class="top-nav" aria-label="Main"><a href="/demo/services/">Services</a><a href="/demo/areas/">Areas</a><a href="/demo/articles/">Articles</a><a href="/demo/reviews/">Reviews</a><a href="/demo/about/">About</a></nav>
+    <a class="link phone" href="tel:+13472449382">347-244-9382</a>
+    <a class="btn small" href="/demo/booking/">Book<svg class="arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16M13 5l7 7-7 7"/></svg></a>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu"><span class="bars" aria-hidden="true"></span><span class="menu-btn-label">Menu</span></button>
   </div>
 </header>
-<main>
-
-<section class="page-hero fade-in rd-hero">
-    <canvas class="demo-hero-art" id="hero-art" aria-hidden="true"></canvas>
-  <div class="container">
-    <p class="gallery-eyebrow rd-eyebrow">OUR WORK</p><h1>Gallery</h1>
-    <p>Our work gallery.</p>
-    <div class="hero-actions">
-      <a href="/demo/booking/" class="btn btn--primary">Book Now</a>
-      <a href="tel:+13472449382" class="gallery-call-link rd-call" aria-label="Call us at 3 4 7. 2 4 4. 9 3 8 2.">Call 347-244-9382</a>
+<div class="menu" id="menu">
+  <div class="menu-in">
+    <nav aria-label="All pages"><ul class="menu-list"><li><a href="/demo/">Home</a></li><li><a href="/demo/services/">Services</a></li><li><a href="/demo/areas/">Service Areas</a></li><li><a href="/demo/gallery/" aria-current="page">Gallery</a></li><li><a href="/demo/reviews/">Reviews</a></li><li><a href="/demo/articles/">Articles</a></li><li><a href="/demo/about/">About</a></li><li><a href="/demo/faq/">FAQ</a></li><li><a href="/demo/contact/">Contact</a></li></ul></nav>
+    <div class="menu-side">
+      <div><h3>Call</h3><a class="big-phone" href="tel:+13472449382">347-244-9382</a></div>
+      <div><h3>Write</h3><ul><li><a class="link" href="mailto:office@dryer-ventservices.com">office@dryer-ventservices.com</a></li><li><a class="link" href="https://wa.me/13472449382" target="_blank" rel="noopener">WhatsApp Business</a></li></ul></div>
+      <div><a class="btn" href="/demo/booking/">Book Online Now<svg class="arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16M13 5l7 7-7 7"/></svg></a></div>
+    </div>
+  </div>
+</div>
+<main id="main">
+<section class="ph">
+  <div class="wrap ph-grid">
+    <div class="ph-text">
+      <nav class="crumbs" aria-label="Breadcrumb"><a href="/demo/">Home</a><span aria-hidden="true">/</span><span>Gallery</span></nav>
+      <h1 class="d2" data-split>Gallery</h1>
+      <p class="lead">Our work gallery.</p>
+      <div class="actions"><a class="btn" href="/demo/booking/">Book Now<svg class="arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16M13 5l7 7-7 7"/></svg></a><a class="link phone" href="tel:+13472449382">Call 347-244-9382</a></div>
+    </div>
+    
+  </div>
+</section><section class="sec solid">
+  <div class="wrap ba">
+    <div class="ba-view" data-reveal>
+      <img class="ba-before" src="/assets/img/before-after/ba01-before.webp" alt="Clogged dryer vent before cleaning - heavy dangerous lint buildup" width="800" height="1200">
+      <img class="ba-after" src="/assets/img/before-after/ba01-after.webp" alt="Dryer vent after professional cleaning - completely clear airflow" width="800" height="1200">
+      <span class="ba-lab b">Before</span><span class="ba-lab a">After</span>
+      <input type="range" min="0" max="100" value="50" step="0.1" aria-label="Slide between the before and after photo" id="ba-range">
+      <div class="ba-handle" aria-hidden="true"></div>
+    </div>
+    <div class="ba-side">
+      <h2 class="d2" data-split>Before and After</h2>
+      <p class="lead" data-reveal>Drag the slider to see the difference.</p>
+      <div class="ba-thumbs" data-reveal><button type="button" data-base="/assets/img/before-after/ba01" aria-pressed="true" aria-label="Show job 1"><img src="/assets/img/before-after/ba01-before.webp" alt="" loading="lazy" width="80" height="80"></button><button type="button" data-base="/assets/img/before-after/ba02" aria-pressed="false" aria-label="Show job 2"><img src="/assets/img/before-after/ba02-before.webp" alt="" loading="lazy" width="80" height="80"></button><button type="button" data-base="/assets/img/before-after/ba03" aria-pressed="false" aria-label="Show job 3"><img src="/assets/img/before-after/ba03-before.webp" alt="" loading="lazy" width="80" height="80"></button><button type="button" data-base="/assets/img/before-after/ba04" aria-pressed="false" aria-label="Show job 4"><img src="/assets/img/before-after/ba04-before.webp" alt="" loading="lazy" width="80" height="80"></button><button type="button" data-base="/assets/img/before-after/ba05" aria-pressed="false" aria-label="Show job 5"><img src="/assets/img/before-after/ba05-before.webp" alt="" loading="lazy" width="80" height="80"></button><button type="button" data-base="/assets/img/before-after/ba06" aria-pressed="false" aria-label="Show job 6"><img src="/assets/img/before-after/ba06-before.webp" alt="" loading="lazy" width="80" height="80"></button><button type="button" data-base="/assets/img/before-after/ba07" aria-pressed="false" aria-label="Show job 7"><img src="/assets/img/before-after/ba07-before.webp" alt="" loading="lazy" width="80" height="80"></button><button type="button" data-base="/assets/img/before-after/ba08" aria-pressed="false" aria-label="Show job 8"><img src="/assets/img/before-after/ba08-before.webp" alt="" loading="lazy" width="80" height="80"></button><button type="button" data-base="/assets/img/before-after/ba09" aria-pressed="false" aria-label="Show job 9"><img src="/assets/img/before-after/ba09-before.webp" alt="" loading="lazy" width="80" height="80"></button><button type="button" data-base="/assets/img/before-after/ba10" aria-pressed="false" aria-label="Show job 10"><img src="/assets/img/before-after/ba10-before.webp" alt="" loading="lazy" width="80" height="80"></button><button type="button" data-base="/assets/img/before-after/ba11" aria-pressed="false" aria-label="Show job 11"><img src="/assets/img/before-after/ba11-before.webp" alt="" loading="lazy" width="80" height="80"></button><button type="button" data-base="/assets/img/before-after/ba12" aria-pressed="false" aria-label="Show job 12"><img src="/assets/img/before-after/ba12-before.webp" alt="" loading="lazy" width="80" height="80"></button><button type="button" data-base="/assets/img/before-after/ba13" aria-pressed="false" aria-label="Show job 13"><img src="/assets/img/before-after/ba13-before.webp" alt="" loading="lazy" width="80" height="80"></button><button type="button" data-base="/assets/img/before-after/ba14" aria-pressed="false" aria-label="Show job 14"><img src="/assets/img/before-after/ba14-before.webp" alt="" loading="lazy" width="80" height="80"></button><button type="button" data-base="/assets/img/before-after/ba15" aria-pressed="false" aria-label="Show job 15"><img src="/assets/img/before-after/ba15-before.webp" alt="" loading="lazy" width="80" height="80"></button><button type="button" data-base="/assets/img/before-after/ba16" aria-pressed="false" aria-label="Show job 16"><img src="/assets/img/before-after/ba16-before.webp" alt="" loading="lazy" width="80" height="80"></button><button type="button" data-base="/assets/img/before-after/ba17" aria-pressed="false" aria-label="Show job 17"><img src="/assets/img/before-after/ba17-before.webp" alt="" loading="lazy" width="80" height="80"></button><button type="button" data-base="/assets/img/before-after/ba18" aria-pressed="false" aria-label="Show job 18"><img src="/assets/img/before-after/ba18-before.webp" alt="" loading="lazy" width="80" height="80"></button></div>
     </div>
   </div>
 </section>
-
-<section class="section ba-section section-alt">
-  <div class="container">
-    <div class="center reveal">
-      <p class="section-label rd-eyebrow">THE DIFFERENCE</p>
-      <h2>Before and After</h2>
-      <p class="muted">Drag the slider to see the difference.</p>
-      </div>
-    <div class="ba-carousel reveal" aria-roledescription="carousel" aria-label="Before and after transformation example">
-      <div class="ba-arrow prev" id="ba-prev" role="button" aria-label="Previous example" tabindex="0">❮</div>
-      <div class="ba-arrow next" id="ba-next" role="button" aria-label="Next example" tabindex="0">❯</div>
-      <div class="ba-wrap">
-        <div class="ba-labels-container" aria-hidden="true"><span class="ba-label">Before</span><span class="ba-label">After</span></div>
-        <div class="ba-after"><img id="ba-after-img" src="/assets/img/before-after/ba18-after.webp" class="ba-img" alt="Dryer vent after professional cleaning - completely clear airflow" loading="lazy" width="800" height="1200"></div>
-        <img id="ba-before-img" src="/assets/img/before-after/ba18-before.webp" class="ba-img" alt="Clogged dryer vent before cleaning - heavy dangerous lint buildup" loading="lazy" width="800" height="1200">
-        <div class="ba-handle" role="slider" aria-valuenow="50" aria-valuemin="0" aria-valuemax="100" aria-label="Drag to compare before and after images" tabindex="0"></div>
-        </div>
-      </div>
-    </div>
-  </section>
-  <section class="section container center" style="padding-bottom:32px">
-  <div id="grid" class="gallery-grid">
-
-    <figure>
-      <img src="/images/gallery/Gallery-32.webp" loading="lazy" alt="Dryer vent duct lined with thick lint before cleaning" width="720" height="1559" onerror="this.onerror=null;this.src='/images/gallery/Gallery-32.jpg';">
-      <figcaption>Dryer vent duct lined with thick lint before cleaning</figcaption>
-    </figure>
-    <figure>
-      <img src="/images/gallery/Gallery-41.webp" loading="lazy" alt="Lint buildup around the inside of a dryer vent duct" width="720" height="1559" onerror="this.onerror=null;this.src='/images/gallery/Gallery-41.jpg';">
-      <figcaption>Lint buildup around the inside of a dryer vent duct</figcaption>
-    </figure>
-    <figure>
-      <img src="/images/gallery/Gallery-23.webp" loading="lazy" alt="New bird guard ready to be installed on a dryer vent" width="1493" height="840" onerror="this.onerror=null;this.src='/images/gallery/Gallery-23.jpeg';">
-      <figcaption>New bird guard ready to be installed on a dryer vent</figcaption>
-    </figure>
-    <figure>
-      <img src="/images/gallery/Gallery-45.webp" loading="lazy" alt="Long dryer vent duct run seen from the inside" width="720" height="1560" onerror="this.onerror=null;this.src='/images/gallery/Gallery-45.jpg';">
-      <figcaption>Long dryer vent duct run seen from the inside</figcaption>
-    </figure>
-    <figure>
-      <img src="/images/gallery/Gallery-24.webp" loading="lazy" alt="Louvered exterior dryer vent cover on siding" width="720" height="1559" onerror="this.onerror=null;this.src='/images/gallery/Gallery-24.jpg';">
-      <figcaption>Louvered exterior dryer vent cover on siding</figcaption>
-    </figure>
-    <figure>
-      <img src="/images/gallery/Gallery-44.webp" loading="lazy" alt="Dryer vent duct heavily clogged with lint" width="720" height="1559" onerror="this.onerror=null;this.src='/images/gallery/Gallery-44.jpg';">
-      <figcaption>Dryer vent duct heavily clogged with lint</figcaption>
-    </figure>
-
-  </div>
-
-  <div class="loadmore-wrap" id="ctaWrap">
-    <button id="loadMore" type="button">Load more</button>
+<section class="sec"><div class="wrap"><div class="masonry"><button type="button" aria-label="Open photo: Dryer vent duct lined with thick lint before cleaning"><img src="/images/gallery/Gallery-32.webp" alt="Dryer vent duct lined with thick lint before cleaning" width="720" height="1559" decoding="async"><span>Dryer vent duct lined with thick lint before cleaning</span></button><button type="button" aria-label="Open photo: Lint buildup around the inside of a dryer vent duct"><img src="/images/gallery/Gallery-41.webp" alt="Lint buildup around the inside of a dryer vent duct" width="720" height="1559" decoding="async"><span>Lint buildup around the inside of a dryer vent duct</span></button><button type="button" aria-label="Open photo: New bird guard ready to be installed on a dryer vent"><img src="/images/gallery/Gallery-23.webp" alt="New bird guard ready to be installed on a dryer vent" width="1493" height="840" decoding="async"><span>New bird guard ready to be installed on a dryer vent</span></button><button type="button" aria-label="Open photo: Long dryer vent duct run seen from the inside"><img src="/images/gallery/Gallery-45.webp" alt="Long dryer vent duct run seen from the inside" width="720" height="1560" decoding="async"><span>Long dryer vent duct run seen from the inside</span></button><button type="button" aria-label="Open photo: Louvered exterior dryer vent cover on siding"><img src="/images/gallery/Gallery-24.webp" alt="Louvered exterior dryer vent cover on siding" width="720" height="1559" loading="lazy" decoding="async"><span>Louvered exterior dryer vent cover on siding</span></button><button type="button" aria-label="Open photo: Dryer vent duct heavily clogged with lint"><img src="/images/gallery/Gallery-44.webp" alt="Dryer vent duct heavily clogged with lint" width="720" height="1559" loading="lazy" decoding="async"><span>Dryer vent duct heavily clogged with lint</span></button><button type="button" aria-label="Open photo: Lint pulled out of a dryer vent, piled on the ground"><img src="/images/gallery/Gallery-36.webp" alt="Lint pulled out of a dryer vent, piled on the ground" width="720" height="1559" loading="lazy" decoding="async"><span>Lint pulled out of a dryer vent, piled on the ground</span></button><button type="button" aria-label="Open photo: Inside view of a dryer vent duct with lint lining the walls"><img src="/images/gallery/Gallery-33.webp" alt="Inside view of a dryer vent duct with lint lining the walls" width="720" height="1560" loading="lazy" decoding="async"><span>Inside view of a dryer vent duct with lint lining the walls</span></button><button type="button" aria-label="Open photo: Exterior dryer vent opening with the cover removed for cleaning"><img src="/images/gallery/Gallery-34.webp" alt="Exterior dryer vent opening with the cover removed for cleaning" width="720" height="1560" loading="lazy" decoding="async"><span>Exterior dryer vent opening with the cover removed for cleaning</span></button><button type="button" aria-label="Open photo: Dryer vent duct packed with compacted lint before cleaning"><img src="/images/gallery/Gallery-40.webp" alt="Dryer vent duct packed with compacted lint before cleaning" width="720" height="1559" loading="lazy" decoding="async"><span>Dryer vent duct packed with compacted lint before cleaning</span></button><button type="button" aria-label="Open photo: Lint-coated exterior dryer vent hood flap"><img src="/images/gallery/Gallery-29.webp" alt="Lint-coated exterior dryer vent hood flap" width="720" height="1559" loading="lazy" decoding="async"><span>Lint-coated exterior dryer vent hood flap</span></button><button type="button" aria-label="Open photo: Cleaning rod running through a dryer vent duct"><img src="/images/gallery/Gallery-38.webp" alt="Cleaning rod running through a dryer vent duct" width="720" height="1559" loading="lazy" decoding="async"><span>Cleaning rod running through a dryer vent duct</span></button><button type="button" aria-label="Open photo: Ladder set up against a brick building to reach a high dryer vent"><img src="/images/gallery/Gallery-35.webp" alt="Ladder set up against a brick building to reach a high dryer vent" width="720" height="1559" loading="lazy" decoding="async"><span>Ladder set up against a brick building to reach a high dryer vent</span></button><button type="button" aria-label="Open photo: Exterior louvered dryer vent clogged with lint"><img src="/images/gallery/Gallery-28.webp" alt="Exterior louvered dryer vent clogged with lint" width="720" height="1560" loading="lazy" decoding="async"><span>Exterior louvered dryer vent clogged with lint</span></button><button type="button" aria-label="Open photo: Dryer vent duct opening blocked with a thick lint layer"><img src="/images/gallery/Gallery-39.webp" alt="Dryer vent duct opening blocked with a thick lint layer" width="720" height="1559" loading="lazy" decoding="async"><span>Dryer vent duct opening blocked with a thick lint layer</span></button><button type="button" aria-label="Open photo: Dryer vent with a wire guard on a brick wall"><img src="/images/gallery/Gallery-18.webp" alt="Dryer vent with a wire guard on a brick wall" width="720" height="1559" loading="lazy" decoding="async"><span>Dryer vent with a wire guard on a brick wall</span></button><button type="button" aria-label="Open photo: White exterior dryer vent guard on a siding wall"><img src="/images/gallery/Gallery-31.webp" alt="White exterior dryer vent guard on a siding wall" width="720" height="1559" loading="lazy" decoding="async"><span>White exterior dryer vent guard on a siding wall</span></button><button type="button" aria-label="Open photo: Exterior dryer vent with a bird guard on vinyl siding"><img src="/images/gallery/Gallery-21.webp" alt="Exterior dryer vent with a bird guard on vinyl siding" width="720" height="1559" loading="lazy" decoding="async"><span>Exterior dryer vent with a bird guard on vinyl siding</span></button><button type="button" aria-label="Open photo: Exterior dryer vent opening full of lint before cleaning"><img src="/images/gallery/Gallery-37.webp" alt="Exterior dryer vent opening full of lint before cleaning" width="720" height="1559" loading="lazy" decoding="async"><span>Exterior dryer vent opening full of lint before cleaning</span></button><button type="button" aria-label="Open photo: Lint blockage deep inside a dryer vent duct"><img src="/images/gallery/Gallery-19.webp" alt="Lint blockage deep inside a dryer vent duct" width="720" height="1559" loading="lazy" decoding="async"><span>Lint blockage deep inside a dryer vent duct</span></button><button type="button" aria-label="Open photo: Dryer vent on the side wall of a house with vinyl siding"><img src="/images/gallery/Gallery-43.webp" alt="Dryer vent on the side wall of a house with vinyl siding" width="720" height="1559" loading="lazy" decoding="async"><span>Dryer vent on the side wall of a house with vinyl siding</span></button><button type="button" aria-label="Open photo: Foil flexible dryer vent duct seen from the inside"><img src="/images/gallery/Gallery-26.webp" alt="Foil flexible dryer vent duct seen from the inside" width="720" height="1559" loading="lazy" decoding="async"><span>Foil flexible dryer vent duct seen from the inside</span></button><button type="button" aria-label="Open photo: Rooftop dryer vent with a bird nest and debris"><img src="/images/gallery/Gallery-25.webp" alt="Rooftop dryer vent with a bird nest and debris" width="720" height="1559" loading="lazy" decoding="async"><span>Rooftop dryer vent with a bird nest and debris</span></button><button type="button" aria-label="Open photo: Dryer vent duct opening surrounded by lint"><img src="/images/gallery/Gallery-16.webp" alt="Dryer vent duct opening surrounded by lint" width="720" height="1559" loading="lazy" decoding="async"><span>Dryer vent duct opening surrounded by lint</span></button><button type="button" aria-label="Open photo: Lint caked around an exterior dryer vent hood"><img src="/images/gallery/Gallery-27.webp" alt="Lint caked around an exterior dryer vent hood" width="720" height="1559" loading="lazy" decoding="async"><span>Lint caked around an exterior dryer vent hood</span></button><button type="button" aria-label="Open photo: Small exterior dryer vent high on a siding wall"><img src="/images/gallery/Gallery-30.webp" alt="Small exterior dryer vent high on a siding wall" width="720" height="1559" loading="lazy" decoding="async"><span>Small exterior dryer vent high on a siding wall</span></button><button type="button" aria-label="Open photo: Brown louvered exterior dryer vent on siding"><img src="/images/gallery/Gallery-17.webp" alt="Brown louvered exterior dryer vent on siding" width="720" height="1559" loading="lazy" decoding="async"><span>Brown louvered exterior dryer vent on siding</span></button><button type="button" aria-label="Open photo: Dryer vent cover high on a house wall above a window"><img src="/images/gallery/Gallery-20.webp" alt="Dryer vent cover high on a house wall above a window" width="720" height="1559" loading="lazy" decoding="async"><span>Dryer vent cover high on a house wall above a window</span></button><button type="button" aria-label="Open photo: Brown exterior dryer vent with lint packed around the opening"><img src="/images/gallery/Gallery-15.webp" alt="Brown exterior dryer vent with lint packed around the opening" width="720" height="1559" loading="lazy" decoding="async"><span>Brown exterior dryer vent with lint packed around the opening</span></button><button type="button" aria-label="Open photo: Exterior dryer vent with a mesh bird guard"><img src="/images/gallery/Gallery-14.webp" alt="Exterior dryer vent with a mesh bird guard" width="720" height="1559" loading="lazy" decoding="async"><span>Exterior dryer vent with a mesh bird guard</span></button><button type="button" aria-label="Open photo: Clean metal dryer vent duct after cleaning"><img src="/images/gallery/Gallery-11.webp" alt="Clean metal dryer vent duct after cleaning" width="720" height="1559" loading="lazy" decoding="async"><span>Clean metal dryer vent duct after cleaning</span></button><button type="button" aria-label="Open photo: Damaged exterior dryer vent opening clogged with lint"><img src="/images/gallery/Gallery-7.webp" alt="Damaged exterior dryer vent opening clogged with lint" width="720" height="1559" loading="lazy" decoding="async"><span>Damaged exterior dryer vent opening clogged with lint</span></button><button type="button" aria-label="Open photo: White louvered exterior dryer vent on siding"><img src="/images/gallery/Gallery-8.webp" alt="White louvered exterior dryer vent on siding" width="720" height="1559" loading="lazy" decoding="async"><span>White louvered exterior dryer vent on siding</span></button><button type="button" aria-label="Open photo: Pile of lint removed from a dryer vent"><img src="/images/gallery/Gallery-3.webp" alt="Pile of lint removed from a dryer vent" width="720" height="1559" loading="lazy" decoding="async"><span>Pile of lint removed from a dryer vent</span></button><button type="button" aria-label="Open photo: White louvered dryer vent cover on siding"><img src="/images/gallery/Gallery-5.webp" alt="White louvered dryer vent cover on siding" width="720" height="1559" loading="lazy" decoding="async"><span>White louvered dryer vent cover on siding</span></button><button type="button" aria-label="Open photo: Foil dryer vent duct connected at the wall"><img src="/images/gallery/Gallery-6.webp" alt="Foil dryer vent duct connected at the wall" width="720" height="1559" loading="lazy" decoding="async"><span>Foil dryer vent duct connected at the wall</span></button><button type="button" aria-label="Open photo: Dryer vent duct opening with heavy lint buildup"><img src="/images/gallery/Gallery-1.webp" alt="Dryer vent duct opening with heavy lint buildup" width="720" height="1559" loading="lazy" decoding="async"><span>Dryer vent duct opening with heavy lint buildup</span></button><button type="button" aria-label="Open photo: Exterior dryer vent with a white bird guard on siding"><img src="/images/gallery/Gallery-10.webp" alt="Exterior dryer vent with a white bird guard on siding" width="720" height="1559" loading="lazy" decoding="async"><span>Exterior dryer vent with a white bird guard on siding</span></button><button type="button" aria-label="Open photo: Old brown dryer vent hood with lint and debris"><img src="/images/gallery/Gallery-22.webp" alt="Old brown dryer vent hood with lint and debris" width="720" height="1559" loading="lazy" decoding="async"><span>Old brown dryer vent hood with lint and debris</span></button><button type="button" aria-label="Open photo: Flexible foil dryer vent duct behind a laundry room dryer"><img src="/images/gallery/Gallery-9.webp" alt="Flexible foil dryer vent duct behind a laundry room dryer" width="720" height="1559" loading="lazy" decoding="async"><span>Flexible foil dryer vent duct behind a laundry room dryer</span></button><button type="button" aria-label="Open photo: Lint-covered louvered dryer vent cover on siding"><img src="/images/gallery/Gallery-4.webp" alt="Lint-covered louvered dryer vent cover on siding" width="720" height="1559" loading="lazy" decoding="async"><span>Lint-covered louvered dryer vent cover on siding</span></button><button type="button" aria-label="Open photo: Ladder against a house to reach a second-floor dryer vent"><img src="/images/gallery/Gallery-12.webp" alt="Ladder against a house to reach a second-floor dryer vent" width="720" height="1559" loading="lazy" decoding="async"><span>Ladder against a house to reach a second-floor dryer vent</span></button><button type="button" aria-label="Open photo: Lint built up inside a dryer vent duct opening"><img src="/images/gallery/Gallery-2.webp" alt="Lint built up inside a dryer vent duct opening" width="720" height="1559" loading="lazy" decoding="async"><span>Lint built up inside a dryer vent duct opening</span></button><button type="button" aria-label="Open photo: Exterior dryer vent with a mesh bird guard next to a downspout"><img src="/images/gallery/Gallery-13.webp" alt="Exterior dryer vent with a mesh bird guard next to a downspout" width="720" height="1559" loading="lazy" decoding="async"><span>Exterior dryer vent with a mesh bird guard next to a downspout</span></button></div></div></section>
+<div class="lightbox" role="dialog" aria-modal="true" aria-label="Photo"><img src="/images/gallery/Gallery-32.webp" alt=""><p></p><button class="btn small ghost" type="button">Close</button></div>
+<section class="closing">
+  <div class="wrap">
+    <h2 class="d2" data-split>One call, and the vent is handled.</h2>
+    
+    <div class="closing-row" data-reveal><a class="btn big" href="/demo/booking/">Book Now<svg class="arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16M13 5l7 7-7 7"/></svg></a><a class="link phone" href="tel:+13472449382">Call 347-244-9382</a><a class="link" href="https://wa.me/13472449382" target="_blank" rel="noopener">Chat on WhatsApp</a></div>
   </div>
 </section>
-
 </main>
-<footer class="site-footer">
-  <div class="footer-main">
-    <div class="footer-brand">
-      <a class="footer-logo" href="/demo/" aria-label="Dryer Vent Services - homepage"><img src="/logo.webp" alt="Dryer Vent Services logo" width="250" height="146" loading="lazy" onerror="this.onerror=null;this.src='/logo.png';"></a>
-      <a class="footer-book-btn rd-btn" href="/demo/booking/">Book Online Now</a>
+<footer class="foot">
+  <div class="wrap">
+    <p class="tag">Call us</p>
+    <a class="foot-call" href="tel:+13472449382" aria-label="Call 347-244-9382">347-244-9382</a>
+    <div class="foot-grid">
+      <div><span class="foot-logo"><img src="/logo.webp" alt="Dryer Vent Services logo" width="250" height="146" loading="lazy"></span>
+        <p class="dim" style="margin-top:18px;max-width:22em">Staten Island, New York<br>Serving homes across the area</p></div>
+      <nav aria-label="Explore"><h3>Explore</h3><ul><li><a href="/demo/">Home</a></li><li><a href="/demo/about/">About</a></li><li><a href="/demo/gallery/">Gallery</a></li><li><a href="/demo/reviews/">Reviews</a></li><li><a href="/demo/faq/">FAQ</a></li><li><a href="/demo/articles/">Articles</a></li></ul></nav>
+      <nav aria-label="Services"><h3>Services</h3><ul><li><a href="/demo/services/cleaning/">Dryer Vent Cleaning</a></li><li><a href="/demo/services/repairs/">Vent Repair</a></li><li><a href="/demo/services/installations/">Vent Installation</a></li><li><a href="/demo/areas/">Service Areas</a></li><li><a href="/demo/booking/">Book Online</a></li></ul></nav>
+      <div><h3>Get in touch</h3><ul><li><a href="tel:+13472449382">347-244-9382</a></li><li><a href="mailto:office@dryer-ventservices.com">office@dryer-ventservices.com</a></li><li><a href="https://wa.me/13472449382" target="_blank" rel="noopener">WhatsApp Business</a></li></ul></div>
     </div>
-    <nav aria-label="Explore">
-      <h3>Explore</h3>
-      <ul>
-        <li><a href="/demo/">Home</a></li>
-        <li><a href="/demo/about/">About</a></li>
-        <li><a href="/demo/gallery/">Gallery</a></li>
-        <li><a href="/demo/reviews/">Reviews</a></li>
-        <li><a href="/demo/faq/">FAQ</a></li>
-        <li><a href="/demo/articles/">Articles</a></li>
-      </ul>
-    </nav>
-    <nav aria-label="Services">
-      <h3>Services</h3>
-      <ul>
-        <li><a href="/demo/services/cleaning/">Dryer Vent Cleaning</a></li>
-        <li><a href="/demo/services/repairs/">Vent Repair</a></li>
-        <li><a href="/demo/services/installations/">Vent Installation</a></li>
-        <li><a href="/demo/areas/">Service Areas</a></li>
-        <li><a href="/demo/booking/">Book Online</a></li>
-      </ul>
-    </nav>
-    <div>
-      <h3>Get in Touch</h3>
-      <ul class="contact-list">
-        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg><a class="footer-phone" href="tel:+13472449382">347-244-9382</a></li>
-        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg><a href="mailto:office@dryer-ventservices.com">office@dryer-ventservices.com</a></li>
-        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"></path><circle cx="12" cy="10" r="3"></circle></svg><span>Staten Island, New York<br>Serving homes across the area</span></li>
-        <li><a href="https://wa.me/13472449382" target="_blank" rel="noopener" class="footer-wa"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335 .157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg><span>Prefer to chat? Message us on WhatsApp Business and we will take it from there.</span></a></li>
-      </ul>
-    </div>
-  </div>
-  <div class="footer-bottom">
-    <div class="footer-bottom-inner">
-      <span>&copy; <span id="copyright-year">2026</span> <span class="footer-copy-brand">Dryer Vent <span class="footer-copy-services">Services</span></span>. All rights reserved.</span>
-      <span>Cleaning - Repairs - Installations</span><a class="footer-terms" href="https://pro.housecallpro.com/DryerVentServices/556059/terms" target="_blank" rel="noopener">Terms and conditions</a>
-    </div>
+    <div class="foot-base"><span>© <span data-year>2026</span> Dryer Vent Services. All rights reserved.</span><span>Cleaning - Repairs - Installations</span><a href="https://pro.housecallpro.com/DryerVentServices/556059/terms" target="_blank" rel="noopener">Terms and conditions</a></div>
   </div>
 </footer>
-<button class="back-to-top" id="back-to-top" aria-label="Back to top"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m18 15-6-6-6 6"/></svg></button>
-<script>
-(function(){var b=document.getElementById('back-to-top');if(!b)return;function t(){b.classList.toggle('show',window.scrollY>600)}window.addEventListener('scroll',t,{passive:true});t();b.addEventListener('click',function(){window.scrollTo({top:0,behavior:'smooth'})});})();
-</script>
-
-<script>
-  document.getElementById("copyright-year").textContent = new Date().getFullYear();
-</script>
-
-<div class="mobile-cta">
-  <a href="/demo/booking/" class="cta-book">Book Now</a>
-  <a href="tel:+13472449382" class="cta-call">Call</a>
-  <a href="https://wa.me/13472449382" target="_blank" rel="noopener" class="cta-wa" aria-label="WhatsApp Business"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg></a>
-</div>
-
-<script>
-const NAMES=[
-  {name:"Gallery-36",w:720,h:1559,alt:"Lint pulled out of a dryer vent, piled on the ground"},
-  {name:"Gallery-33",w:720,h:1560,alt:"Inside view of a dryer vent duct with lint lining the walls"},
-  {name:"Gallery-34",w:720,h:1560,alt:"Exterior dryer vent opening with the cover removed for cleaning"},
-  {name:"Gallery-40",w:720,h:1559,alt:"Dryer vent duct packed with compacted lint before cleaning"},
-  {name:"Gallery-29",w:720,h:1559,alt:"Lint-coated exterior dryer vent hood flap"},
-  {name:"Gallery-38",w:720,h:1559,alt:"Cleaning rod running through a dryer vent duct"},
-  {name:"Gallery-35",w:720,h:1559,alt:"Ladder set up against a brick building to reach a high dryer vent"},
-  {name:"Gallery-28",w:720,h:1560,alt:"Exterior louvered dryer vent clogged with lint"},
-  {name:"Gallery-39",w:720,h:1559,alt:"Dryer vent duct opening blocked with a thick lint layer"},
-  {name:"Gallery-18",w:720,h:1559,alt:"Dryer vent with a wire guard on a brick wall"},
-  {name:"Gallery-31",w:720,h:1559,alt:"White exterior dryer vent guard on a siding wall"},
-  {name:"Gallery-21",w:720,h:1559,alt:"Exterior dryer vent with a bird guard on vinyl siding"},
-  {name:"Gallery-37",w:720,h:1559,alt:"Exterior dryer vent opening full of lint before cleaning"},
-  {name:"Gallery-19",w:720,h:1559,alt:"Lint blockage deep inside a dryer vent duct"},
-  {name:"Gallery-43",w:720,h:1559,alt:"Dryer vent on the side wall of a house with vinyl siding"},
-  {name:"Gallery-26",w:720,h:1559,alt:"Foil flexible dryer vent duct seen from the inside"},
-  {name:"Gallery-25",w:720,h:1559,alt:"Rooftop dryer vent with a bird nest and debris"},
-  {name:"Gallery-16",w:720,h:1559,alt:"Dryer vent duct opening surrounded by lint"},
-  {name:"Gallery-27",w:720,h:1559,alt:"Lint caked around an exterior dryer vent hood"},
-  {name:"Gallery-30",w:720,h:1559,alt:"Small exterior dryer vent high on a siding wall"},
-  {name:"Gallery-17",w:720,h:1559,alt:"Brown louvered exterior dryer vent on siding"},
-  {name:"Gallery-20",w:720,h:1559,alt:"Dryer vent cover high on a house wall above a window"},
-  {name:"Gallery-15",w:720,h:1559,alt:"Brown exterior dryer vent with lint packed around the opening"},
-  {name:"Gallery-14",w:720,h:1559,alt:"Exterior dryer vent with a mesh bird guard"},
-  {name:"Gallery-11",w:720,h:1559,alt:"Clean metal dryer vent duct after cleaning"},
-  {name:"Gallery-7",w:720,h:1559,alt:"Damaged exterior dryer vent opening clogged with lint"},
-  {name:"Gallery-8",w:720,h:1559,alt:"White louvered exterior dryer vent on siding"},
-  {name:"Gallery-3",w:720,h:1559,alt:"Pile of lint removed from a dryer vent"},
-  {name:"Gallery-5",w:720,h:1559,alt:"White louvered dryer vent cover on siding"},
-  {name:"Gallery-6",w:720,h:1559,alt:"Foil dryer vent duct connected at the wall"},
-  {name:"Gallery-1",w:720,h:1559,alt:"Dryer vent duct opening with heavy lint buildup"},
-  {name:"Gallery-10",w:720,h:1559,alt:"Exterior dryer vent with a white bird guard on siding"},
-  {name:"Gallery-22",w:720,h:1559,alt:"Old brown dryer vent hood with lint and debris"},
-  {name:"Gallery-9",w:720,h:1559,alt:"Flexible foil dryer vent duct behind a laundry room dryer"},
-  {name:"Gallery-4",w:720,h:1559,alt:"Lint-covered louvered dryer vent cover on siding"},
-  {name:"Gallery-12",w:720,h:1559,alt:"Ladder against a house to reach a second-floor dryer vent"},
-  {name:"Gallery-2",w:720,h:1559,alt:"Lint built up inside a dryer vent duct opening"},
-  {name:"Gallery-13",w:720,h:1559,alt:"Exterior dryer vent with a mesh bird guard next to a downspout"}
-];
-
-const grid=document.getElementById('grid');
-const loadMoreBtn=document.getElementById('loadMore');
-const ctaWrap=document.getElementById('ctaWrap');
-let idx=0;
-
-// SMART CHUNK: 3 images on Mobile, 6 on Desktop
-const CHUNK = window.innerWidth < 768 ? 3 : 6;
-
-function makeFigure(item){
-  const base=item.name;
-  const fig=document.createElement('figure');
-  const img=document.createElement('img');
-  img.loading='lazy';
-  img.width=item.w;
-  img.height=item.h;
-  img.alt=item.alt;
-  img.src=`/images/gallery/${base}.webp`;
-  const fallbacks=[`/images/gallery/${base}.jpg`,`/images/gallery/${base}.jpeg`,'/images/gallery/social-preview.jpg'];
-  img.onerror=function(){
-    const next=fallbacks.shift();
-    if(next){ this.src=next; } else { this.onerror=null; }
-  };
-  fig.appendChild(img);
-  const cap=document.createElement('figcaption');
-  cap.textContent=item.alt;
-  fig.appendChild(cap);
-  return fig;
-}
-
-function loadNext(n=CHUNK){
-  const end=Math.min(idx+n,NAMES.length);
-  for(let i=idx;i<end;i++){grid.appendChild(makeFigure(NAMES[i]));}
-  idx=end;
-  if(idx>=NAMES.length){
-    const link=document.createElement('a');
-    link.href='/booking/';
-    link.className='loadmore-link';
-    link.textContent='Book Your Cleaning';
-    ctaWrap.replaceChildren(link);
-  }
-}
-document.addEventListener('DOMContentLoaded',()=>{
-  // הסרנו את הפעלת loadNext בפתיחת הדף כדי שלא יטען 12 תמונות ביחד
-  loadMoreBtn.addEventListener('click',()=>loadNext(CHUNK));
-});
-</script>
-
-<script src="/script.js" defer></script>
-
-<p class="demo-flag">Demo, not the live site</p>
-<script src="/demo/demo-guard.js"></script>
-<script src="/demo/hero-flow.js" defer></script>
+<nav class="dock" aria-label="Quick actions"><a href="/demo/booking/">Book Now</a><a href="tel:+13472449382">Call</a><a href="https://wa.me/13472449382" target="_blank" rel="noopener">WhatsApp</a></nav>
+<div class="demo-flag">Demo</div>
+<div class="toast" role="status" aria-live="polite"></div>
+<div class="curtain" aria-hidden="true"></div>
+<script src="/demo/vendor/gsap.min.js" defer></script><script src="/demo/vendor/ScrollTrigger.min.js" defer></script><script src="/demo/vendor/lenis.min.js" defer></script><script src="/demo/air.js" defer></script><script src="/demo/site.js" defer></script>
 </body>
 </html>

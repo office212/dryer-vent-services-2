@@ -1,92 +1,65 @@
-# Redesign demo
+# Redesign demo ("Thermal")
 
-A separate copy of the whole site (58 pages) with a new design layer, for review. The live pages,
-`styles.css` and `script.js` are only read, never changed, and every demo page is marked `noindex`.
+A full redesign of the site, built as a separate set of pages under `/demo/`. **The live site is not changed**: no file outside `demo/` is edited, and every demo page is marked `noindex`.
 
-Open it by serving the repository root and visiting `/demo/`:
+## How it is built
 
-```sh
-python3 demo/build.py         # rebuilds every demo page from the live pages
-python3 -m http.server 8000   # then http://localhost:8000/demo/
-```
+`python3 demo/build.py` reads the live pages, takes their text, images and links (`src/extract.py`), and writes 58 new pages from new templates. Nothing is copied from the live layout or stylesheets. After a change to the live site, run the command again.
 
-Links inside the demo stay inside the demo. Google Analytics and the online booking widget are
-removed, the booking buttons and the contact form do nothing except show a short notice
-(`demo-guard.js`).
+`python3 demo/build.py --standalone <folder>` writes a self-contained copy with relative links and its own images, for previewing outside the repository.
 
-## What is in it
+To view: `python3 -m http.server 8000` in the repository root, then open `http://localhost:8000/demo/`.
 
-| Part | File | Source skill |
-|---|---|---|
-| Design layer for every page | `redesign.css` | Taste Skill (Leonxlnx/taste-skill) |
-| Airflow background in every page opening | `hero-flow.js` | Algorithmic Art (anthropics/skills) |
-| Homepage "How a cleaning works" 3D section | `vent-story.js`, `demo.css` | Three.js, GSAP and GSAP ScrollTrigger Storytelling (MengTo/Skills) |
-| Page generator | `build.py` | |
+| File | What it does |
+| --- | --- |
+| `build.py` | Templates for every page type and the build |
+| `src/extract.py` | Reads content from the live pages (read-only) |
+| `site.css` | The whole design: tokens, type, layout, components |
+| `site.js` | Menu, smooth scroll, text reveals, sliders, page transition, demo safety switches |
+| `air.js` | The live background on every page (WebGL) |
+| `tunnel.js` | The homepage 3D story (Three.js, loaded only when needed) |
+| `vendor/` | Three.js r170, GSAP 3.12.5 + ScrollTrigger, Lenis 1.3.11, unchanged |
 
-`vendor/` holds Three.js r170 (MIT) and GSAP 3.12.5 with ScrollTrigger (GreenSock standard licence),
-unchanged. The generated `index.html` files are build output: edit `build.py` or the stylesheets,
-not the pages.
+## The design
 
-### The design layer
+One dark world instead of light pages with sections. Three ideas carry it:
 
-`build.py` adds marker classes (`rd-hero`, `rd-closing`, `rd-card`, `rd-call`, `rd-btn`, `rd-eyebrow`)
-to parts that each page names differently, so one stylesheet restyles all of them.
+- **Heat to clear air.** The background of every page is moving airflow. It is orange at the top of a page and turns blue as you scroll to the bottom, the way a vent line goes from clogged and hot to clear.
+- **Giant condensed type.** Headlines are set in Big Shoulders Display, uppercase, as large as the screen allows. Body text is Hanken Grotesk; small labels are JetBrains Mono.
+- **The work is the picture.** Real job photos (inside the duct, before and after) are the imagery; the 3D scene on the homepage flies through a vent line while it is brushed clean.
 
-- Headings move from Playfair Display to Instrument Sans, large and tight. Body text stays Inter.
-  The heading face is one variable, `--rd-display`, at the top of `redesign.css`.
-- Every page opens the same way: one large left-aligned headline over the airflow drawing, one
-  orange button, the phone number as a text link.
-- Small uppercase labels, the italic orange accent words, row numbers, shadows and the pulsing
-  button are removed.
-- One header on every page: a single row, translucent, with a dark "Contact Us" button. Between
-  761px and 1139px the menu wraps to a second row (the live header runs off the edge there).
-- Cards are flat white with a hairline border and one radius. Buttons are one pill shape.
-- Every page ends on the same night-navy closing section with a large line and the booking action.
-- Colours are the brand's: navy ink, one orange, warm paper ground.
+Skills used: Taste Skill (direction, type, restraint rules), Algorithmic Art (the seeded airflow background, philosophy below), and Meng To's web-design skills (GSAP ScrollTrigger storytelling, Three.js scroll world, horizontal scroll scenes, scroll-scrubbed word reveal, masked reveal, marquee loop, scroll progress timeline, cinematic GSAP + Lenis motion system).
 
-### Homepage
+### Thermal Drift (the background)
 
-The homepage adds the pinned 3D section and a closing booking step. The copy in the 3D section is
-the "Our Process" text from the cleaning page, word for word.
+A stream function: straight flow, bent by slow seeded noise and by one unseen obstruction. Its level lines are drawn as thin streamlines, with short pulses travelling along them, over a faint heat haze. The seed is fixed (20200), so the drawing is the same on every visit.
 
-### Hero background: "Laminar Drift"
-
-Air has no shape of its own. It is only seen by what it carries and by what stands in its way. This
-piece draws that: a field of thin lines moving left to right, each one a path a single thread of air
-would take.
-
-The field is the textbook flow of an ideal fluid past a round body, with a slow layer of seeded noise
-laid over it so no two lines agree exactly. Nothing is drawn where the body is. The lines part before
-it, crowd and speed up beside it, and close again behind it. The eye reads a blockage that is never
-shown, which is the whole trade in one picture: the lint is inside the wall, and what you notice is
-what the air does.
-
-Every line is a particle with a short memory. It leaves a trail that fades, runs out of life, and
-starts again at the left edge. Most lines are the navy of the brand, kept faint; about one in ten is
-the orange, like warmth carried out of the machine. Behind the headline the lines are held back so
-the words stay first.
-
-The seed is fixed, so the picture is the same on every visit and on every device of the same width.
-Line count, speed, turbulence, fade and the share of orange lines are the only settings, at the top
-of `hero-flow.js`. The values were tuned by eye over many passes until the field reads as calm air
-and not as decoration.
-
-### Performance and motion settings
+## Performance budgets
 
 | | Desktop | Tablet | Phone |
-|---|---|---|---|
-| Hero lines | 420 | 230 | 90 |
-| Hero pixel ratio | up to 2 | up to 2 | 1 |
-| Lint pieces in the 3D scene | 320 | 320 | 110 |
-| Air streaks in the 3D scene | 220 | 220 | 70 |
-| 3D pixel ratio, antialiasing | up to 2, on | up to 2, on | up to 1.5, off |
-| Pinned scroll length | 220% | 220% | 140% |
+| --- | --- | --- | --- |
+| Background lines | 64 | 44 | 24 |
+| Background resolution (canvas px per CSS px) | 0.75 | 0.75 | 0.5 |
+| Background frame rate | display rate | display rate | about 30 |
+| 3D lint pieces | 1800 | 1800 | 520 |
+| 3D air streaks | 240 | 240 | 70 |
+| 3D pixel ratio / antialiasing | up to 2 / on | up to 2 / on | up to 1.5 / off |
+| 3D scroll length | 4 screens | 4 screens | 2.6 screens |
+| Smooth scroll (Lenis) | mouse only | off on touch | off |
+| Sideways services row | pinned | native swipe | native swipe |
 
-Both canvases stop drawing when they are off screen or the tab is hidden. Three.js is only fetched
-when the 3D section comes near the screen.
+Both canvases stop drawing when they are off screen or the tab is hidden. Three.js is downloaded only when the 3D section comes near the screen.
 
-With the system setting "Reduce motion" on: the hero is one finished still frame with no animation
-loop; the 3D section does not pin or scrub, shows all three steps as a plain list, and renders one
-still frame of the clear vent line; scroll reveals and transitions are off.
+## Reduced motion
 
-Without WebGL or without JavaScript the three steps remain as plain text.
+With the system setting "reduce motion" on:
+
+- the background is one still frame (it only redraws to follow the scroll colour);
+- the 3D section is not pinned or scrubbed: all four steps are shown as a list over one still frame of the clean line;
+- no smooth scroll, no text reveals, no counters, no page transition, and the marquees become plain wrapped lists.
+
+## Demo safety
+
+- Booking buttons on the booking page and the contact form show a "Demo" message. Nothing is booked or sent.
+- No analytics, no booking widget, no reCAPTCHA and no visitor lookups are loaded.
+- The only outside requests are Google Fonts, and two live frames that load when scrolled to: the reviews widget on the reviews page (it brings its own scripts from its provider) and a Google map on each area page.

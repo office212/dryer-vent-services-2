@@ -1,480 +1,171 @@
 <!DOCTYPE html>
-<html lang="en" class="no-js">
+<html lang="en">
 <head>
-  <meta name="robots" content="noindex, nofollow">
-<script>document.documentElement.classList.remove("no-js");</script>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Demo: Dryer Vent Cleaning Staten Island | Dryer Vent Services NY & NJ</title>
-
-  <meta name="description" content="Professional dryer vent cleaning, repair, and installation in Staten Island, NY and NJ. Prevent fires, save energy, and get fast, reliable service. Book today!">
-  <link rel="stylesheet" href="/styles.css">
-  <link rel="icon" href="/favicon.ico">
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
-  
-  
-
-  <style>
-    /* תיקון נגישות: מסגרת ברורה למנווטי מקלדת */
-    *:focus-visible {
-      outline: 3px solid #C2570B !important;
-      outline-offset: 2px !important;
-    }
-
-    /* Tagline unification: 12px/.08em like all other pages */ body.home .brand-text span{font-size:12px;letter-spacing:0.08em;} /* --- Hero Section --- */
-    .hero-modern {
-      position: relative;
-      background: #1B365D; 
-      
-      
-      padding: 100px 20px; 
-      color: #ffffff; 
-    }
-
-    .hero-inner {
-      position: relative;
-      z-index: 2;
-      max-width: 700px;
-      margin: 0; 
-      text-align: left; 
-    }
-
-    .hero-title {
-      font-size: 3rem;
-      color: #ffffff;
-      margin-bottom: 20px;
-      line-height: 1.2;
-      font-weight: 800;
-      text-shadow: 0 2px 5px rgba(0,0,0,0.6); 
-    }
-
-    .hero-sub {
-      font-size: 1.15rem;
-      color: #f8fafc; 
-      margin-bottom: 30px;
-      line-height: 1.5;
-      max-width: 600px; 
-      text-shadow: 0 1px 3px rgba(0,0,0,0.5); 
-    }
-
-    .hero-actions {
-      display: flex;
-      justify-content: flex-start; 
-      gap: 15px;
-    }
-
-    .trust-bar {
-      background: #fdfdfe;
-      border-top: 1px solid #edf2f7;
-      border-bottom: 1px solid #edf2f7;
-      padding: 20px 0;
-    }
-
-    .trust-container {
-      max-width: 1100px;
-      margin: 0 auto;
-      display: flex;
-      justify-content: space-around;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 20px;
-    }
-
-    .trust-item {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      color: #2d3748;
-      font-size: 0.95rem;
-      font-weight: 600;
-      letter-spacing: -0.01em;
-    }
-
-    .trust-icon {
-      color: #C2570B;
-      width: 24px;
-      height: 24px;
-      flex-shrink: 0;
-    }
-
-    @media (max-width: 767px) {
-      .hero-modern { padding: 50px 20px; }
-      .hero-title { font-size: 2rem; }
-      .hero-sub { font-size: 1rem; margin-bottom: 25px; }
-      .hero-inner { text-align: center; margin: 0 auto; } 
-      .hero-actions { flex-direction: row; justify-content: center; align-items: center; gap: 10px;} .hero-actions .btn { padding: 14px 14px; white-space: nowrap; }
-      .trust-container { gap: 16px; padding: 0 15px; }
-      .trust-item { font-size: 0.85rem; width: 45%; justify-content: flex-start; }
-      .burger { margin-left: initial !important; }
-    }
-    @media (min-width: 768px) { body.home .hero-modern h1.hero-title { font-size: 3.75rem; } } /* Homepage hero faded background, owner-approved 48% presence: original hero image under a 52% ivory wash */ body.home .hero-modern{background-color:#fdf8f0;background-image:linear-gradient(rgba(253,248,240,0.52),rgba(253,248,240,0.52)),url('/images/gallery/hero-bg.jpg');background-image:linear-gradient(rgba(253,248,240,0.52),rgba(253,248,240,0.52)),image-set(url('/images/gallery/hero-bg.webp') type('image/webp'),url('/images/gallery/hero-bg.jpg') type('image/jpeg'));background-size:cover;background-position:center;background-repeat:no-repeat;}
-
-    /* עיצוב רשת השירותים */
-    .services-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-      gap: 30px;
-      margin-top: 40px;
-      margin-bottom: 40px;
-    }
-
-    .service-card {
-      background: var(--bg-alt, #ffffff);
-      border: 1px solid var(--border, #e6eaf2);
-      border-radius: 16px;
-      overflow: hidden;
-      text-decoration: none;
-      color: var(--text, #333333);
-      transition: transform 0.3s ease, box-shadow 0.3s ease;
-      display: flex;
-      flex-direction: column;
-    }
-
-    .service-card:hover {
-      transform: translateY(-5px);
-      box-shadow: 0 10px 25px rgba(27, 54, 93, 0.1);
-    }
-
-    .service-card-img {
-      width: 100%;
-      height: 220px;
-      object-fit: cover;
-      border-bottom: 3px solid var(--orange, #C2570B);
-    }
-
-    .service-card-content {
-      padding: 25px;
-      flex-grow: 1;
-      display: flex;
-      flex-direction: column;
-    }
-
-    .service-card-title {
-      font-size: 1.3rem;
-      color: var(--blue, #1B365D);
-      margin-top: 0;
-      margin-bottom: 10px;
-      font-weight: 800;
-    }
-
-    .service-card-desc {
-      font-size: 0.95rem;
-      color: var(--muted, #64748b);
-      margin-bottom: 20px;
-      line-height: 1.5;
-      flex-grow: 1;
-    }
-
-    .service-card-link {
-      display: inline-block;
-      color: var(--orange, #C2570B);
-      font-weight: 600;
-      font-size: 0.95rem;
-      display: flex;
-      align-items: center;
-      gap: 5px;
-      margin-top: auto;
-    }
-
-    .service-card-link svg {
-      width: 16px;
-      height: 16px;
-      transition: transform 0.2s ease;
-    }
-
-    .service-card:hover .service-card-link svg {
-      transform: translateX(4px);
-    }
-  /* Center View All Services vertically: 40px above and below; Visual centering at every width: the last row's 28px padding sits above its border and the dark section's 60px top padding sits inside the dark background, so the gaps framing the button are row border to button and button to dark edge; both are now 40px */ body.home .home-services-section { padding-bottom: 40px; } body.home .home-services-section .services-grid + .center, body.home .home-services-section .home-services + .center { margin-top: 40px; } body .home-faq .faq-item{background:transparent;border:0;border-bottom:1px solid #e5dcc9;border-radius:0;box-shadow:none;margin-bottom:0;overflow:hidden}body .home-faq .faq-item:first-child{border-top:1px solid #e5dcc9}body .home-faq .faq-item .faq-q{display:flex;width:100%;background:transparent;border:0;text-align:left;cursor:pointer;padding:22px 0;gap:16px;align-items:center;font-family:"Playfair Display",Georgia,serif;font-weight:600;color:#1b365d;font-size:1.05rem}body .home-faq .faq-item .faq-q>span:first-of-type{flex:1}body .home-faq .faq-chevron{flex:0 0 32px;width:32px;height:32px;border:1px solid #e5dcc9;border-radius:50%;display:flex;align-items:center;justify-content:center}body .home-faq .faq-chevron::before{content:"+";color:#C2570B;font-size:1.4rem;line-height:1;font-weight:700;display:inline-block;transition:transform.45s cubic-bezier(.22,.61,.21,1)}body .home-faq .faq-item.open .faq-chevron{border-color:#C2570B}body .home-faq .faq-item.open .faq-chevron::before{transform:rotate(45deg)}html.home-faq-js body .home-faq .faq-body{border-top:0;padding:0;color:#5d574d;font-size:15.5px;line-height:1.7;overflow:hidden;max-height:0;box-sizing:border-box;transition:max-height.45s cubic-bezier(.22,.61,.21,1)}html.home-faq-js body .home-faq .faq-item.open .faq-body{padding:10px 0 26px}body .back-to-top{background:#ffffff;color:#1b365d;border:1px solid #e5dcc9;box-shadow:0 10px 30px rgba(15,27,45,.08);width:48px;height:48px}body .back-to-top:hover{background:#C2570B;color:#ffffff;border-color:#C2570B}@media (max-width:767px){body .home-faq{padding-bottom:110px}}/* תיקון דגל הבעלים: שירותי דף הבית ללא תלות בריחוף - כל שירות מציג תמיד את התמונה שלו, כמו בנייד; חלונית התצוגה הדביקה מוסתרת */body.home .home-services{grid-template-columns:1fr;gap:0}body.home .home-services-preview{display:none}body.home .home-service-row{display:block}body.home .home-service-row-img{display:block}/* תיקון בעלים 15:23: דסקטופ בלבד (min-width:901px, מעל נקודת 900px של styles.css) - כל שירות: טקסט משמאל וכרטיס תמונה גבוה מימין, ללא ריחוף; נייד (עד 900px) ללא שינוי */@media (min-width:901px){body.home .home-service-row{display:flex;gap:24px}body.home .home-service-row>div{display:grid;grid-template-columns:minmax(0,1fr) 236px;grid-template-rows:auto auto auto;gap:0 24px;align-items:start;flex:1;min-width:0}body.home .home-service-title,body.home .home-service-desc,body.home .home-service-link{grid-column:1}body.home .home-service-title{grid-row:1}body.home .home-service-desc{grid-row:2}body.home .home-service-link{grid-row:3}body.home .home-service-row-img{grid-column:2;grid-row:1/-1;width:100%;height:auto;aspect-ratio:16/10;margin-top:0;object-fit:cover;border-radius:12px;align-self:start}/* תיקון בעלים 15:35: דסקטופ בלבד - כרטיס תמונה 380px במקום 520px, כותרת 2rem ותיאור 1.1rem לאיזון פרופורציות; נייד ללא שינוי */body.home .home-service-title{font-size:2rem}body.home .home-service-desc{font-size:1.1rem;line-height:1.65}}/* Punch 4: tighten FAQ to Testimonials gap */body.home .home-faq{padding-bottom:30px}body.home .home-reviews{padding-top:30px}</style>
-  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/demo/redesign.css">
-  <link rel="stylesheet" href="/demo/demo.css">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Demo: Dryer Vent Cleaning Staten Island | Dryer Vent Services NY &amp; NJ</title>
+<meta name="description" content="Professional dryer vent cleaning, repair, and installation in Staten Island, NY and NJ. Prevent fires, save energy, and get fast, reliable service. Book today!">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#07090d">
+<link rel="icon" href="/favicon.ico">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800;900&family=Hanken+Grotesk:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="/demo/site.css">
 </head>
-
-<body class="rd home" data-page="home">
-
-  <header class="site-header">
-    <div class="container nav-wrap">
-      <a class="brand" href="/demo/" aria-label="Dryer Vent Services Homepage">
-        <img src="/logo.webp" alt="Dryer Vent Services Logo" class="logo" loading="eager" fetchpriority="high" width="80" height="47" onerror="this.onerror=null;this.src='/logo.png';">
-        <div class="brand-text"><strong>Dryer Vent Services</strong><span class="tagline"><span class="tagline-first">Cleaning</span><span class="tagline-sep"> - </span><br class="tagline-break"><span class="tagline-rest">Repairs - Installations</span></span></div>
-      </a>
-      <nav class="site-nav" id="site-nav" aria-label="Main menu">
-         
-        <a href="/demo/" class="active" aria-current="page">Home</a><a href="/demo/services/">Services</a><a href="/demo/gallery/">Gallery</a><a href="/demo/reviews/">Reviews</a><a href="/demo/faq/">FAQ</a><a href="/demo/articles/">Articles</a><a href="/demo/areas/">Service Areas</a><a href="/demo/booking/">Book Online</a><a href="/demo/about/">About</a><a class="cta" href="/demo/contact/">Contact Us</a>
-         
-         
-         
-         
-         
-         
-         
-         
-      </nav>
-      <button class="burger" id="burger" aria-expanded="false" aria-label="Toggle menu" aria-controls="site-nav"><span></span><span></span><span></span></button>
+<body class="pg-home">
+<a class="sr" href="#main">Skip to content</a>
+<canvas class="air" id="air" aria-hidden="true"></canvas><div class="air-veil" aria-hidden="true"></div>
+<header class="top">
+  <div class="top-in">
+    <a class="brand" href="/demo/" aria-label="Dryer Vent Services, home"><svg class="brand-mark" viewBox="0 0 40 40" fill="none" aria-hidden="true"><circle cx="20" cy="20" r="18.5" stroke="currentColor" stroke-width="2"/><path d="M8 15c6-3 10 3 16 0s6-2 8-1M8 21c6-3 10 3 16 0s6-2 8-1M8 27c6-3 10 3 16 0s6-2 8-1" stroke="#ff5b1f" stroke-width="2.2" stroke-linecap="round"/></svg><span class="brand-name">Dryer Vent<br><span>Services</span></span></a>
+    <nav class="top-nav" aria-label="Main"><a href="/demo/services/">Services</a><a href="/demo/areas/">Areas</a><a href="/demo/articles/">Articles</a><a href="/demo/reviews/">Reviews</a><a href="/demo/about/">About</a></nav>
+    <a class="link phone" href="tel:+13472449382">347-244-9382</a>
+    <a class="btn small" href="/demo/booking/">Book<svg class="arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16M13 5l7 7-7 7"/></svg></a>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu"><span class="bars" aria-hidden="true"></span><span class="menu-btn-label">Menu</span></button>
+  </div>
+</header>
+<div class="menu" id="menu">
+  <div class="menu-in">
+    <nav aria-label="All pages"><ul class="menu-list"><li><a href="/demo/" aria-current="page">Home</a></li><li><a href="/demo/services/">Services</a></li><li><a href="/demo/areas/">Service Areas</a></li><li><a href="/demo/gallery/">Gallery</a></li><li><a href="/demo/reviews/">Reviews</a></li><li><a href="/demo/articles/">Articles</a></li><li><a href="/demo/about/">About</a></li><li><a href="/demo/faq/">FAQ</a></li><li><a href="/demo/contact/">Contact</a></li></ul></nav>
+    <div class="menu-side">
+      <div><h3>Call</h3><a class="big-phone" href="tel:+13472449382">347-244-9382</a></div>
+      <div><h3>Write</h3><ul><li><a class="link" href="mailto:office@dryer-ventservices.com">office@dryer-ventservices.com</a></li><li><a class="link" href="https://wa.me/13472449382" target="_blank" rel="noopener">WhatsApp Business</a></li></ul></div>
+      <div><a class="btn" href="/demo/booking/">Book Online Now<svg class="arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16M13 5l7 7-7 7"/></svg></a></div>
     </div>
-  </header>
-<main>
-
-  <section class="hero-modern rd-hero">
-    <canvas class="demo-hero-art" id="hero-art" aria-hidden="true"></canvas>
-    <div class="container hero-inner">
-      <h1 class="hero-title">Expert Dryer Vent<br>Cleaning & Repair</h1>
-      <p class="hero-sub">Prevent fires, save energy, and dry clothes faster with professional dryer vent services in Staten Island, NY & NJ.</p>
-      <div class="hero-actions">
-        <a href="/demo/booking/" class="btn btn--primary">Book Now</a>
-        <a href="tel:+13472449382" class="rd-call" aria-label="Call us at 3 4 7. 2 4 4. 9 3 8 2.">Call 347-244-9382</a>
-      </div>
+  </div>
+</div>
+<main id="main">
+<section class="hero">
+  <div class="port" aria-hidden="true"><img src="/assets/img/before-after/ba01-before.webp" alt="" width="800" height="1200"></div>
+  <div class="wrap hero-main">
+    <h1 class="d1 hero-title" data-split>Expert Dryer Vent Cleaning &amp; Repair</h1>
+    <div class="hero-row">
+      <p class="lead">Prevent fires, save energy, and dry clothes faster with professional dryer vent services in Staten Island, NY &amp; NJ.</p>
+      <div class="actions"><a class="btn big" href="/demo/booking/">Book Now<svg class="arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16M13 5l7 7-7 7"/></svg></a><a class="link phone" href="tel:+13472449382">Call 347-244-9382</a></div>
     </div>
-  </section>
+  </div>
+  <div class="wrap"><ul class="readouts"><li><i></i>Serving NY &amp; NJ Since 2020</li><li><i></i>Professional &amp; Reliable</li><li><i></i>5-Star Google Rated</li><li><i></i>2,000+ Happy Customers</li></ul></div>
+</section>
 
-  <div class="trust-bar">
-    <div class="trust-container">
-      <div class="trust-item">
-        <svg class="trust-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>
-        <span>Serving NY & NJ Since 2020</span>
-      </div>
-      <div class="trust-item">
-        <svg class="trust-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg>
-        <span>Professional & Reliable</span>
-      </div>
-      <div class="trust-item">
-        <svg class="trust-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"></path></svg>
-        <span>5-Star Google Rated</span>
-      </div>
-      <div class="trust-item">
-        <svg class="trust-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>
-        <span>2,000+ Happy Customers</span>
+<div class="mq"><div class="mq-track"><div><a href="/demo/areas/staten-island/">Staten Island, NY</a><i class="dot"></i><a href="/demo/areas/brooklyn/" class="hollow">Brooklyn, NY</a><i class="dot"></i><a href="/demo/areas/queens/">Queens, NY</a><i class="dot"></i><a href="/demo/areas/five-towns/" class="hollow">Five Towns, NY</a><i class="dot"></i><a href="/demo/areas/monsey/">Monsey, NY</a><i class="dot"></i><a href="/demo/areas/upstate-ny/" class="hollow">Upstate NY (Summer)</a><i class="dot"></i><a href="/demo/areas/lakewood/">Lakewood, NJ</a><i class="dot"></i><a href="/demo/areas/linden/" class="hollow">Linden, NJ</a><i class="dot"></i><a href="/demo/areas/clifton/">Clifton &amp; Passaic, NJ</a><i class="dot"></i><a href="/demo/areas/edison/" class="hollow">Edison, NJ</a><i class="dot"></i><a href="/demo/areas/teaneck/">Teaneck, NJ</a><i class="dot"></i><a href="/demo/areas/fair-lawn/" class="hollow">Fair Lawn, NJ</a><i class="dot"></i></div><div aria-hidden="true"><a href="/demo/areas/staten-island/" tabindex="-1">Staten Island, NY</a><i class="dot"></i><a href="/demo/areas/brooklyn/" class="hollow" tabindex="-1">Brooklyn, NY</a><i class="dot"></i><a href="/demo/areas/queens/" tabindex="-1">Queens, NY</a><i class="dot"></i><a href="/demo/areas/five-towns/" class="hollow" tabindex="-1">Five Towns, NY</a><i class="dot"></i><a href="/demo/areas/monsey/" tabindex="-1">Monsey, NY</a><i class="dot"></i><a href="/demo/areas/upstate-ny/" class="hollow" tabindex="-1">Upstate NY (Summer)</a><i class="dot"></i><a href="/demo/areas/lakewood/" tabindex="-1">Lakewood, NJ</a><i class="dot"></i><a href="/demo/areas/linden/" class="hollow" tabindex="-1">Linden, NJ</a><i class="dot"></i><a href="/demo/areas/clifton/" tabindex="-1">Clifton &amp; Passaic, NJ</a><i class="dot"></i><a href="/demo/areas/edison/" class="hollow" tabindex="-1">Edison, NJ</a><i class="dot"></i><a href="/demo/areas/teaneck/" tabindex="-1">Teaneck, NJ</a><i class="dot"></i><a href="/demo/areas/fair-lawn/" class="hollow" tabindex="-1">Fair Lawn, NJ</a><i class="dot"></i></div></div></div>
+
+<section class="sec">
+  <div class="wrap">
+    <p class="statement" data-scrub>We specialize exclusively in dryer vent systems: cleaning, repairs and full installations. Because this is all we do, we do it right.</p>
+    <div class="actions" style="margin-top:clamp(28px,4vw,60px)" data-reveal><a class="link" href="/demo/about/">Who We Are <svg class="arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16M13 5l7 7-7 7"/></svg></a></div>
+  </div>
+</section>
+
+<section class="tunnel" data-tunnel aria-label="Our Process: a 3D illustration of a vent line being cleaned">
+  <div class="tunnel-stage">
+    <canvas class="tunnel-canvas" aria-hidden="true"></canvas>
+    <div class="tunnel-ui">
+      <div class="tunnel-head"><h2 class="d4">Our Process</h2><span class="tag is-cool">3D illustration</span></div>
+      <div></div>
+      <div>
+        <div class="tunnel-steps"><div class="tunnel-step is-on"><h3 class="d3">Why Deep Cleaning is Essential</h3><p>Over time, lint bypasses your dryer&#x27;s filter and accumulates inside the vent line. This hidden buildup restricts airflow, forcing your dryer to work twice as hard and creating a highly flammable environment.</p></div><div class="tunnel-step"><h3 class="d3">Assessment &amp; Testing</h3><p>We measure current airflow levels and inspect the entire vent line to identify hidden clogs, disconnected joints, or damaged hoses before we begin.</p></div><div class="tunnel-step"><h3 class="d3">Deep Brushing &amp; Vacuuming</h3><p>Using specialized rotary brushes and high-powered vacuums, we scrub the interior of the duct from the dryer all the way to the exterior exhaust.</p></div><div class="tunnel-step"><h3 class="d3">Final Verification</h3><p>We clean the area around the machine, reconnect it using safe protocols, and measure the restored airflow to guarantee maximum efficiency.</p></div></div>
+        <div class="gauge" aria-hidden="true"><div class="gauge-row"><span>Airflow</span><span data-gauge-word>Restricted</span></div><div class="gauge-bar"><i></i></div></div>
       </div>
     </div>
   </div>
+</section>
 
-  <section class="section home-services-section" id="services">
-    <div class="container">
-      <div class="center reveal">
-        <p class="section-label rd-eyebrow">OUR SERVICES</p>
-        <h2>What We Do</h2>
-        <p class="muted">Expert residential dryer vent cleaning, repairs, and installations.</p>
-      </div>
-
-      <div class="services-grid reveal">
-        <a href="/demo/services/cleaning/" class="service-card">
-          <img src="/services/images/service-cleaning.webp" alt="Dryer vent deep cleaning in progress" class="service-card-img" loading="lazy" width="1500" height="2000" onerror="this.onerror=null;this.src='/services/images/service-cleaning.jpg';">
-          <div class="service-card-content">
-            <h3 class="service-card-title">Cleaning</h3>
-            <p class="service-card-desc">Thorough lint removal to restore airflow. Deep line cleaning, airflow check, and fire prevention, so clothes dry faster and your home stays safe.</p>
-            <span class="service-card-link">View Details <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span>
-          </div>
-        </a>
-
-        <a href="/demo/services/repairs/" class="service-card">
-          <img src="/services/images/service-repairs.webp" alt="Technician repairing a damaged dryer vent hose" class="service-card-img" loading="lazy" width="633" height="768" onerror="this.onerror=null;this.src='/services/images/service-repairs.jpg';">
-          <div class="service-card-content">
-            <h3 class="service-card-title">Repairs</h3>
-            <p class="service-card-desc">Fixing disconnected or damaged lines. Duct reconnection, pipe replacement, and code compliance, restoring safe airflow and peace of mind.</p>
-            <span class="service-card-link">View Details <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span>
-          </div>
-        </a>
-
-        <a href="/demo/services/installations/" class="service-card">
-          <img src="/services/images/service-installations.webp" alt="Newly installed rigid metal dryer vent system" class="service-card-img" loading="lazy" width="693" height="1500" onerror="this.onerror=null;this.src='/services/images/service-installations.jpg';">
-          <div class="service-card-content">
-            <h3 class="service-card-title">Installation</h3>
-            <p class="service-card-desc">Installing new dryer vents. Custom route installation, bird guards, and exterior wall venting, planned for safe, efficient drying from day one.</p>
-            <span class="service-card-link">View Details <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span>
-          </div>
-        </a>
-      </div>
-
-      <div class="center reveal"><a href="/demo/services/" class="btn btn-outline" style="color:#1B365D; border-color:#e6eaf2;">View All Services</a></div>
-    </div>
-  </section>
-
-  <section class="demo-story" id="how-it-works" aria-labelledby="demo-story-title">
-    <div class="demo-story-stage">
-      <div class="demo-story-visual">
-        <canvas id="vent-scene" aria-hidden="true"></canvas>
-        <p class="demo-story-note">3D illustration of a vent line</p>
-      </div>
-      <div class="demo-story-copy">
-        <h2 id="demo-story-title">How a cleaning works</h2>
-        <ol class="demo-steps">
-          <li class="demo-step is-active">
-            <h3>Assessment &amp; Testing</h3>
-            <p>We measure current airflow levels and inspect the entire vent line to identify hidden clogs, disconnected joints, or damaged hoses before we begin.</p>
-          </li>
-          <li class="demo-step">
-            <h3>Deep Brushing &amp; Vacuuming</h3>
-            <p>Using specialized rotary brushes and high-powered vacuums, we scrub the interior of the duct from the dryer all the way to the exterior exhaust.</p>
-          </li>
-          <li class="demo-step">
-            <h3>Final Verification</h3>
-            <p>We clean the area around the machine, reconnect it using safe protocols, and measure the restored airflow to guarantee maximum efficiency.</p>
-          </li>
-        </ol>
-        <div class="demo-progress" aria-hidden="true"><span></span></div>
-      </div>
-    </div>
-  </section>
-
-  <section class="section ba-section section-dark home-ba" id="before-after">
-    <div class="container">
-      <div class="center reveal">
-        <p class="section-label rd-eyebrow">THE DIFFERENCE</p>
-        <h2>Before and After</h2>
-        <p class="muted">Drag the slider to see the difference.</p>
-      </div>
-      <div class="ba-carousel reveal" aria-roledescription="carousel" aria-label="Before and after transformation example">
-        <div class="ba-arrow prev" id="ba-prev" role="button" aria-label="Previous example" tabindex="0">❮</div>
-        <div class="ba-arrow next" id="ba-next" role="button" aria-label="Next example" tabindex="0">❯</div>
-        <div class="ba-wrap">
-          <div class="ba-labels-container" aria-hidden="true"><span class="ba-label">Before</span><span class="ba-label">After</span></div>
-          <div class="ba-after"><img id="ba-after-img" src="/assets/img/before-after/ba18-after.webp" class="ba-img" alt="Dryer vent after professional cleaning - completely clear airflow" loading="lazy" width="800" height="1200"></div>
-          <img id="ba-before-img" src="/assets/img/before-after/ba18-before.webp" class="ba-img" alt="Clogged dryer vent before cleaning - heavy dangerous lint buildup" loading="lazy" width="800" height="1200">
-          <div class="ba-handle" role="slider" aria-valuenow="50" aria-valuemin="0" aria-valuemax="100" aria-label="Drag to compare before and after images" tabindex="0"></div>
-        </div>
-      </div>
-      <div class="center mt-20 reveal"><a href="/demo/gallery/" class="btn btn-outline" style="color:#1B365D; border-color:#e6eaf2;">See more photos</a></div>
-    </div>
-  </section>
-
-  <div class="wave-divider wave--to-dark" aria-hidden="true">
-    <svg viewBox="0 0 1200 120" preserveAspectRatio="none">
-        <path d="M0,0V46.29c47.79,22.2,103.59,32.17,158,28,70.36-5.37,136.33-33.31,206.8-37.5C438.64,32.43,512.34,53.67,583,72.05c69.27,18,138.3,24.88,209.4,13.08,36.15-6,69.85-17.84,104.45-29.34C989.49,25,1113-14.29,1200,52.47V0Z"></path>
-    </svg>
+<section class="hs" aria-label="Services">
+  <div class="wrap hs-head"><h2 class="d2" data-split>What We Do</h2><a class="link" href="/demo/services/">View All Services <svg class="arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16M13 5l7 7-7 7"/></svg></a></div>
+  <div class="hs-track"><a class="hs-card" href="/demo/services/cleaning/"><img src="/services/images/service-cleaning.webp" alt="Dryer vent cleaning service" loading="lazy" decoding="async">
+  <span class="hs-go" aria-hidden="true"><svg class="arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16M13 5l7 7-7 7"/></svg></span>
+  <span class="hs-card-in"><span class="hs-count">01 / 06</span><span class="d3" style="display:block">Dryer Vent Cleaning</span><p>Remove years of dangerous lint buildup. We restore airflow and prevent fire hazards with deep rotary brushing and powerful vacuums.</p></span></a><a class="hs-card" href="/demo/services/repairs/"><img src="/services/images/service-repairs.webp" alt="Dryer vent repair service" loading="lazy" decoding="async">
+  <span class="hs-go" aria-hidden="true"><svg class="arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16M13 5l7 7-7 7"/></svg></span>
+  <span class="hs-card-in"><span class="hs-count">02 / 06</span><span class="d3" style="display:block">Repairs &amp; Rerouting</span><p>We fix crushed, torn, or non-compliant ductwork. Our repairs meet strict safety codes using durable, rigid metal materials.</p></span></a><a class="hs-card" href="/demo/services/installations/"><img src="/services/images/service-installations.webp" alt="Dryer vent installation" loading="lazy" decoding="async">
+  <span class="hs-go" aria-hidden="true"><svg class="arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16M13 5l7 7-7 7"/></svg></span>
+  <span class="hs-card-in"><span class="hs-count">03 / 06</span><span class="d3" style="display:block">New Installations</span><p>Professional vent routing for new homes, renovations, or laundry relocations. Built for maximum efficiency from day one.</p></span></a><a class="hs-card" href="/demo/services/inspection/"><img src="/services/images/service-inspection.webp" alt="Dryer vent airflow inspection" loading="lazy" decoding="async">
+  <span class="hs-go" aria-hidden="true"><svg class="arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16M13 5l7 7-7 7"/></svg></span>
+  <span class="hs-card-in"><span class="hs-count">04 / 06</span><span class="d3" style="display:block">Airflow Inspection</span><p>Not sure if your vent is clogged? We use digital sensors to measure air velocity and identify hidden issues inside your walls.</p></span></a><a class="hs-card" href="/demo/services/bird-nest/"><img src="/services/images/service-bird-nest.webp" alt="Bird nest removal from vent" loading="lazy" decoding="async">
+  <span class="hs-go" aria-hidden="true"><svg class="arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16M13 5l7 7-7 7"/></svg></span>
+  <span class="hs-card-in"><span class="hs-count">05 / 06</span><span class="d3" style="display:block">Bird Nest Removal</span><p>Safely clear out nests and debris that block your vent and create fire risks. We sanitize the line to keep your home healthy.</p></span></a><a class="hs-card" href="/demo/services/bird-guard/"><img src="/services/images/service-bird-guard.webp" alt="Dryer vent bird guard installation" loading="lazy" decoding="async">
+  <span class="hs-go" aria-hidden="true"><svg class="arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16M13 5l7 7-7 7"/></svg></span>
+  <span class="hs-card-in"><span class="hs-count">06 / 06</span><span class="d3" style="display:block">Bird &amp; Pest Guards</span><p>Prevent birds from nesting in your vent with specialized guards that allow lint to escape while keeping animals out for good.</p></span></a>
+    <div class="hs-end"><p class="d3">Our Professional Services</p><a class="btn" href="/demo/booking/">Book Now<svg class="arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16M13 5l7 7-7 7"/></svg></a></div>
   </div>
+</section>
 
-  <section class="section home-faq" id="faq">
-    <div class="container">
-      <div class="center reveal">
-        <p class="section-label rd-eyebrow">ANSWERS</p>
-        <h2>Frequently Asked Questions</h2>
-        <p class="muted">Common questions about dryer vent maintenance.</p>
-      </div>
-      <div class="faq-grid reveal">
-        <div class="faq-item">
-          
-            <button class="faq-q" type="button" aria-expanded="false"><span>Why is dryer vent cleaning important?</span><span class="faq-chevron"></span></button>
-            <div class="faq-body">Cleaning your dryer vent prevents lint buildup, which is the #1 cause of dryer fires. It also helps your clothes dry faster and lowers your energy bills.</div>
-          
-        </div>
-        <div class="faq-item">
-          
-            <button class="faq-q" type="button" aria-expanded="false"><span>How often should I clean my dryer vent?</span><span class="faq-chevron"></span></button>
-            <div class="faq-body">Experts recommend cleaning your dryer vent at least once a year. Larger families may need it more often.</div>
-          
-        </div>
-        <div class="faq-item">
-          
-            <button class="faq-q" type="button" aria-expanded="false"><span>How do I know if my vent is clogged?</span><span class="faq-chevron"></span></button>
-            <div class="faq-body">Signs include clothes taking longer to dry, the dryer getting very hot, or a burning smell.</div>
-          
-        </div>
-      </div>
-      <div class="center mt-20 reveal"><a href="/demo/faq/" class="btn btn-outline">View All FAQs</a></div>
+<section class="sec solid">
+  <div class="wrap ba">
+    <div class="ba-view" data-reveal>
+      <img class="ba-before" src="/assets/img/before-after/ba01-before.webp" alt="Clogged dryer vent before cleaning - heavy dangerous lint buildup" width="800" height="1200">
+      <img class="ba-after" src="/assets/img/before-after/ba01-after.webp" alt="Dryer vent after professional cleaning - completely clear airflow" width="800" height="1200">
+      <span class="ba-lab b">Before</span><span class="ba-lab a">After</span>
+      <input type="range" min="0" max="100" value="50" step="0.1" aria-label="Slide between the before and after photo" id="ba-range">
+      <div class="ba-handle" aria-hidden="true"></div>
     </div>
-  </section>
-
-  <section class="section home-reviews" id="reviews">
-    <div class="container">
-      <div class="center reveal">
-        <p class="section-label rd-eyebrow">TESTIMONIALS</p>
-        <h2>Customer Reviews</h2>
-        <p class="muted">Rated 5 Stars on Google.</p>
-      </div>
-      <div class="reveal" style="max-width: 800px; margin: 0 auto; border-radius: 8px; box-shadow: 0 4px 6px rgba(0,0,0,0.05); background: #fff; -webkit-overflow-scrolling: touch;">
-        <iframe id="hcp-reviews-iframe" data-src="https://client.housecallpro.com/reviews/widget/93a75d59-cc4b-477a-9c90-d0a5905fd2fa" height="650" width="100%" style="border:none; display: block; overflow-y: auto;" scrolling="yes" title="Customer Reviews Widget from Housecall Pro"></iframe>
-      </div>
-      <div class="center mt-20 reveal"><a href="/demo/reviews/" class="btn btn-outline" style="color:#1B365D; border-color:#e6eaf2;">Read All Reviews</a></div>
+    <div class="ba-side">
+      <h2 class="d2" data-split>Before and After</h2>
+      <p class="lead" data-reveal>Drag the slider to see the difference.</p>
+      <div class="ba-thumbs" data-reveal><button type="button" data-base="/assets/img/before-after/ba01" aria-pressed="true" aria-label="Show job 1"><img src="/assets/img/before-after/ba01-before.webp" alt="" loading="lazy" width="80" height="80"></button><button type="button" data-base="/assets/img/before-after/ba02" aria-pressed="false" aria-label="Show job 2"><img src="/assets/img/before-after/ba02-before.webp" alt="" loading="lazy" width="80" height="80"></button><button type="button" data-base="/assets/img/before-after/ba03" aria-pressed="false" aria-label="Show job 3"><img src="/assets/img/before-after/ba03-before.webp" alt="" loading="lazy" width="80" height="80"></button><button type="button" data-base="/assets/img/before-after/ba04" aria-pressed="false" aria-label="Show job 4"><img src="/assets/img/before-after/ba04-before.webp" alt="" loading="lazy" width="80" height="80"></button><button type="button" data-base="/assets/img/before-after/ba05" aria-pressed="false" aria-label="Show job 5"><img src="/assets/img/before-after/ba05-before.webp" alt="" loading="lazy" width="80" height="80"></button><button type="button" data-base="/assets/img/before-after/ba06" aria-pressed="false" aria-label="Show job 6"><img src="/assets/img/before-after/ba06-before.webp" alt="" loading="lazy" width="80" height="80"></button><button type="button" data-base="/assets/img/before-after/ba07" aria-pressed="false" aria-label="Show job 7"><img src="/assets/img/before-after/ba07-before.webp" alt="" loading="lazy" width="80" height="80"></button><button type="button" data-base="/assets/img/before-after/ba08" aria-pressed="false" aria-label="Show job 8"><img src="/assets/img/before-after/ba08-before.webp" alt="" loading="lazy" width="80" height="80"></button><button type="button" data-base="/assets/img/before-after/ba09" aria-pressed="false" aria-label="Show job 9"><img src="/assets/img/before-after/ba09-before.webp" alt="" loading="lazy" width="80" height="80"></button><button type="button" data-base="/assets/img/before-after/ba10" aria-pressed="false" aria-label="Show job 10"><img src="/assets/img/before-after/ba10-before.webp" alt="" loading="lazy" width="80" height="80"></button><button type="button" data-base="/assets/img/before-after/ba11" aria-pressed="false" aria-label="Show job 11"><img src="/assets/img/before-after/ba11-before.webp" alt="" loading="lazy" width="80" height="80"></button><button type="button" data-base="/assets/img/before-after/ba12" aria-pressed="false" aria-label="Show job 12"><img src="/assets/img/before-after/ba12-before.webp" alt="" loading="lazy" width="80" height="80"></button><button type="button" data-base="/assets/img/before-after/ba13" aria-pressed="false" aria-label="Show job 13"><img src="/assets/img/before-after/ba13-before.webp" alt="" loading="lazy" width="80" height="80"></button><button type="button" data-base="/assets/img/before-after/ba14" aria-pressed="false" aria-label="Show job 14"><img src="/assets/img/before-after/ba14-before.webp" alt="" loading="lazy" width="80" height="80"></button><button type="button" data-base="/assets/img/before-after/ba15" aria-pressed="false" aria-label="Show job 15"><img src="/assets/img/before-after/ba15-before.webp" alt="" loading="lazy" width="80" height="80"></button><button type="button" data-base="/assets/img/before-after/ba16" aria-pressed="false" aria-label="Show job 16"><img src="/assets/img/before-after/ba16-before.webp" alt="" loading="lazy" width="80" height="80"></button><button type="button" data-base="/assets/img/before-after/ba17" aria-pressed="false" aria-label="Show job 17"><img src="/assets/img/before-after/ba17-before.webp" alt="" loading="lazy" width="80" height="80"></button><button type="button" data-base="/assets/img/before-after/ba18" aria-pressed="false" aria-label="Show job 18"><img src="/assets/img/before-after/ba18-before.webp" alt="" loading="lazy" width="80" height="80"></button></div>
     </div>
-  </section>
+  </div>
+</section>
 
-<section class="demo-next rd-closing" aria-labelledby="demo-next-title">
-    <div class="container">
-      <h2 id="demo-next-title">Ready for faster drying times?</h2>
-      <div class="hero-actions">
-        <a href="/demo/booking/" class="btn btn--primary">Book Now</a>
-        <a href="tel:+13472449382" class="rd-call" aria-label="Call us at 3 4 7. 2 4 4. 9 3 8 2.">Call 347-244-9382</a>
-      </div>
-    </div>
-  </section>
+<section class="sec">
+  <div class="wrap">
+    <div class="sec-head split"><h2 class="d2" data-split>Customer Reviews</h2><p class="lead" data-reveal>Real reviews from Google. <a class="link" href="/demo/reviews/">Read all reviews</a></p></div>
+    <div class="nums" data-reveal><div class="num"><b data-count>5.0</b><span>Google rating</span></div><div class="num"><b data-count>103</b><span>Google reviews</span></div><div class="num"><b data-count>2,000+</b><span>Happy Customers</span></div><div class="num"><b data-count>2020</b><span>Serving NY &amp; NJ since</span></div></div>
+  </div>
+  <div style="margin-top:clamp(30px,4vw,60px)" data-reveal><div class="rail" tabindex="0" role="region" aria-label="Customer reviews, scroll sideways"><figure class="quote panel"><div><div class="stars" aria-label="5 out of 5 stars">★★★★★</div><blockquote style="margin-top:16px">“Fast, professional, and thorough. They cleared out lint from my dryer vent and the difference is huge. Dryer runs faster, less heat in the laundry room, and I feel safer knowing the fire risk is gone. Booking was easy and the tech was on time. Highly recommend!”</blockquote></div>
+<footer><b>Jacob Friedman</b><span>5 months ago</span></footer></figure><figure class="quote panel"><div><div class="stars" aria-label="5 out of 5 stars">★★★★★</div><blockquote style="margin-top:16px">“Chanoch did a great job cleaning my dryer vents at home. Showed up on time, took the time to fully clear the line out, and left the area cleaner than he found it. Polite, professional, and clearly knows what he&#x27;s doing - dryer runs noticeably better now and cycles are way faster. Easy to recommend if you need this done right.”</blockquote></div>
+<footer><b>Y. C.</b><span>5 months ago</span></footer></figure><figure class="quote panel"><div><div class="stars" aria-label="5 out of 5 stars">★★★★★</div><blockquote style="margin-top:16px">“Chanoch was super kind and easy to work with! Walked me through everything on the phone and then came to follow up and take care of our vent. When it needed more work than I thought, he was happy to come back the next day to finish the job! I highly recommend working with him!”</blockquote></div>
+<footer><b>Andrew Muschel</b><span>11 months ago</span></footer></figure><figure class="quote panel"><div><div class="stars" aria-label="5 out of 5 stars">★★★★★</div><blockquote style="margin-top:16px">“Chanoch was very professional and walked me through what was stopping my dryer from working properly. He even showed me some burnt lint. He did a wonderful job and I highly recommend.”</blockquote></div>
+<footer><b>Regina Iannizzotto</b><span>6 months ago</span></footer></figure><figure class="quote panel"><div><div class="stars" aria-label="5 out of 5 stars">★★★★★</div><blockquote style="margin-top:16px">“Very fast and efficient. Very easy to work with. Very nice and knowledgeable service technicians. Very thorough work. Great customer service across the board. Highly recommended.”</blockquote></div>
+<footer><b>Yitzy Grun</b><span>4 months ago</span></footer></figure><figure class="quote panel"><div><div class="stars" aria-label="5 out of 5 stars">★★★★★</div><blockquote style="margin-top:16px">“Amazing service at a great price! Everything was cleaned perfectly. Dryer is working great!! Wonderful experience!!”</blockquote></div>
+<footer><b>jacob kasirer</b><span>3 months ago</span></footer></figure><figure class="quote panel"><div><div class="stars" aria-label="5 out of 5 stars">★★★★★</div><blockquote style="margin-top:16px">“This service was amazing and professional in every way , he was timely he did it quickly and educated me on how to keep the lint from backing up”</blockquote></div>
+<footer><b>Chana Mirsky</b><span>4 months ago</span></footer></figure><figure class="quote panel"><div><div class="stars" aria-label="5 out of 5 stars">★★★★★</div><blockquote style="margin-top:16px">“Prompt and on time - easy to book. Excellent service and very knowledgeable and helpful. Cleaned out and fixed the vent.”</blockquote></div>
+<footer><b>Hindy Garfinkel</b><span>6 months ago</span></footer></figure><figure class="quote panel"><div><div class="stars" aria-label="5 out of 5 stars">★★★★★</div><blockquote style="margin-top:16px">“I was very impressed with the way the visit went. I was kept informed about what was needed and given advice that was helpful. I would happily recommend your service.”</blockquote></div>
+<footer><b>Rebecca Berlin</b><span>4 months ago</span></footer></figure><figure class="quote panel"><div><div class="stars" aria-label="5 out of 5 stars">★★★★★</div><blockquote style="margin-top:16px">“The guy came on time. Did the service properly. He also was friendly and kind. I would recommend him to my friends.”</blockquote></div>
+<footer><b>Shoulamit Schwartz</b><span>4 months ago</span></footer></figure></div></div>
+</section>
 
+<section class="sec solid">
+  <div class="wrap">
+    <div class="sec-head split"><h2 class="d2" data-split>Service Areas</h2><p class="lead" data-reveal>Professional dryer vent cleaning, repairs, and installations across New York and New Jersey. Click your area to learn more.</p></div>
+    <div class="hl" data-reveal><a href="/demo/areas/staten-island/" data-img="/areas/images/staten-island-dryer-vent-cleaning.webp"><span>Staten Island, NY</span><small>Serving the North, Mid-Island, and South Shores. We handle all residential vent cleaning and hose replacements.</small></a><a href="/demo/areas/brooklyn/" data-img="/areas/images/brooklyn-dryer-vent-cleaning.webp"><span>Brooklyn, NY</span><small>From classic brownstones to high-rise condos, we clear tight and complex venting systems across Kings County.</small></a><a href="/demo/areas/queens/" data-img="/areas/images/queens-dryer-vent-cleaning.webp"><span>Queens, NY</span><small>Providing prompt, owner-operated vent cleaning for private homes and apartment buildings throughout Queens.</small></a><a href="/demo/areas/five-towns/" data-img="/areas/images/five-towns-dryer-vent-cleaning.webp"><span>Five Towns, NY</span><small>Specialized care for high-capacity laundry setups in Lawrence, Cedarhurst, Woodmere, and surrounding Nassau County.</small></a><a href="/demo/areas/monsey/" data-img="/areas/images/monsey-dryer-vent-cleaning.webp"><span>Monsey, NY</span><small>Reliable service for large households in Monsey, Spring Valley, and Rockland County to prevent dangerous lint buildup.</small></a><a href="/demo/areas/upstate-ny/" data-img="/areas/images/upstate-dryer-vent-cleaning.webp"><span>Upstate NY (Summer)</span><small>Opening your summer home? We handle heavy lint clearing and winter bird nest removals in Sullivan County.</small></a><a href="/demo/areas/lakewood/" data-img="/areas/images/lakewood-dryer-vent-cleaning.webp"><span>Lakewood, NJ</span><small>Specializing in high-usage systems for large families across Lakewood, Toms River, and Ocean County.</small></a><a href="/demo/areas/linden/" data-img="/areas/images/linden-dryer-vent-cleaning.webp"><span>Linden, NJ</span><small>Owner-operated dryer vent cleaning and repairs for homes in Linden, Elizabeth, and Union County.</small></a><a href="/demo/areas/clifton/" data-img="/areas/images/clifton-dryer-vent-cleaning.webp"><span>Clifton &amp; Passaic, NJ</span><small>Professional maintenance for classic residential setups across Clifton, Passaic, and the surrounding areas.</small></a><a href="/demo/areas/edison/" data-img="/areas/images/edison-dryer-vent-cleaning.webp"><span>Edison, NJ</span><small>Fire prevention and airflow restoration for homes throughout Edison, Highland Park, and Middlesex County.</small></a><a href="/demo/areas/teaneck/" data-img="/areas/images/teaneck-dryer-vent-cleaning.webp"><span>Teaneck, NJ</span><small>Ensuring fast drying times and safety code compliance for homes in Teaneck and Bergen County.</small></a><a href="/demo/areas/fair-lawn/" data-img="/areas/images/fair-lawn-dryer-vent-cleaning.webp"><span>Fair Lawn, NJ</span><small>Expert cleaning services for complex venting routes in Radburn, Fair Lawn, and nearby communities.</small></a></div>
+  </div>
+  <div class="hl-img" aria-hidden="true"><img src="/areas/images/staten-island-dryer-vent-cleaning.webp" alt=""></div>
+</section>
+
+<section class="sec">
+  <div class="wrap two sticky">
+    <div><h2 class="d2" data-split>Frequently Asked Questions</h2><div class="actions" style="margin-top:28px" data-reveal><a class="link" href="/demo/faq/">View All FAQs <svg class="arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16M13 5l7 7-7 7"/></svg></a></div></div>
+    <div class="faq" data-reveal><details name="home-faq" open><summary>Why is dryer vent cleaning important?</summary><div class="ans"><p>Cleaning your dryer vent prevents lint buildup, which is the #1 cause of dryer fires. It also helps your clothes dry faster and lowers your energy bills.</p></div></details><details name="home-faq"><summary>How often should I clean my dryer vent?</summary><div class="ans"><p>Experts recommend cleaning your dryer vent at least once a year. Larger families may need it more often.</p></div></details><details name="home-faq"><summary>How do I know if my vent is clogged?</summary><div class="ans"><p>Signs include clothes taking longer to dry, the dryer getting very hot, or a burning smell.</p></div></details></div>
+  </div>
+</section>
+
+<section class="closing">
+  <div class="wrap">
+    <h2 class="d2" data-split>One call, and the vent is handled.</h2>
+    
+    <div class="closing-row" data-reveal><a class="btn big" href="/demo/booking/">Book Now<svg class="arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16M13 5l7 7-7 7"/></svg></a><a class="link phone" href="tel:+13472449382">Call 347-244-9382</a><a class="link" href="https://wa.me/13472449382" target="_blank" rel="noopener">Chat on WhatsApp</a></div>
+  </div>
+</section>
 </main>
-  <footer class="site-footer">
-  <div class="footer-main">
-    <div class="footer-brand">
-      <a class="footer-logo" href="/demo/" aria-label="Dryer Vent Services - homepage"><img src="/logo.webp" alt="Dryer Vent Services logo" width="250" height="146" loading="lazy" onerror="this.onerror=null;this.src='/logo.png';"></a>
-      <a class="footer-book-btn rd-btn" href="/demo/booking/">Book Online Now</a>
+<footer class="foot">
+  <div class="wrap">
+    <p class="tag">Call us</p>
+    <a class="foot-call" href="tel:+13472449382" aria-label="Call 347-244-9382">347-244-9382</a>
+    <div class="foot-grid">
+      <div><span class="foot-logo"><img src="/logo.webp" alt="Dryer Vent Services logo" width="250" height="146" loading="lazy"></span>
+        <p class="dim" style="margin-top:18px;max-width:22em">Staten Island, New York<br>Serving homes across the area</p></div>
+      <nav aria-label="Explore"><h3>Explore</h3><ul><li><a href="/demo/">Home</a></li><li><a href="/demo/about/">About</a></li><li><a href="/demo/gallery/">Gallery</a></li><li><a href="/demo/reviews/">Reviews</a></li><li><a href="/demo/faq/">FAQ</a></li><li><a href="/demo/articles/">Articles</a></li></ul></nav>
+      <nav aria-label="Services"><h3>Services</h3><ul><li><a href="/demo/services/cleaning/">Dryer Vent Cleaning</a></li><li><a href="/demo/services/repairs/">Vent Repair</a></li><li><a href="/demo/services/installations/">Vent Installation</a></li><li><a href="/demo/areas/">Service Areas</a></li><li><a href="/demo/booking/">Book Online</a></li></ul></nav>
+      <div><h3>Get in touch</h3><ul><li><a href="tel:+13472449382">347-244-9382</a></li><li><a href="mailto:office@dryer-ventservices.com">office@dryer-ventservices.com</a></li><li><a href="https://wa.me/13472449382" target="_blank" rel="noopener">WhatsApp Business</a></li></ul></div>
     </div>
-    <nav aria-label="Explore">
-      <h3>Explore</h3>
-      <ul>
-        <li><a href="/demo/">Home</a></li>
-        <li><a href="/demo/about/">About</a></li>
-        <li><a href="/demo/gallery/">Gallery</a></li>
-        <li><a href="/demo/reviews/">Reviews</a></li>
-        <li><a href="/demo/faq/">FAQ</a></li>
-        <li><a href="/demo/articles/">Articles</a></li>
-      </ul>
-    </nav>
-    <nav aria-label="Services">
-      <h3>Services</h3>
-      <ul>
-        <li><a href="/demo/services/cleaning/">Dryer Vent Cleaning</a></li>
-        <li><a href="/demo/services/repairs/">Vent Repair</a></li>
-        <li><a href="/demo/services/installations/">Vent Installation</a></li>
-        <li><a href="/demo/areas/">Service Areas</a></li>
-        <li><a href="/demo/booking/">Book Online</a></li>
-      </ul>
-    </nav>
-    <div>
-      <h3>Get in Touch</h3>
-      <ul class="contact-list">
-        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg><a class="footer-phone" href="tel:+13472449382">347-244-9382</a></li>
-        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg><a href="mailto:office@dryer-ventservices.com">office@dryer-ventservices.com</a></li>
-        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"></path><circle cx="12" cy="10" r="3"></circle></svg><span>Staten Island, New York<br>Serving homes across the area</span></li>
-        <li><a href="https://wa.me/13472449382" target="_blank" rel="noopener" class="footer-wa"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335 .157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg><span>Prefer to chat? Message us on WhatsApp Business and we will take it from there.</span></a></li>
-      </ul>
-    </div>
-  </div>
-  <div class="footer-bottom">
-    <div class="footer-bottom-inner">
-      <span>&copy; <span id="copyright-year">2026</span> <span class="footer-copy-brand">Dryer Vent <span class="footer-copy-services">Services</span></span>. All rights reserved.</span>
-      <span>Cleaning - Repairs - Installations</span><a class="footer-terms" href="https://pro.housecallpro.com/DryerVentServices/556059/terms" target="_blank" rel="noopener">Terms and conditions</a>
-    </div>
+    <div class="foot-base"><span>© <span data-year>2026</span> Dryer Vent Services. All rights reserved.</span><span>Cleaning - Repairs - Installations</span><a href="https://pro.housecallpro.com/DryerVentServices/556059/terms" target="_blank" rel="noopener">Terms and conditions</a></div>
   </div>
 </footer>
-<button class="back-to-top" id="back-to-top" aria-label="Back to top"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m18 15-6-6-6 6"/></svg></button>
-<script>
-(function(){var b=document.getElementById('back-to-top');if(!b)return;function t(){b.classList.toggle('show',window.scrollY>600)}window.addEventListener('scroll',t,{passive:true});t();b.addEventListener('click',function(){window.scrollTo({top:0,behavior:'smooth'})});})();
-</script>
-
-  <div class="mobile-cta">
-    <a href="/demo/booking/" class="cta-book">Book Now</a>
-    <a href="tel:+13472449382" class="cta-call">Call</a>
-    <a href="https://wa.me/13472449382" target="_blank" rel="noopener" class="cta-wa" aria-label="WhatsApp Business"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg></a>
-  </div>
-
-  <script src="/script.js" defer></script>
-
-  <script>
-    /* Demo: analytics and the booking widget are left out. Only the reviews frame loads, when it comes near. */
-    (function () {
-      var f = document.getElementById('hcp-reviews-iframe');
-      if (!f || !('IntersectionObserver' in window)) return;
-      new IntersectionObserver(function (e, o) {
-        if (e[0].isIntersecting) { f.src = f.getAttribute('data-src'); o.disconnect(); }
-      }, { rootMargin: '600px' }).observe(f);
-    })();
-  </script>
-
-<script>(function(){document.documentElement.classList.add('home-faq-js');var list=document.querySelectorAll('.home-faq .faq-item');if(!list.length)return;function bodyOf(i){return i.querySelector('.faq-body');}function refresh(i){var b=bodyOf(i);if(b)b.style.maxHeight=b.scrollHeight+'px';}function openItem(i){var b=bodyOf(i);if(!b)return;i.classList.add('open');var s=i.querySelector('.faq-q');if(s)s.setAttribute('aria-expanded','true');b.style.maxHeight='none';var h=b.scrollHeight;b.style.maxHeight='0px';void b.offsetHeight;b.style.maxHeight=h+'px';}function closeItem(i){var b=bodyOf(i);if(!b)return;i.classList.remove('open');var s=i.querySelector('.faq-q');if(s)s.setAttribute('aria-expanded','false');b.style.maxHeight='0px';}list.forEach(function(i){var s=i.querySelector('.faq-q');if(!s)return;s.setAttribute('aria-expanded',i.classList.contains('open')?'true':'false');if(i.classList.contains('open'))refresh(i);s.addEventListener('click',function(e){e.preventDefault();var was=i.classList.contains('open');list.forEach(function(o){if(o!==i)closeItem(o);});if(was)closeItem(i);else openItem(i);});});function refreshOpen(){list.forEach(function(i){if(i.classList.contains('open'))refresh(i);});}window.addEventListener('resize',refreshOpen);window.addEventListener('load',refreshOpen);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(refreshOpen);})();</script><p class="demo-flag">Demo, not the live site</p>
-<script src="/demo/demo-guard.js"></script>
-<script src="/demo/hero-flow.js" defer></script>
-<script src="/demo/vendor/gsap.min.js" defer></script>
-<script src="/demo/vendor/ScrollTrigger.min.js" defer></script>
-<script type="module" src="/demo/vent-story.js"></script>
+<nav class="dock" aria-label="Quick actions"><a href="/demo/booking/">Book Now</a><a href="tel:+13472449382">Call</a><a href="https://wa.me/13472449382" target="_blank" rel="noopener">WhatsApp</a></nav>
+<div class="demo-flag">Demo</div>
+<div class="toast" role="status" aria-live="polite"></div>
+<div class="curtain" aria-hidden="true"></div>
+<script src="/demo/vendor/gsap.min.js" defer></script><script src="/demo/vendor/ScrollTrigger.min.js" defer></script><script src="/demo/vendor/lenis.min.js" defer></script><script src="/demo/air.js" defer></script><script src="/demo/site.js" defer></script><script type="module" src="/demo/tunnel.js"></script>
 </body>
 </html>
