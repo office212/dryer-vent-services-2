@@ -1,0 +1,85 @@
+/* SCAFFOLD: just enough styling to read and click through all the pages. It is not a design.
+   A design option replaces this whole file. */
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; font: 17px/1.55 system-ui, -apple-system, "Segoe UI", sans-serif; color: #111; background: #fff; }
+img { max-width: 100%; height: auto; display: block; }
+a { color: inherit; }
+h1 { font-size: clamp(2rem, 5vw, 3.4rem); line-height: 1.08; margin: 0 0 .4em; }
+h2 { font-size: clamp(1.5rem, 3vw, 2.1rem); line-height: 1.15; margin: 0 0 .5em; }
+h3 { font-size: 1.15rem; margin: 0 0 .3em; }
+.skip { position: absolute; left: -999px; }
+.skip:focus { left: 8px; top: 8px; background: #fff; padding: 8px 12px; z-index: 10; }
+.site-header { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 22px; padding: 12px 4vw; border-bottom: 1px solid #ccc; }
+.brand img { width: 120px; }
+.site-nav { display: flex; flex-wrap: wrap; gap: 4px 18px; margin-right: auto; }
+.site-nav a[aria-current="page"] { font-weight: 700; }
+.menu-button { display: none; font: inherit; padding: 10px 14px; }
+.button { display: inline-flex; align-items: center; gap: 8px; padding: 12px 18px; border: 2px solid #111; background: #111; color: #fff; font: inherit; font-weight: 700; text-decoration: none; cursor: pointer; }
+.button.small { padding: 8px 12px; }
+.more { display: inline-flex; align-items: center; gap: 6px; font-weight: 700; }
+.actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; }
+.hero, .page-header, .section, .cta, .article-layout { padding: clamp(32px, 6vw, 72px) 4vw; border-bottom: 1px solid #ccc; max-width: 1280px; margin: 0 auto; }
+.lead { font-size: 1.15rem; max-width: 62ch; }
+.label { font-weight: 700; text-transform: uppercase; letter-spacing: .06em; font-size: .85rem; }
+.note { font-size: .9rem; }
+.crumbs { font-size: .9rem; margin-bottom: 18px; }
+.page-photo { margin: 24px 0 0; max-width: 720px; }
+.trust, .checks, .link-list, .area-groups ul, .site-footer ul { list-style: none; padding: 0; margin: 16px 0; }
+.trust { display: flex; flex-wrap: wrap; gap: 6px 22px; }
+.checks li { padding: 8px 0; border-top: 1px solid #ddd; }
+.cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 20px; }
+.card { display: grid; gap: 6px; text-decoration: none; align-content: start; }
+.card img { aspect-ratio: 4 / 3; object-fit: cover; width: 100%; }
+.stats { display: flex; flex-wrap: wrap; gap: 14px 40px; margin: 16px 0; }
+.stats dd { margin: 0; font-size: 2rem; font-weight: 800; }
+.steps { display: grid; gap: 16px; padding-left: 1.2em; }
+.reviews { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 18px; }
+.review { margin: 0; padding: 16px; border: 1px solid #ccc; }
+.review blockquote { margin: 0 0 10px; }
+.area-groups { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 20px; }
+.faq details { border-top: 1px solid #ccc; padding: 12px 0; }
+.faq summary { font-weight: 700; cursor: pointer; }
+.zones div, .details div, .ways div { padding: 10px 0; border-top: 1px solid #ddd; }
+.zones dt, .details dt, .ways dt { font-weight: 700; }
+.zones dd, .details dd, .ways dd { margin: 0; }
+.embed-note { border: 1px dashed #999; padding: 18px; max-width: 62ch; }
+.ba { margin: 0; max-width: 420px; }
+.ba-view { position: relative; --pos: 50%; overflow: hidden; }
+.ba-view img { width: 100%; aspect-ratio: 2 / 3; object-fit: cover; }
+.ba-after { position: absolute; inset: 0; height: 100%; clip-path: inset(0 0 0 var(--pos)); }
+.ba-view input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: ew-resize; }
+.ba-view::after { content: ""; position: absolute; top: 0; bottom: 0; left: var(--pos); width: 2px; background: #fff; pointer-events: none; }
+.ba-label { position: absolute; top: 8px; padding: 2px 8px; background: #111; color: #fff; font-size: .85rem; }
+.ba-label.before { left: 8px; }
+.ba-label.after { right: 8px; }
+.ba figcaption { display: flex; align-items: center; gap: 8px; padding-top: 8px; }
+.ba figcaption button { font: inherit; padding: 8px 14px; }
+.gallery { columns: 4 200px; column-gap: 12px; }
+.gallery .shot { display: block; width: 100%; margin: 0 0 12px; padding: 0; border: 0; background: none; font: inherit; text-align: left; cursor: zoom-in; break-inside: avoid; }
+.gallery .shot span { display: block; font-size: .9rem; padding: 6px 0; }
+.lightbox { max-width: min(92vw, 560px); padding: 12px; border: 0; }
+.lightbox img { max-height: 76vh; width: auto; margin: 0 auto; }
+.article-layout { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 40px; }
+.prose { max-width: 68ch; }
+.prose figure { margin: 24px 0; }
+.form { display: grid; gap: 14px; max-width: 560px; }
+.field { display: grid; gap: 4px; }
+.field input, .field textarea { font: inherit; padding: 10px; border: 1px solid #777; width: 100%; }
+fieldset { border: 1px solid #ccc; padding: 12px; display: grid; gap: 8px; }
+.contact { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 40px; }
+.site-footer { padding: 40px 4vw; }
+.footer-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 24px; }
+.footer-grid img { width: 150px; }
+.site-footer h2 { font-size: 1rem; }
+.footer-base { display: flex; flex-wrap: wrap; gap: 8px 24px; font-size: .9rem; border-top: 1px solid #ccc; padding-top: 16px; }
+@media (max-width: 800px) {
+  .menu-button { display: block; margin-left: auto; }
+  .site-nav { display: none; width: 100%; flex-direction: column; order: 5; }
+  .site-nav.open { display: flex; }
+  .site-nav a { padding: 10px 0; }
+  .header-phone { display: none; }
+  .article-layout, .contact { grid-template-columns: 1fr; }
+}
+
+@media (prefers-reduced-motion: reduce) { * { scroll-behavior: auto !important; } }
