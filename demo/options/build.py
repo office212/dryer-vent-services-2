@@ -137,6 +137,8 @@ def build_assets(d, force=False):
         mark = mark.crop(mark.getbbox())
         mark.save(os.path.join(IMG, 'logo-mark.webp'), 'WEBP', quality=92, method=6)
         shutil.copyfile(os.path.join(ROOT, 'favicon.ico'), os.path.join(IMG, 'favicon.ico'))
+    if force or not os.path.exists(os.path.join(IMG, 'favicon.png')):
+        Image.open(os.path.join(ROOT, 'favicon.ico')).convert('RGBA').resize((64, 64), Image.LANCZOS).save(os.path.join(IMG, 'favicon.png'), 'PNG', optimize=True)
     for n in ('logo.webp', 'logo-mark.webp'):
         with Image.open(os.path.join(IMG, n)) as im2:
             sizes[n] = [im2.size[0], im2.size[1], round(os.path.getsize(os.path.join(IMG, n)) / 1024)]
@@ -280,6 +282,19 @@ def check_page(file_rel, text, meta, out_dir, problems):
             problems.append('%s: broken %s="%s"' % (file_rel, attr, val))
 
 
+# Pages with fields to fill in keep what a visitor typed when the hosted demo is republished while they have it open.
+# This is the hosting service's own snippet, used as given; it does nothing anywhere else.
+HOT = r"""<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>"""
+
+
+def keep_typed(text):
+    """Add the snippet to a page that has a form with fields, once, right before </body>."""
+    if '<form' not in text or 'claude?.hot' in text or '</body>' not in text:
+        return text
+    i = text.rindex('</body>')
+    return text[:i] + HOT + '\n' + text[i:]
+
+
 def build_theme(slug, d):
     t0 = time.time()
     T = load_theme(slug)
@@ -301,6 +316,7 @@ def build_theme(slug, d):
             traceback.print_exc()
             sys.exit(1)
         file_rel = '404.html' if kind == 'notfound' else path + 'index.html'
+        text = keep_typed(text)
         made.append((file_rel, text, src['meta']))
         bt = base_text(d, file_rel, fn_name, path, kind, item)
         import html as _h

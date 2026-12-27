@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>20 עיצובים לבחירה · Dryer Vent Services</title>
+<meta name="claude:search" content="Chooser page with twenty complete redesign demos of the Dryer Vent Services website. Each option is the whole site (58 pages) in a different design. Open any option, switch between desktop and phone view, move between designs, and mark favourites. Demo only: the live site is not changed.">
+<meta name="robots" content="noindex, nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700;800;900&display=swap">
+<style>
+:root {
+  --bg: #f4f2ed; --ink: #15171a; --soft: #5d6168; --line: #d9d5cc; --card: #ffffff; --accent: #e8611a; --accent-ink: #ffffff;
+  --dark: #17191d; --radius: 14px;
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 400 17px/1.55 Heebo, system-ui, "Segoe UI", Arial, sans-serif; }
+button { font: inherit; color: inherit; cursor: pointer; }
+a { color: inherit; }
+bdi, .ltr { direction: ltr; unicode-bidi: isolate; }
+.wrap { max-width: 1480px; margin: 0 auto; padding: 0 clamp(16px, 3.2vw, 44px); }
+
+.top { padding: clamp(28px, 5vw, 64px) 0 clamp(18px, 2.4vw, 28px); }
+.top-grid { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: clamp(20px, 4vw, 64px); align-items: end; }
+.kicker { font-weight: 700; font-size: 14px; letter-spacing: .04em; color: var(--accent); margin: 0 0 10px; }
+h1 { margin: 0; font-weight: 900; font-size: clamp(38px, 6.4vw, 92px); line-height: .98; letter-spacing: -.02em; }
+h1 b { color: var(--accent); font-weight: 900; }
+.lead { margin: 0; font-size: clamp(17px, 1.35vw, 20px); color: #33373d; max-width: 46ch; }
+.lead strong { font-weight: 700; color: var(--ink); }
+.how { list-style: none; margin: 16px 0 0; padding: 0; display: grid; gap: 6px; font-size: 16px; color: var(--soft); }
+.how li { display: flex; gap: 10px; align-items: baseline; }
+.how li::before { content: ""; flex: none; width: 7px; height: 7px; border-radius: 50%; background: var(--accent); transform: translateY(-2px); }
+
+.bar { position: sticky; top: 0; z-index: 5; background: color-mix(in srgb, var(--bg) 92%, transparent); backdrop-filter: blur(8px); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+.bar-in { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 10px; padding-block: 10px; }
+.chip { border: 1px solid var(--line); background: var(--card); border-radius: 999px; padding: 9px 16px; font-weight: 500; font-size: 15px; min-height: 44px; display: inline-flex; align-items: center; gap: 8px; }
+.chip[aria-pressed="true"] { background: var(--ink); color: #fff; border-color: var(--ink); }
+.chip .n { font-size: 13px; opacity: .7; }
+.picks { margin-inline-start: auto; font-size: 15px; color: var(--soft); display: flex; align-items: center; gap: 10px; }
+.picks b { color: var(--ink); font-weight: 700; }
+
+.grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(18px, 2.2vw, 34px); padding: clamp(20px, 3vw, 40px) 0 clamp(40px, 6vw, 90px); }
+.card { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; display: flex; flex-direction: column; position: relative; transition: transform .25s ease, box-shadow .25s ease, border-color .25s ease; }
+.card:hover, .card:focus-within { transform: translateY(-3px); box-shadow: 0 18px 40px rgba(20, 22, 26, .12); border-color: #c4bfb4; }
+.card[hidden] { display: none; }
+.shot { position: relative; display: block; width: 100%; padding: 0; border: 0; background: #e5e1d8; aspect-ratio: 16 / 10; overflow: hidden; }
+.shot img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: top center; display: block; transition: opacity .45s ease; }
+.shot .mid { opacity: 0; }
+.card:hover .shot .mid, .shot:focus-visible .mid { opacity: 1; }
+.shot .ph { position: absolute; inset-block-end: 10px; inset-inline-end: 12px; width: 19%; aspect-ratio: 390 / 844; border-radius: 10px; overflow: hidden; border: 3px solid #17191d; box-shadow: 0 8px 20px rgba(0, 0, 0, .3); background: #17191d; }
+.shot .ph img { position: absolute; inset: 0; opacity: 1; }
+.shot .open { position: absolute; inset-block-start: 12px; inset-inline-start: 12px; background: var(--accent); color: #fff; font-weight: 700; font-size: 14px; padding: 7px 14px; border-radius: 999px; opacity: 0; transform: translateY(-4px); transition: opacity .2s, transform .2s; }
+.card:hover .open, .shot:focus-visible .open { opacity: 1; transform: none; }
+.meta { padding: 16px 18px 18px; display: grid; grid-template-columns: auto 1fr auto; gap: 4px 14px; align-items: start; }
+.num { grid-row: span 2; font-weight: 900; font-size: 44px; line-height: .9; letter-spacing: -.03em; color: var(--ink); font-feature-settings: "tnum"; direction: ltr; }
+.name { margin: 0; font-size: 22px; font-weight: 800; line-height: 1.15; }
+.name small { display: inline-block; font-weight: 500; font-size: 14px; color: var(--soft); margin-inline-start: 8px; letter-spacing: .04em; text-transform: uppercase; }
+.desc { grid-column: 2 / 4; margin: 0; font-size: 16px; color: #3c4047; }
+.tone { font-size: 13px; font-weight: 700; padding: 4px 10px; border-radius: 999px; border: 1px solid var(--line); white-space: nowrap; align-self: center; }
+.tone.dark { background: #17191d; color: #fff; border-color: #17191d; }
+.tone.colour { background: #fff1e6; color: #a8420b; border-color: #f4c9a8; }
+.heart { position: absolute; inset-block-start: 10px; inset-inline-end: 10px; z-index: 2; width: 46px; height: 46px; border-radius: 50%; border: 0; background: rgba(255, 255, 255, .94); display: grid; place-items: center; box-shadow: 0 4px 14px rgba(0, 0, 0, .18); }
+.heart svg { width: 22px; height: 22px; fill: none; stroke: #15171a; stroke-width: 2; }
+.heart[aria-pressed="true"] { background: var(--accent); }
+.heart[aria-pressed="true"] svg { fill: #fff; stroke: #fff; }
+.foot { border-top: 1px solid var(--line); padding: 22px 0 60px; color: var(--soft); font-size: 15px; display: grid; gap: 6px; }
+.empty { grid-column: 1 / -1; padding: 40px 0; text-align: center; color: var(--soft); }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+
+/* viewer */
+.viewer { position: fixed; inset: 0; z-index: 50; background: var(--dark); color: #fff; display: none; flex-direction: column; }
+.viewer.on { display: flex; }
+.v-bar { display: flex; align-items: center; gap: 8px; padding: 8px 12px; background: #101215; border-bottom: 1px solid #2b2f36; flex-wrap: wrap; }
+.v-title { font-weight: 800; font-size: 17px; margin-inline-end: auto; display: flex; align-items: baseline; gap: 10px; min-width: 0; }
+.v-title .v-num { font-weight: 900; color: var(--accent); direction: ltr; }
+.v-title small { font-weight: 500; font-size: 13px; color: #a9afb8; letter-spacing: .04em; text-transform: uppercase; }
+.v-btn { min-height: 44px; min-width: 44px; padding: 8px 14px; border-radius: 10px; border: 1px solid #343944; background: #1b1e23; color: #fff; font-weight: 500; font-size: 15px; display: inline-flex; align-items: center; justify-content: center; gap: 8px; }
+.v-btn:hover { background: #262a31; }
+.v-btn[aria-pressed="true"] { background: #fff; color: #15171a; border-color: #fff; }
+.v-btn.go { background: var(--accent); border-color: var(--accent); font-weight: 700; }
+.v-seg { display: inline-flex; border: 1px solid #343944; border-radius: 10px; overflow: hidden; }
+.v-seg .v-btn { border: 0; border-radius: 0; }
+.v-pages { position: relative; display: inline-flex; }
+.v-pages-icon { display: none; }
+.v-sel { min-height: 44px; border-radius: 10px; border: 1px solid #343944; background: #1b1e23; color: #fff; font: inherit; font-size: 15px; padding: 8px 10px; max-width: 46vw; }
+.v-stage { flex: 1; min-height: 0; position: relative; display: grid; place-items: center; overflow: hidden; background: #24272d; }
+.v-frame { width: 100%; height: 100%; border: 0; background: #fff; display: block; }
+.viewer.phone .v-device { position: absolute; top: 50%; left: 50%; width: 390px; height: 844px; box-sizing: content-box; border-radius: 34px; border: 10px solid #0c0d0f; box-shadow: 0 30px 80px rgba(0, 0, 0, .55); overflow: hidden; transform: translate(-50%, -50%); transform-origin: center center; background: #fff; }
+.viewer:not(.phone) .v-device { width: 100%; height: 100%; }
+.v-load { position: absolute; inset-block-start: 14px; inset-inline-start: 50%; transform: translateX(50%); background: #101215; border: 1px solid #343944; padding: 6px 14px; border-radius: 999px; font-size: 14px; opacity: 0; transition: opacity .2s; pointer-events: none; }
+.viewer.loading .v-load { opacity: 1; }
+.v-hint { font-size: 13px; color: #a9afb8; padding: 0 6px; }
+@media (max-width: 1100px) { .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 760px) {
+  .top-grid { grid-template-columns: 1fr; align-items: start; }
+  .grid { grid-template-columns: 1fr; }
+  .picks { margin-inline-start: 0; width: 100%; }
+  .v-seg, .v-hint, .v-full, .v-word { display: none; }
+  .v-title small { display: none; }
+  .v-bar { flex-wrap: nowrap; gap: 6px; padding: 8px; }
+  .v-btn { padding: 8px; font-size: 18px; }
+  .v-title { font-size: 16px; gap: 7px; overflow: hidden; white-space: nowrap; }
+  .v-title #v-name { overflow: hidden; text-overflow: ellipsis; }
+  .viewer.phone .v-device { position: static; width: 100%; height: 100%; border: 0; border-radius: 0; transform: none !important; }
+  .v-pages { width: 44px; height: 44px; flex: none; border-radius: 10px; border: 1px solid #343944; background: #1b1e23; align-items: center; justify-content: center; }
+  .v-pages-icon { display: grid; place-items: center; }
+  .v-sel { position: absolute; inset: -1px; width: calc(100% + 2px); height: calc(100% + 2px); max-width: none; opacity: 0; padding: 0; border: 0; }
+  .shot .open { opacity: 1; transform: none; }
+}
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap top-grid">
+    <div>
+      <p class="kicker">דמו בלבד · האתר החי לא שונה</p>
+      <h1><b>20</b> עיצובים<br>לבחירה</h1>
+    </div>
+    <div>
+      <p class="lead">כל עיצוב כאן הוא <strong>האתר כולו</strong>: דף הבית, שירותים, אזורים, מאמרים, גלריה, ביקורות, הזמנה וצור קשר, עם התוכן והתמונות האמיתיים של <bdi>Dryer Vent Services</bdi>.</p>
+      <ul class="how">
+        <li>לחיצה על עיצוב פותחת אותו. אפשר לגלוש בו בין הדפים, ולעבור בין תצוגת מחשב לטלפון.</li>
+        <li>הלב מסמן מועדפים, כדי לצמצם את הרשימה.</li>
+        <li>כדי לבחור: כתבו לי את מספר העיצוב (אפשר גם לשלב, למשל "מספר 7 עם הצבעים של 15").</li>
+      </ul>
+    </div>
+  </div>
+</header>
+<div class="bar"><div class="wrap bar-in" id="filters" role="group" aria-label="סינון"></div></div>
+<main class="wrap">
+  <div class="grid" id="grid"></div>
+</main>
+<footer class="wrap foot">
+  <span>בדמו לא נשלח ולא מוזמן דבר: כפתורי ההזמנה, הטפסים והקישורים החיצוניים מציגים הודעה בלבד.</span>
+  <span>התמונות, המספרים והביקורות בכל העיצובים הם האמיתיים מהאתר החי. לא הומצאו נתונים, ואין מחירים.</span>
+</footer>
+
+<div class="viewer" id="viewer" role="dialog" aria-modal="true" aria-label="תצוגת עיצוב">
+  <div class="v-bar">
+    <button class="v-btn" id="v-close" type="button" aria-label="סגירה וחזרה לכל העיצובים"><span aria-hidden="true">✕</span><span class="v-word">כל העיצובים</span></button>
+    <div class="v-title"><span class="v-num" id="v-num"></span><span id="v-name"></span><small id="v-en" class="ltr"></small></div>
+    <label class="v-pages"><span class="v-pages-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 7h14M5 12h14M5 17h9"/></svg></span><select class="v-sel" id="v-page" aria-label="מעבר לעמוד אחר באותו עיצוב"></select></label>
+    <div class="v-seg" role="group" aria-label="גודל תצוגה">
+      <button class="v-btn" id="v-desk" type="button" aria-pressed="true">מחשב</button>
+      <button class="v-btn" id="v-phone" type="button" aria-pressed="false">טלפון</button>
+    </div>
+    <button class="v-btn" id="v-fav" type="button" aria-pressed="false" aria-label="סימון כמועדף">♥</button>
+    <a class="v-btn v-full" id="v-full" href="#">מסך מלא</a>
+    <button class="v-btn" id="v-prev" type="button" aria-label="העיצוב הקודם"><span aria-hidden="true">→</span><span class="v-word">הקודם</span></button>
+    <button class="v-btn go" id="v-next" type="button" aria-label="העיצוב הבא"><span class="v-word">הבא</span><span aria-hidden="true">←</span></button>
+  </div>
+  <div class="v-stage" id="v-stage">
+    <div class="v-load" aria-hidden="true">טוען…</div>
+    <div class="v-device" id="v-device"><iframe class="v-frame" id="v-frame" name="demo-viewer" title="תצוגת העיצוב"></iframe></div>
+  </div>
+</div>
+
+<script>
+(function () {
+  'use strict';
+  var THEMES = /*__THEMES__*/[];
+  var PAGES = [['', 'דף הבית'], ['services/', 'שירותים'], ['services/cleaning/', 'עמוד שירות (ניקוי)'], ['areas/', 'אזורי שירות'], ['areas/brooklyn/', 'עמוד אזור (ברוקלין)'],
+    ['articles/', 'מאמרים'], ['articles/warnings/', 'מאמר לדוגמה'], ['about/', 'אודות'], ['faq/', 'שאלות ותשובות'], ['gallery/', 'גלריה'], ['reviews/', 'ביקורות'],
+    ['booking/', 'הזמנת שירות'], ['contact/', 'צור קשר'], ['thanks/', 'דף תודה'], ['404.html', 'דף 404']];
+  var TONES = { dark: 'כהה', light: 'בהיר', colour: 'צבעוני' };
+  var KEY = 'dvs-options-favs';
+  var favs = {};
+  try { favs = JSON.parse(localStorage.getItem(KEY) || '{}') || {}; } catch (e) { favs = {}; }
+  function save() { try { localStorage.setItem(KEY, JSON.stringify(favs)); } catch (e) {} }
+  function pad(n) { return (n < 10 ? '0' : '') + n; }
+  function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
+  var HEART = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7.6a4.3 4.3 0 0 1 7.5 2.7c0 5.6-7.5 10.2-7.5 10.2z"/></svg>';
+
+  var grid = document.getElementById('grid'), filters = document.getElementById('filters');
+  var filter = 'all', cards = {};
+
+  function thumb(slug, kind, alt, cls) {
+    var im = new Image();
+    im.alt = alt; im.loading = 'lazy'; im.decoding = 'async'; if (cls) im.className = cls;
+    im.onerror = function () { im.style.display = 'none'; };
+    im.src = 'thumbs/' + slug + '-' + kind + '.webp';
+    return im;
+  }
+
+  THEMES.forEach(function (t, i) {
+    var card = el('article', 'card');
+    var shot = el('button', 'shot'); shot.type = 'button';
+    shot.setAttribute('aria-label', 'פתיחת עיצוב ' + t.n + ': ' + t.he);
+    shot.appendChild(thumb(t.slug, 'd', 'צילום מסך של עיצוב ' + t.n + ' במחשב'));
+    shot.appendChild(thumb(t.slug, 'm', '', 'mid'));
+    var ph = el('span', 'ph'); ph.appendChild(thumb(t.slug, 'p', 'צילום מסך של עיצוב ' + t.n + ' בטלפון')); shot.appendChild(ph);
+    shot.appendChild(el('span', 'open', 'פתיחה'));
+    shot.addEventListener('click', function () { open(i); });
+    var heart = el('button', 'heart'); heart.type = 'button'; heart.innerHTML = HEART;
+    heart.addEventListener('click', function () { toggle(t.slug); });
+    var meta = el('div', 'meta');
+    meta.appendChild(el('span', 'num', pad(t.n)));
+    var name = el('h2', 'name', t.he + ' '); var en = el('small', 'ltr', t.name); name.appendChild(en); meta.appendChild(name);
+    meta.appendChild(el('span', 'tone ' + t.tone, TONES[t.tone] || ''));
+    meta.appendChild(el('p', 'desc', t.he_desc));
+    card.appendChild(shot); card.appendChild(heart); card.appendChild(meta);
+    grid.appendChild(card);
+    cards[t.slug] = { card: card, heart: heart, t: t };
+  });
+  var empty = el('p', 'empty', 'עדיין לא סומנו מועדפים. לחצו על הלב בעיצובים שמצאו חן בעיניכם.'); empty.hidden = true; grid.appendChild(empty);
+
+  var defs = [['all', 'הכל'], ['light', 'בהירים'], ['dark', 'כהים'], ['colour', 'צבעוניים'], ['fav', '♥ המועדפים שלי']];
+  var chips = {};
+  defs.forEach(function (d) {
+    var b = el('button', 'chip'); b.type = 'button';
+    b.appendChild(document.createTextNode(d[1] + ' '));
+    var n = el('span', 'n'); b.appendChild(n);
+    b.addEventListener('click', function () { filter = d[0]; paint(); });
+    filters.appendChild(b); chips[d[0]] = { b: b, n: n };
+  });
+  var picks = el('div', 'picks'); filters.appendChild(picks);
+
+  function toggle(slug) { if (favs[slug]) delete favs[slug]; else favs[slug] = 1; save(); paint(); }
+  function paint() {
+    var shown = 0, counts = { all: 0, light: 0, dark: 0, colour: 0, fav: 0 };
+    THEMES.forEach(function (t) {
+      var c = cards[t.slug], on = !!favs[t.slug];
+      counts.all++; counts[t.tone] = (counts[t.tone] || 0) + 1; if (on) counts.fav++;
+      var vis = filter === 'all' || (filter === 'fav' ? on : t.tone === filter);
+      c.card.hidden = !vis; if (vis) shown++;
+      c.heart.setAttribute('aria-pressed', String(on));
+      c.heart.setAttribute('aria-label', (on ? 'הסרה מהמועדפים: ' : 'הוספה למועדפים: ') + t.he);
+    });
+    defs.forEach(function (d) { chips[d[0]].b.setAttribute('aria-pressed', String(filter === d[0])); chips[d[0]].n.textContent = counts[d[0]] || 0; });
+    empty.hidden = !(filter === 'fav' && shown === 0);
+    var list = THEMES.filter(function (t) { return favs[t.slug]; }).map(function (t) { return pad(t.n); });
+    picks.innerHTML = '';
+    if (list.length) { picks.appendChild(document.createTextNode('המועדפים שלי: ')); var b = el('b', 'ltr', list.join(' · ')); picks.appendChild(b); }
+    if (cur >= 0) vFav.setAttribute('aria-pressed', String(!!favs[THEMES[cur].slug]));
+  }
+
+  // ---------- viewer
+  var viewer = document.getElementById('viewer'), frame = document.getElementById('v-frame'), device = document.getElementById('v-device'), stage = document.getElementById('v-stage');
+  var vNum = document.getElementById('v-num'), vName = document.getElementById('v-name'), vEn = document.getElementById('v-en'), vPage = document.getElementById('v-page');
+  var vFav = document.getElementById('v-fav'), vFull = document.getElementById('v-full'), vDesk = document.getElementById('v-desk'), vPhone = document.getElementById('v-phone');
+  var cur = -1, page = '', lastFocus = null;
+  PAGES.forEach(function (p) { var o = el('option', '', p[1]); o.value = p[0]; vPage.appendChild(o); });
+  var other = el('option', '', 'עמוד אחר באתר'); other.value = '__other'; other.hidden = true; vPage.appendChild(other);
+
+  function file(p) { return /\.html$/.test(p) ? p : p + 'index.html'; }
+  function load() {
+    var t = THEMES[cur];
+    viewer.classList.add('loading');
+    frame.src = t.slug + '/' + file(page);
+    vNum.textContent = pad(t.n); vName.textContent = t.he; vEn.textContent = t.name;
+    vFull.href = t.slug + '/' + file(page);
+    vFav.setAttribute('aria-pressed', String(!!favs[t.slug]));
+    syncPage();
+    hash('d' + pad(t.n));
+  }
+  function syncPage() {
+    var known = PAGES.some(function (p) { return p[0] === page; });
+    other.hidden = known; vPage.value = known ? page : '__other';
+  }
+  function open(i) {
+    if (!THEMES.length) return;
+    lastFocus = document.activeElement;
+    cur = (i + THEMES.length) % THEMES.length;
+    viewer.classList.add('on'); document.body.style.overflow = 'hidden';
+    load(); fit();
+    document.getElementById('v-close').focus();
+  }
+  function close() {
+    if (cur < 0) return;
+    viewer.classList.remove('on'); document.body.style.overflow = '';
+    frame.src = 'about:blank'; cur = -1;
+    hash('all');
+    if (lastFocus && lastFocus.focus) lastFocus.focus();
+  }
+  function hash(name) {
+    if (location.hash === '#' + name) return;
+    try { location.replace('#' + name); } catch (e) { try { location.hash = name; } catch (e2) {} }
+  }
+  function step(d) { if (cur < 0) return; cur = (cur + d + THEMES.length) % THEMES.length; load(); }
+  function fit() {
+    if (!viewer.classList.contains('phone') || window.innerWidth <= 760) { device.style.transform = ''; return; }
+    var s = Math.min(1, (stage.clientHeight - 28) / 864, (stage.clientWidth - 28) / 410);
+    device.style.transform = 'translate(-50%, -50%) scale(' + s + ')';
+  }
+  function mode(phone) {
+    viewer.classList.toggle('phone', phone);
+    vDesk.setAttribute('aria-pressed', String(!phone)); vPhone.setAttribute('aria-pressed', String(phone));
+    fit();
+  }
+  frame.addEventListener('load', function () { viewer.classList.remove('loading'); });
+  document.getElementById('v-close').addEventListener('click', close);
+  document.getElementById('v-prev').addEventListener('click', function () { step(-1); });
+  document.getElementById('v-next').addEventListener('click', function () { step(1); });
+  vDesk.addEventListener('click', function () { mode(false); });
+  vPhone.addEventListener('click', function () { mode(true); });
+  vFav.addEventListener('click', function () { if (cur >= 0) toggle(THEMES[cur].slug); });
+  vPage.addEventListener('change', function () { if (vPage.value !== '__other') { page = vPage.value; load(); } });
+  window.addEventListener('resize', fit);
+  document.addEventListener('keydown', function (e) {
+    if (cur < 0) return;
+    if (e.key === 'Escape') close();
+    else if (e.key === 'ArrowLeft' && !/SELECT|INPUT|TEXTAREA/.test((e.target || {}).tagName || '')) step(1);
+    else if (e.key === 'ArrowRight' && !/SELECT|INPUT|TEXTAREA/.test((e.target || {}).tagName || '')) step(-1);
+  });
+  // the open demo reports which page it is showing, so the next design opens on the same page
+  window.addEventListener('message', function (e) {
+    var d = e.data;
+    if (!d || d.type !== 'demo-page' || cur < 0 || typeof d.page !== 'string') return;
+    var slug = THEMES[cur].slug + '/';
+    if (d.page.indexOf(slug) !== 0) return;
+    var p = d.page.slice(slug.length).replace(/index\.html$/, '');
+    page = p; vFull.href = slug + file(p); syncPage();
+  });
+
+  paint();
+  function route() {
+    var h = (location.hash || '').match(/^#d(\d{1,2})$/);
+    if (!h) { close(); return; }
+    var idx = -1;
+    THEMES.forEach(function (t, i) { if (t.n === +h[1]) idx = i; });
+    if (idx >= 0 && idx !== cur) open(idx);
+  }
+  window.addEventListener('hashchange', route);
+  route();
+})();
+</script>
+</body>
+</html>

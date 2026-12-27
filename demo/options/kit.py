@@ -47,7 +47,7 @@ def head(ctx, meta, fonts='', theme_color='', extra=''):
 <title>{esc(meta['title'])}</title>
 <meta name="description" content="{esc(meta['description'])}">
 <meta name="robots" content="noindex, nofollow">
-{tc}<link rel="icon" href="{ctx.pic('favicon.ico')}">
+{tc}<link rel="icon" type="image/png" href="{ctx.pic('favicon.png')}">
 {f}<link rel="stylesheet" href="{ctx.asset('style.css')}">
 {extra}'''
 
