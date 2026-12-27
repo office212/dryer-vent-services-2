@@ -1,34 +1,53 @@
-# Homepage demo
+# Redesign demo
 
-A separate copy of the homepage for review. The live site does not load anything from this folder,
-and the page is marked `noindex`. Analytics and the booking widget are left out on purpose.
+A separate copy of the whole site (58 pages) with a new design layer, for review. The live pages,
+`styles.css` and `script.js` are only read, never changed, and every demo page is marked `noindex`.
 
 Open it by serving the repository root and visiting `/demo/`:
 
 ```sh
+python3 demo/build.py         # rebuilds every demo page from the live pages
 python3 -m http.server 8000   # then http://localhost:8000/demo/
 ```
+
+Links inside the demo stay inside the demo. Google Analytics and the online booking widget are
+removed, the booking buttons and the contact form do nothing except show a short notice
+(`demo-guard.js`).
 
 ## What is in it
 
 | Part | File | Source skill |
 |---|---|---|
-| Direction and type | `demo.css` | Taste Skill (Leonxlnx/taste-skill) |
-| Hero background | `hero-flow.js` | Algorithmic Art (anthropics/skills) |
-| "How a cleaning works" 3D section | `vent-story.js` | Three.js, GSAP and GSAP ScrollTrigger Storytelling (MengTo/Skills) |
+| Design layer for every page | `redesign.css` | Taste Skill (Leonxlnx/taste-skill) |
+| Airflow background in every page opening | `hero-flow.js` | Algorithmic Art (anthropics/skills) |
+| Homepage "How a cleaning works" 3D section | `vent-story.js`, `demo.css` | Three.js, GSAP and GSAP ScrollTrigger Storytelling (MengTo/Skills) |
+| Page generator | `build.py` | |
 
 `vendor/` holds Three.js r170 (MIT) and GSAP 3.12.5 with ScrollTrigger (GreenSock standard licence),
-unchanged. `index.html` is the live `index.html` with the three parts added; shared files
-(`styles.css`, `script.js`, images) are read from the site root and are not modified.
+unchanged. The generated `index.html` files are build output: edit `build.py` or the stylesheets,
+not the pages.
 
-### Direction and type
+### The design layer
 
-The brand's own faces and colours stay (Playfair Display, Inter, navy, orange, ivory). One large
-headline leads the opening and the photo behind it is replaced by the drawn airflow. Small uppercase
-labels, row numbers, the pulsing button and text shadows are removed. Section headings are larger,
-tighter and start from the left edge. The phone number is a text link beside one button. A closing
-section repeats the booking step. The copy in the 3D section is the "Our Process" text from the
-cleaning page, word for word.
+`build.py` adds marker classes (`rd-hero`, `rd-closing`, `rd-card`, `rd-call`, `rd-btn`, `rd-eyebrow`)
+to parts that each page names differently, so one stylesheet restyles all of them.
+
+- Headings move from Playfair Display to Instrument Sans, large and tight. Body text stays Inter.
+  The heading face is one variable, `--rd-display`, at the top of `redesign.css`.
+- Every page opens the same way: one large left-aligned headline over the airflow drawing, one
+  orange button, the phone number as a text link.
+- Small uppercase labels, the italic orange accent words, row numbers, shadows and the pulsing
+  button are removed.
+- One header on every page: a single row, translucent, with a dark "Contact Us" button. Between
+  761px and 1139px the menu wraps to a second row (the live header runs off the edge there).
+- Cards are flat white with a hairline border and one radius. Buttons are one pill shape.
+- Every page ends on the same night-navy closing section with a large line and the booking action.
+- Colours are the brand's: navy ink, one orange, warm paper ground.
+
+### Homepage
+
+The homepage adds the pinned 3D section and a closing booking step. The copy in the 3D section is
+the "Our Process" text from the cleaning page, word for word.
 
 ### Hero background: "Laminar Drift"
 

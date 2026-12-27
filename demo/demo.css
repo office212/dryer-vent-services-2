@@ -2,7 +2,7 @@
  * Demo layer for the homepage. Loads after styles.css and the page's own
  * <style>, and only exists inside /demo/. The live site does not load it.
  *
- * Direction and type follow Taste Skill: the brand's own faces (Playfair
+ * Homepage-only parts: the large opening, the 3D story and the closing step. (was: Playfair
  * Display, Inter) and colours stay; one large typographic idea leads the
  * opening; small uppercase labels, numbering, pulsing and shadows go.
  */
@@ -14,8 +14,8 @@
   --demo-night: #0b1830;
   --demo-accent: #c2570b;
   --demo-text: #44505f;
-  --demo-display: 'Playfair Display', Georgia, 'Times New Roman', serif;
-  --demo-gutter: max(20px, calc((100% - 1120px) / 2));
+  --demo-display: var(--rd-display);
+  --demo-gutter: var(--rd-gutter);
 }
 
 /* ---------- type ---------- */
@@ -40,13 +40,14 @@ body.home .home-reviews-summary { text-align: left; max-width: 800px; }
 body.home .section { padding-top: clamp(64px, 9vw, 128px); }
 
 /* ---------- opening ---------- */
-body.home .hero-modern.demo-hero {
+body.home .hero-modern.rd-hero {
   position: relative;
   display: flex;
   align-items: center;
   justify-content: flex-start;
-  min-height: min(84svh, 760px);
-  padding: clamp(56px, 9vw, 120px) var(--demo-gutter);
+  display: flex !important;
+  min-height: min(84svh, 760px) !important;
+  padding: clamp(56px, 9vw, 120px) var(--rd-gutter) !important;
   background: var(--demo-ivory);
   background-image: none;
   overflow: hidden;
@@ -63,7 +64,7 @@ body.home .hero-modern.demo-hero {
   -webkit-mask-image: linear-gradient(90deg, rgba(0,0,0,.16) 0%, rgba(0,0,0,.3) 36%, #000 72%);
           mask-image: linear-gradient(90deg, rgba(0,0,0,.16) 0%, rgba(0,0,0,.3) 36%, #000 72%);
 }
-body.home .hero-modern.demo-hero .hero-inner {
+body.home .hero-modern.rd-hero .hero-inner {
   position: relative;
   z-index: 1;
   flex: 0 1 auto;
@@ -73,16 +74,17 @@ body.home .hero-modern.demo-hero .hero-inner {
   margin: 0;
   text-align: left;
 }
-body.home .hero-modern.demo-hero h1.hero-title {
-  font-size: clamp(42px, 8.2vw, 112px);
-  line-height: 0.98;
-  letter-spacing: -0.03em;
+body.home .hero-modern.rd-hero h1.hero-title {
+  font-size: clamp(42px, 8.2vw, 112px) !important;
+  max-width: none !important;
+  line-height: 0.96 !important;
+  letter-spacing: -0.045em !important;
   font-weight: 600;
   color: var(--demo-navy);
   margin: 0 0 clamp(20px, 2.4vw, 32px);
   text-shadow: none;
 }
-body.home .hero-modern.demo-hero .hero-sub {
+body.home .hero-modern.rd-hero .hero-sub {
   font-size: clamp(1.0625rem, 1.35vw, 1.3rem);
   line-height: 1.5;
   color: var(--demo-text);
@@ -90,25 +92,11 @@ body.home .hero-modern.demo-hero .hero-sub {
   margin: 0 0 clamp(26px, 3vw, 40px);
   text-shadow: none;
 }
-body.home .hero-modern.demo-hero .hero-actions { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-start; gap: 14px 28px; }
+body.home .hero-modern.rd-hero .hero-actions { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-start; gap: 14px 28px; }
 body.home .hero-modern .btn--primary,
 body.home .demo-next .btn--primary { animation: none; box-shadow: none; padding: 16px 30px; font-size: 1.0625rem; }
 body.home .hero-modern .btn--primary:hover,
 body.home .demo-next .btn--primary:hover { transform: none; }
-
-/* phone number as a link in the reading face, not a second button */
-.demo-call {
-  font-weight: 600;
-  font-size: 1.0625rem;
-  color: var(--demo-navy);
-  text-decoration: underline;
-  text-decoration-color: var(--demo-accent);
-  text-decoration-thickness: 2px;
-  text-underline-offset: 6px;
-  padding: 12px 0;
-  white-space: nowrap;
-}
-.demo-call:hover { color: var(--demo-accent); }
 
 body.home .trust-bar { background: var(--demo-ivory); border-top: 1px solid var(--demo-line); }
 body.home .trust-item { font-weight: 600; }
@@ -170,18 +158,12 @@ body.home .home-ba .muted { margin-left: auto; margin-right: auto; }
 body.home .demo-next h2 { font-size: clamp(36px, 6.4vw, 88px); line-height: 1; letter-spacing: -0.03em; color: var(--demo-navy); margin: 0 0 clamp(28px, 3.4vw, 44px); max-width: 12em; }
 .demo-next .hero-actions { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-start; gap: 14px 28px; }
 
-.demo-flag {
-  position: fixed; left: 12px; bottom: 12px; z-index: 12000; margin: 0;
-  font-size: 12px; font-weight: 600; color: #fff; background: rgba(11,24,48,.86);
-  padding: 6px 10px; border-radius: 6px; pointer-events: none;
-}
-
 /* ---------- phones ---------- */
 @media (max-width: 767px) {
-  body.home .hero-modern.demo-hero { min-height: 0; padding: 56px 20px 64px; }
-  body.home .hero-modern.demo-hero h1.hero-title { font-size: clamp(40px, 11.6vw, 56px); }
-  body.home .hero-modern.demo-hero .hero-inner { text-align: left; margin: 0; }
-  body.home .hero-modern.demo-hero .hero-actions { flex-direction: row; justify-content: flex-start; }
+  body.home .hero-modern.rd-hero { min-height: 0 !important; padding: 56px 20px 64px !important; }
+  body.home .hero-modern.rd-hero h1.hero-title { font-size: clamp(40px, 11.6vw, 56px) !important; }
+  body.home .hero-modern.rd-hero .hero-inner { text-align: left; margin: 0; }
+  body.home .hero-modern.rd-hero .hero-actions { flex-direction: row; justify-content: flex-start; }
   .demo-hero-art {
     -webkit-mask-image: linear-gradient(180deg, rgba(0,0,0,.3) 0%, rgba(0,0,0,.42) 55%, #000 100%);
             mask-image: linear-gradient(180deg, rgba(0,0,0,.3) 0%, rgba(0,0,0,.42) 55%, #000 100%);
@@ -197,7 +179,6 @@ body.home .demo-next h2 { font-size: clamp(36px, 6.4vw, 88px); line-height: 1; l
   .demo-story.is-story .demo-step { grid-area: 1 / 1; opacity: 0; border-top: 0; padding-top: 0; }
   .demo-story.is-story .demo-step.is-active { opacity: 1; }
   .demo-story.is-static .demo-story-stage { grid-template-rows: 240px auto; gap: 32px; }
-  .demo-flag { bottom: 84px; }
 }
 
 /* ---------- reduced motion ---------- */
