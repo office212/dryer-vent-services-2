@@ -16,7 +16,10 @@
   var flows = [];
   function Flow(cv) {
     var ctx = cv.getContext('2d'), phone = window.innerWidth < 720;
+    var hero = cv.dataset.flow === 'hero';
     var n = phone ? 5 : (window.innerWidth < 1100 ? 7 : 9);
+    if (hero) n = phone ? 10 : (window.innerWidth < 1100 ? 16 : 24);
+    var ox = .64, oy = .46, tx = ox, ty = oy;   /* where the blockage sits, as a share of the canvas */
     if (cv.closest('.closing')) n = Math.round(n * 1.5);
     if (cv.dataset.flow === 'proc') n = Math.round(n * 1.3);
     var W = 0, H = 0, t = 0, v = 1, target = 1, seen = false, raf = 0, last = 0, self = this;
@@ -24,13 +27,16 @@
     function draw() {
       ctx.clearRect(0, 0, W, H);
       ctx.strokeStyle = getComputedStyle(cv).color; ctx.lineWidth = 1.2;
-      var clog = 1 - v, cx = W * .58, r = H * .42 * clog, sw = Math.max(40, H * 1.3), step = phone ? 10 : 6;
+      var clog = 1 - v, step = phone ? 12 : 7;
+      var cx = hero ? W * ox : W * .58, cy = hero ? H * oy : H / 2;
+      var r = hero ? Math.min(W, H) * (.05 + .13 * clog) : H * .42 * clog, sw = hero ? r * 2.1 : Math.max(40, H * 1.3), amp = hero ? 2.4 : 1;
       for (var i = 0; i < n; i++) {
-        var y0 = H * (i + .5) / n, ph = i * 1.7, dy = (y0 - H / 2) / (H / 2);
+        var y0 = H * (i + .5) / n, ph = i * 1.7, d = y0 - cy, dy = hero ? 0 : d / (H / 2);
+        var side = (d >= 0 ? 1 : -1) * (hero ? Math.exp(-Math.abs(d) / (r * 1.5 + 1)) : (1 - Math.abs(dy)));
         ctx.beginPath();
         for (var x = -step; x <= W + step; x += step) {
-          var wob = (.5 + 2.2 * clog) * (Math.sin(x * .013 + t * .9 + ph) + .5 * Math.sin(x * .034 - t * .6 + ph * 2.3));
-          var push = r * Math.exp(-Math.pow((x - cx) / sw, 2)) * (dy >= 0 ? 1 : -1) * (1 - Math.abs(dy));
+          var wob = amp * (.5 + 2.2 * clog) * (Math.sin(x * .013 / amp + t * .9 + ph) + .5 * Math.sin(x * .034 / amp - t * .6 + ph * 2.3));
+          var push = r * Math.exp(-Math.pow((x - cx) / sw, 2)) * side;
           var y = y0 + wob * (1 - Math.abs(dy) * .6) + push;
           if (x < 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
         }
@@ -42,7 +48,7 @@
       raf = requestAnimationFrame(frame);
       if (phone && now - last < 32) return;
       var dt = Math.min(.05, (now - last) / 1000 || .016); last = now;
-      v += (target - v) * .12; t += dt; draw();
+      v += (target - v) * .12; ox += (tx - ox) * .09; oy += (ty - oy) * .09; t += dt; draw();
     }
     this.lines = n;
     this.value = function () { return target; };
@@ -50,6 +56,11 @@
     this.set = function (x) { target = Math.max(0, Math.min(1, x)); if (reduce || !raf) { v = target; draw(); } };
     this.start = function () { if (!reduce && !raf && seen && !document.hidden) { last = performance.now(); raf = requestAnimationFrame(frame); } };
     this.stop = function () { cancelAnimationFrame(raf); raf = 0; };
+    if (hero && !reduce && window.matchMedia('(hover: hover)').matches) {
+      var host = cv.parentNode;
+      host.addEventListener('pointermove', function (e) { var b = cv.getBoundingClientRect(); tx = (e.clientX - b.left) / b.width; ty = (e.clientY - b.top) / b.height; });
+      host.addEventListener('pointerleave', function () { tx = .64; ty = .46; });
+    }
     size(); draw();
     window.addEventListener('resize', function () { size(); draw(); });
     if ('IntersectionObserver' in window) new IntersectionObserver(function (en) { seen = en[0].isIntersecting; if (seen) self.start(); else self.stop(); }).observe(cv);
@@ -63,7 +74,8 @@
   $$('.ba').forEach(function (fig) {
     var view = $('.ba-view', fig), range = $('input', view), before = $('.ba-before', view), after = $('.ba-after', view), count = $('.ba-count', fig);
     var pairs = fig.dataset.pairs.split(','), i = 0;
-    var mine = flows.filter(function (f) { return fig.contains(f.cv); });
+    var panel = fig.closest('.hero') || fig;
+    var mine = flows.filter(function (f) { return panel.contains(f.cv); });
     function set(val) { view.style.setProperty('--pos', val + '%'); mine.forEach(function (f) { f.set(1 - val / 100); }); }
     function show(k) { i = (k + pairs.length) % pairs.length; before.src = pairs[i] + '-before.webp'; after.src = pairs[i] + '-after.webp'; count.textContent = 'Job ' + (i + 1) + ' of ' + pairs.length; range.value = 50; set(50); }
     range.addEventListener('input', function () { set(+range.value); });
@@ -105,11 +117,14 @@
   document.addEventListener('click', function (e) { if (e.target.closest('[data-demo-book]')) say('Demo: online booking is switched off here. Nothing was booked.'); });
   document.addEventListener('submit', function (e) { if (e.target.closest('dialog')) return; e.preventDefault(); say('Demo: this form is not sent. Nothing was submitted.'); });
 
-  /* theme switch: light by default, remembered on this device */
-  var tb = $('.theme-btn');
-  function paint() { var dark = doc.dataset.theme === 'dark'; tb.setAttribute('aria-pressed', dark ? 'true' : 'false'); $('span', tb).textContent = dark ? 'Light' : 'Dark'; flows.forEach(function (f) { f.set(f.value()); }); }
-  tb.addEventListener('click', function () { var next = doc.dataset.theme === 'dark' ? 'light' : 'dark'; doc.dataset.theme = next; try { localStorage.setItem('dvs-theme', next); } catch (e) {} paint(); });
-  paint();
+  /* review rail: drag sideways with a mouse (touch scrolls natively) */
+  $$('.rail').forEach(function (rail) {
+    var down = false, x0 = 0, s0 = 0, moved = false;
+    rail.addEventListener('pointerdown', function (e) { if (e.pointerType !== 'mouse') return; down = true; moved = false; x0 = e.clientX; s0 = rail.scrollLeft; });
+    window.addEventListener('pointermove', function (e) { if (!down) return; var dx = e.clientX - x0; if (Math.abs(dx) > 4) { moved = true; rail.classList.add('is-drag'); } rail.scrollLeft = s0 - dx; });
+    window.addEventListener('pointerup', function () { down = false; rail.classList.remove('is-drag'); });
+    rail.addEventListener('click', function (e) { if (moved) e.preventDefault(); }, true);
+  });
 
   /* process: scrolling (or pointing at a step) clears the airflow drawing step by step */
   $$('[data-proc]').forEach(function (box) {

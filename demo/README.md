@@ -13,29 +13,26 @@ A demo of a new design for the whole site. The live site is not changed: nothing
 
 ## Design
 
-- Light and plain. The navy comes from the logo, and the real logo sits in the header.
-- One typeface (Archivo), wider and heavier for headings.
-- Sections are ruled like a ledger: heading on the left, content on the right.
-- Real job photos only. The homepage opens on the before and after slider.
-- Under the slider a small airflow drawing follows it: lines squeeze around a blockage on the "before" side and run straight on the "after" side. The same drawing sits quietly in the navy band above the footer.
+- Colour blocks: deep navy, cream and orange, as inset rounded panels stacked down the page.
+- Display face Bricolage Grotesque, with the last word of a heading in Instrument Serif italic; body in Instrument Sans.
+- Real job photos, large, with rounded corners. The real logo sits in a floating cream header bar.
 
 ## What the visitor can do
 
-- Drag the before and after slider, and step through 18 real jobs.
-- Scroll or point at the steps in "Our Process": the airflow drawing clears step by step.
-- Point at an area in the service-area list to see its photo.
-- Switch between the light theme and a calm dark-and-orange theme (top right). The choice is remembered on that device.
-- Review figures count up once when they come on screen.
+- Homepage hero: a round before and after slider (a duct seen end-on) with a turning caption. Airflow lines cross the whole hero, bend around the pointer, and calm down as the slider moves to "after".
+- Step through 18 real jobs in the slider.
+- "Our Process": scrolling or pointing at a step lights it and clears the airflow drawing step by step.
+- A moving band of service-area links (pauses on hover), a review rail that drags sideways, an area list that swaps its photo, and figures that count up once.
 
 ## Phones and reduced motion
 
 | | Desktop | Tablet | Phone |
 |---|---|---|---|
-| Airflow lines under the slider | 9 | 7 | 5 |
-| Airflow lines in the navy band | 14 | 11 | 8 |
+| Airflow lines across the hero | 24 | 16 | 10 |
+| Airflow lines in a strip | 9 to 14 | 7 to 11 | 5 to 8 |
 | Frame rate | screen rate | screen rate | about 30 |
 
-The drawing stops when it is off screen. With "reduce motion" on, it is a still picture that only changes when the slider moves, and sections do not fade in.
+Drawings stop when off screen. With "reduce motion" on: the drawings are still pictures that change only when the slider moves, the caption ring and the moving band stand still (the band scrolls by hand), and nothing fades in.
 
 ## Demo safety
 
