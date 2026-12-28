@@ -59,7 +59,9 @@ Three Red Hat families, one variable file each.
 
 1. **Beam**: the hero flashlight (section 8).
 2. **Pool** `.pool`: a wide soft radial of `--beam` (7 to 10%) behind the head of a dark room. It fades in once when the room arrives. Text never depends on it.
-3. **Shade** `.shade`: every photo in a dark place sits under `--deep` at 20% (55% on touch until it arrives). It lifts on hover and focus; without hover (touch) it lifts when the photo is in view. Photos in lit rooms are simply lit. That is the one photo treatment.
+3. **Shade and torch** `.shade` inside a `.wall`: every photo in a dark place waits under `--deep` at `--dim` (0.1 to 0.52). The pointer is a torch: one circle of light (`--torch`, `--mx`, `--my`) crosses all photos of a wall, neighbours included, and warms what it touches. The first photo of a wall is already lit. "Found" photos and header photos (`.torch`) keep a lit circle at rest. Without hover, shades lift when the photo comes into view. In lit rooms photos are practically lit (0.12).
+   **Ray** `.ray`: a narrow 16 degree cone from the left edge (page titles, Coverage, closing band). It turns toward the pointer (`--aim`), at most 38 degrees.
+   **Window light** (`.room--lit::before`): two slanted panes of daylight on paper.
 4. **Spot**: inside every `.panel`, a 340px radial of `--beam` follows the pointer (`--mx`, `--my`, moved by transform). Hover devices only.
 5. **Beacon** `.dot`: 8px orange core with a 4px ring at 22%. Index dot of a panel, marker of an area, current page in the menu. `.dot--off` is the hollow, unlit version ("Found").
 6. **Sill**: where a lit room meets a dark one, a 1px line of `--beam` and a soft glow leak onto the dark side, like light under a door.
@@ -88,7 +90,7 @@ Three Red Hat families, one variable file each.
 - Made of light: only `opacity` on light layers (pool, shade, spot, tick) and `transform` for positions. Text is never hidden for an effect.
 - 200ms for answers to the pointer, 600ms for lights on, 1100ms for a pool arriving. Ease `cubic-bezier(.2,.7,.2,1)`.
 - Two loops only: the beam's idle drift and the slow breathing of the Coverage beacons. Both stop off screen, when the tab is hidden, and under reduce motion.
-- Inner pages: a narrow beam crosses the page title once (a finite CSS animation).
+- Inner pages: the ray swings down once onto the title (a finite CSS animation) and stays there.
 - Reduce motion: no drift, no easing, no sweep, no breathing; pools are on, boxes are ticked, the switch and the pointer still work.
 - No JavaScript: everything is visible. The hero shows the photo with a fixed pool of light; the switch still works (a real checkbox and a sibling selector); the navigation is laid out open under the bar.
 
@@ -116,10 +118,28 @@ Inside `.stage`: the *before* photo, `.st-shade` (deep at 86%), `.beam` (a round
 
 The light then continues down the page: pools on arrival, shades that lift, panel spots, ticks, beacons.
 
-## 9. Helpers in theme.py (use these on every page)
+## 9. Inner pages: one layout idea each
 
-`layout` · `page_header(ctx, trail, h1, sub, photo, actions, btn, extra)` (dark, with the title beam) · `room(body, tone, cls, sid, pool)` and
-`section(title, body, sid, lead, cls, tone)` · `room_head(title, lead, extra)` · `card_grid` · `point_grid` (services) · `before_after` ·
-`step_list` (checklist sheet) · `check_list` · `stat_list` · `review_list` · `area_groups` · `faq_list` · `cta` · `book_link`, `call_link`, `more_link`, `stars()`, `tag()`.
-Tones: `'dark'`, `'lit'`, `'lit2'`. A section without a tone gets one from `layout()` (lit, dark, lit2, dark ...).
-`flashlight` builds the hero scene. The homepage must stay at 9 phone screens (390 x 844) or fewer.
+| page | idea |
+|---|---|
+| services | a sticky photo window; the row at hand (pointer, focus or scroll) is the photo that is lit |
+| service | lit: reasons as large headings `.finds`; dark: process on a line of light `.stops`, ending in an edge to edge Found / Fixed `.proof`; the other five |
+| areas | a facade of windows `.windows`: New York at night, New Jersey by day |
+| area | place names set large `.zones`; reasons beside an unlit map pane `.map-pane`; the other eleven |
+| articles | five shelves `.shelf` (one lead story, rows beside it), alternating lit and dark, with jump links |
+| article | first photo bridges dark and paper; sticky outline `.toc`; 35em measure at 20px (18px on phones); progress line `.read` |
+| about | the van bleeds off the header; a statement; the checklist `.way` with the numbers |
+| faq | lit; the open answer is a strip of light; sticky "Still have a question?" panel |
+| gallery | one dark wall, one torch; `<dialog>` lightbox: buttons, arrow keys, swipe, Escape |
+| reviews | numbers in the header, one large quote, the rest in columns |
+| booking | the only page with the lights on from the first screen; button, steps and assurances together |
+| contact | a door left open: dark half with the ways to call, lit half with the form |
+| thanks | a large tick, then the line of light |
+| 404 | the number on a duct wall; the visitor finds it with the light |
+
+## 10. Helpers in theme.py (use these on every page)
+
+`layout` · `page_header(ctx, trail, h1, sub, photo, actions, btn, extra, cls, pre, after)` · `room(body, tone, cls, sid, pool)` ·
+`room_head(title, lead, extra)` · `point_grid` · `before_after` · `step_list` (checklist sheet) · `check_list` · `findings` · `stops` · `proof` ·
+`other_services` · `windows` · `shelf` · `stat_list` · `review` · `area_groups` · `faq_list` · `cta` · `book_link`, `call_link`, `more_link`, `stars()`, `tag()`.
+Tones: `'dark'`, `'lit'`, `'lit2'`. `flashlight` builds the hero scene. The homepage must stay at 9 phone screens (390 x 844) or fewer.
