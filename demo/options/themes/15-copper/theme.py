@@ -50,6 +50,12 @@ def label(text, tag='p', cls=''):
     return '<%s class="label%s" data-metal>%s</%s>' % (tag, ' ' + cls if cls else '', esc(text), tag)
 
 
+def hours_line(text):
+    """Opening hours: each part stays whole when the line wraps, and the dot stays at the end of its line."""
+    parts = text.split(' · ')
+    return ' '.join('<span class="keep">%s%s</span>' % (esc(p), ' ·' if i < len(parts) - 1 else '') for i, p in enumerate(parts))
+
+
 def stars():
     return '<span class="stars" role="img" aria-label="5 out of 5 stars">%s</span>' % (STAR * 5)
 
@@ -104,7 +110,7 @@ def frame(ctx, im, cls='', lazy=True, cap=''):
 
 def seal(text, num):
     """The round seal: real text turning slowly around a small copper dial."""
-    ring = esc(text.upper().replace(' · ', '  ·  ')) + '  ·  '
+    ring = esc((text.upper() + ' · ').replace(' · ', '\u00a0\u00a0·\u00a0\u00a0'))
     return f'''<div class="seal" data-seal>
   <svg class="seal-ring" viewBox="0 0 200 200" aria-hidden="true" focusable="false">
     <defs><path id="seal-arc" d="M100 100m-79 0a79 79 0 1 1 158 0a79 79 0 1 1-158 0"/></defs>
@@ -137,7 +143,7 @@ def layout(ctx, d, meta, body, current=''):
       <div class="nav-foot">
         {book_link(ctx, 'Book Now')}
         {call_link(cls='btn btn-quiet')}
-        <p class="nav-hours"><span class="label">{esc(hours[0])}</span> {esc(hours[1])}</p>
+        <p class="nav-hours"><span class="label">{esc(hours[0])}</span> <span>{hours_line(hours[1])}</span></p>
       </div>
     </nav>
     {call_link(PHONE, 'header-phone')}
@@ -160,7 +166,7 @@ def layout(ctx, d, meta, body, current=''):
       <li>{call_link(PHONE, 'footer-phone')}</li>
       <li><a href="mailto:{MAIL}">{MAIL}</a></li>
       <li><a href="{WA}" target="_blank" rel="noopener">WhatsApp Business</a></li></ul>
-      <p class="footer-hours"><span class="label">{esc(hours[0])}</span> {esc(hours[1])}</p>
+      <p class="footer-hours"><span class="label">{esc(hours[0])}</span> <span>{hours_line(hours[1])}</span></p>
     </div>
   </div>
   <div class="wrap footer-base" data-metal>
@@ -218,7 +224,7 @@ def cta(ctx, h2, p='', btn='Book Now', first=None, demo_book=False, sid='', it=N
     return f'''<section class="closing"{' id="%s"' % sid if sid else ''}>
   <div class="pool pool-closing" aria-hidden="true"></div>
   <div class="wrap">
-    {label(kicker) if kicker else ''}
+    {'<p class="label" data-metal><span>%s</span></p>' % hours_line(kicker) if kicker else ''}
     <h2 class="closing-title" data-rise>{mix(h2, it)}</h2>
     {'<p class="lead">%s</p>' % esc(p) if p else ''}
     <div class="closing-row" data-metal>
@@ -263,7 +269,7 @@ def before_after(ctx, d, lazy=True):
     </ul>
   </div>
   <div class="plates-bar wrap">
-    <p class="plates-count" aria-live="polite"><span class="plates-now" data-plates-now>Job 01</span><span class="plates-total">/ {n}</span></p>
+    <p class="plates-count" aria-live="polite"><span class="plates-now" data-plates-now>01</span><span class="plates-total">/ {n}</span></p>
     <div class="plates-progress" aria-hidden="true" data-metal><span></span></div>
     <div class="round-nav">
       <button class="round" type="button" data-plates-prev aria-label="Previous job" data-metal>{ARROW}</button>
@@ -309,7 +315,7 @@ def review_stage(rev, limit=None):
 def stat_list(stats, cls=''):
     """stats: (value, label) pairs. All are real figures from the live site."""
     return '<dl class="figures%s">%s</dl>' % (' ' + cls if cls else '', ''.join(
-        '<div class="figure" data-metal><dt>%s</dt><dd>%s</dd></div>' % (esc(lab), esc(value)) for value, lab in stats))
+        '<div class="figure" data-metal><dt>%s</dt><dd>%s</dd></div>' % (esc(lab), re.sub(r'\+$', '<span class="plus">+</span>', esc(value))) for value, lab in stats))
 
 
 def check_list(ctx, items, cls=''):

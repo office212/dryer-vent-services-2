@@ -123,6 +123,36 @@
     setTimeout(startReveals, 1500);
   } else startReveals();
 
+  /* Photos hidden by a clip never count as "near the screen" for the browser's own lazy loading, so they would only
+     start to load once unmasked. This asks for them while their box is still a screen and a half away. The plates are
+     asked for in order when their row comes near, two at a time, so a thrown row never lands on an empty plate
+     (not when the visitor saves data: then the browser's lazy loading decides). */
+  function near(el, fn) {
+    if (!hasIO) { fn(); return; }
+    var o = new IntersectionObserver(function (es) {
+      if (es.some(function (e) { return e.isIntersecting; })) { o.disconnect(); fn(); }
+    }, { rootMargin: '150% 0px' });
+    o.observe(el);
+  }
+  function eager(im) { im.loading = 'eager'; }
+  $$('[data-mask], .index-stage').forEach(function (el) {
+    if ($('img[loading="lazy"]', el)) near(el.closest('[data-index]') || el, function () { $$('img', el).forEach(eager); });
+  });
+  if (!(win.navigator.connection && win.navigator.connection.saveData)) $$('[data-plates]').forEach(function (row) {
+    near(row, function () {
+      var queue = $$('img', row);
+      function pull() {
+        var im = queue.shift();
+        if (!im) return;
+        eager(im);
+        if (im.complete && im.naturalWidth) { pull(); return; }
+        im.addEventListener('load', pull, { once: true });
+        im.addEventListener('error', pull, { once: true });
+      }
+      pull(); pull();
+    });
+  });
+
   /* ---------------------------------------------------------------- 3 the light on the copper
      One light. With a mouse it eases after the pointer; every visible [data-metal] element gets the light's position
      in its own coordinates (--gx, --gy), so the highlight crosses the headline word, the hairlines, the frame edges,
@@ -132,10 +162,20 @@
   var lit = [];
   var L = { x: -200, y: win.innerHeight * 0.6, tx: win.innerWidth * 0.7, ty: win.innerHeight * 0.32, k: 0.035 };
   var frameId = 0, moved = false;
+  var word = $('h1 .metal'), sheen = null;
+  if (word && word.offsetWidth) {          // before the first move the light comes to rest on the headline's metal word
+    var wr = word.getBoundingClientRect();
+    if (wr.bottom > 0 && wr.top < win.innerHeight) { L.tx = wr.left + wr.width * 0.74; L.ty = wr.top + wr.height * 0.5; }
+  }
   if (reduce) { L.x = L.tx; L.y = L.ty; }
+  if (fine) {                              // the same light, very faint, on the brushed surface itself
+    sheen = doc.createElement('div'); sheen.className = 'sheen'; sheen.setAttribute('aria-hidden', 'true');
+    doc.body.appendChild(sheen);
+  }
 
   function paintLight() {
     var vh = win.innerHeight || 1;
+    if (sheen) sheen.style.transform = 'translate3d(' + L.x.toFixed(1) + 'px,' + L.y.toFixed(1) + 'px,0)';
     for (var i = 0; i < lit.length; i++) {
       var el = lit[i], r = el.getBoundingClientRect(), x, y;
       if (!r.width && !r.height) continue;
@@ -283,7 +323,7 @@
     function nearest(s, x) { var b = 0, d = Infinity; for (var i = 0; i < s.length; i++) { var dd = Math.abs(s[i] - x); if (dd < d - 0.5) { d = dd; b = i; } } return b; }
     function paint() {
       var x = track.scrollLeft, m = max(), i = x >= m - 2 && m > 0 ? n - 1 : nearest(stops(), x);
-      if (now) now.textContent = 'Job ' + pad(i + 1);
+      if (now) now.textContent = pad(i + 1);
       if (bar) bar.style.setProperty('--p', ((i + 1) / n).toFixed(4));
       if (prev) prev.disabled = x < 2;
       if (next) next.disabled = x > m - 2;

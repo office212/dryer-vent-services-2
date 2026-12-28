@@ -50,7 +50,8 @@ Semantic aliases `--bg --text --text-2 --line --accent` are what components use.
 
 - `.wrap`: max 1360px, side margin `--m` = clamp(22px, 5.2vw, 84px). Twelve columns, gutter `--g` = clamp(16px, 2.2vw, 32px).
 - Asymmetric two-column compositions: text on 1 to 7, the picture or the list on 8/9 to 12, or the reverse. Never centred.
-- Section rhythm `--sec` = clamp(84px, 11vw, 176px) top and bottom. Slow. Bands alternate espresso / umber.
+- Section rhythm `--sec` = clamp(76px, 9.6vw, 152px) top and bottom; when two espresso sections follow each other the second keeps
+  only 42% of its top padding, so the pause never doubles. Slow. Bands alternate espresso / umber.
 - Spacing steps: 4 8 12 16 24 32 48 64 96 128.
 - Corners are square. No shadows on content (only the logo plaque and the seal, which are objects lying on the page).
 - Background: a faint brushed-metal grain (`--grain`, an inline SVG noise stretched sideways) and static pools of warm light
@@ -102,15 +103,21 @@ highlight placed at `--gx --gy`, the light's position in the element's own coord
 - **Mouse / pen:** the light eases after the pointer (lerp .16). Each visible metal element (IntersectionObserver keeps
   the list) gets `--gx/--gy` = light minus its own top-left corner, so one light crosses the headline word, the
   hairlines, the frame edges, the buttons and the numerals at once. The seal's dial turns its sunray (`--ga`) to the light.
+  Before the first move the light travels in and comes to rest on the headline's metal word. A very faint `.sheen`
+  (a fixed, transform-only pool of warm light) follows it across the brushed surface.
 - **Touch:** there is no pointer, so the light sweeps with the scroll: as an element travels up the screen its
-  highlight crosses it from lower left to upper right. A finger held on the page also moves the light.
+  highlight crosses it from lower left to upper right. 
 - **Keyboard:** the light jumps to whatever takes focus.
 - **Reduce motion:** the light still follows the pointer but without easing; on touch it stays still.
 - **No JavaScript:** the CSS defaults (`--gx: 30%; --gy: 20%`) leave a fixed, quiet highlight.
 
 Second: the **plates** row (native scroll-snap for touch and keyboard, pointer drag with inertia for the mouse, a round
-"Drag" cursor, arrows, a counter and a thin progress line). Third: the hero **Book button is faintly magnetic** (max 7px).
+"Drag" cursor, arrows, a counter and a thin progress line; the photos are asked
+for in order once the row comes near, unless the visitor saves data). Third: the hero **Book button is faintly magnetic** (max 7px).
 Fourth: the **services index** swaps the tall photo beside it as rows are hovered or focused.
+
+Photos hidden by a mask or a clip are invisible to native lazy loading: script.js sets them to eager 1.5 screens early.
+Any new clipped photo needs `data-mask` (or the same treatment), otherwise its frame arrives empty.
 
 ## 7. Phone
 
@@ -118,6 +125,8 @@ Fourth: the **services index** swaps the tall photo beside it as rows are hovere
   between rules, then Book, Call and the hours.
 - Hero: label, h1 at 13vw on three set lines, intro, Book (fills with copper as it arrives) and Call as full-width
   buttons, then the framed photo with the seal sitting on its top edge.
+- The Book button in the bar is a keyline on touch, so only one copper-filled button shows at a time.
+- Tablet (720 to 899px): figures in three columns, the two area lists side by side.
 - Index rows carry their own small framed photo (no hover on a phone). Plates are swiped (84vw each, the next one
   peeks). Steps become rows with the numeral at the left. Reviews are swiped, with the same arrows. Areas: two lists, stacked.
 - Every target is at least 44px high. Nothing depends on hover.

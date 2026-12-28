@@ -20,25 +20,25 @@ HEAD_EXTRA = '<script>document.documentElement.className += " js";</script>\n'
 # The six lines. Letters come from the service names; none pairs a letter with the colour a real line uses.
 LINES = {'cleaning': 'C', 'repairs': 'R', 'installations': 'N', 'inspection': 'A', 'bird-nest': 'B', 'bird-guard': 'G'}
 
-# The line map is a diagram, not geography. Station positions in a 1000 x 450 box (wide) and a 360 x 500 box (phone),
+# The line map is a diagram, not geography. Station positions in a 1000 x 410 box (wide) and a 360 x 500 box (phone),
 # each with the side its label sits on.
-MAP_BOX = {'d': (1000, 450), 'm': (360, 500)}
+MAP_BOX = {'d': (1000, 410), 'm': (360, 500)}
 MAP_STN = {
-    'staten-island': ((218, 160, 'n'), (150, 100, 'w')),
-    'brooklyn': ((350, 160, 'n'), (150, 160, 'w')),
-    'queens': ((482, 160, 'n'), (150, 220, 'w')),
-    'five-towns': ((614, 160, 'n'), (150, 280, 'w')),
-    'monsey': ((806, 80, 'n'), (110, 396, 'w')),
-    'upstate-ny': ((930, 80, 'n'), (110, 456, 'w')),
-    'lakewood': ((218, 292, 's'), (210, 100, 'e')),
-    'linden': ((350, 292, 's'), (210, 160, 'e')),
-    'clifton': ((482, 292, 's'), (210, 220, 'e')),
-    'edison': ((614, 292, 's'), (210, 280, 'e')),
-    'teaneck': ((806, 372, 's'), (250, 396, 'e')),
-    'fair-lawn': ((930, 372, 's'), (250, 456, 'e')),
+    'staten-island': ((218, 140, 'n'), (150, 100, 'w')),
+    'brooklyn': ((350, 140, 'n'), (150, 160, 'w')),
+    'queens': ((482, 140, 'n'), (150, 220, 'w')),
+    'five-towns': ((614, 140, 'n'), (150, 280, 'w')),
+    'monsey': ((806, 66, 'n'), (110, 396, 'w')),
+    'upstate-ny': ((930, 66, 'n'), (110, 456, 'w')),
+    'lakewood': ((218, 272, 's'), (210, 100, 'e')),
+    'linden': ((350, 272, 's'), (210, 160, 'e')),
+    'clifton': ((482, 272, 's'), (210, 220, 'e')),
+    'edison': ((614, 272, 's'), (210, 280, 'e')),
+    'teaneck': ((806, 346, 's'), (250, 396, 'e')),
+    'fair-lawn': ((930, 346, 's'), (250, 456, 'e')),
 }
 MAP_PATHS = {
-    'd': {'ny': 'M150 160H658L738 80H930', 'nj': 'M150 292H658L738 372H930', 'x': 'M218 160L350 292'},
+    'd': {'ny': 'M150 140H658L732 66H930', 'nj': 'M150 272H658L732 346H930', 'x': 'M218 140L350 272'},
     'm': {'ny': 'M150 52V316L110 356V456', 'nj': 'M210 52V316L250 356V456', 'x': 'M150 100L210 160'},
 }
 MAP_INTERCHANGE = ('staten-island', 'linden')
@@ -266,7 +266,7 @@ def faq_list(ctx, items, name):
 def before_after(ctx, d, lazy=True):
     """Before and after as two platform posters over the 18 real jobs. script.js rolls both posters to the chosen job."""
     first, alt, n = d['ba'][0], d['ba_alt'], len(d['ba'])
-    stops = ''.join('<button type="button" class="jobline-stop" tabindex="-1" aria-hidden="true" data-job="%d"></button>' % i for i in range(n))
+    stops = '<span class="jobline-stop" aria-hidden="true"></span>' * n
     return f'''<div class="ba" data-pairs="{','.join(d['ba'])}">
   <div class="ba-posters">
     <figure class="poster ba-poster">
@@ -345,7 +345,7 @@ def lines_table(ctx, rows, eager=0):
       <span class="line-name">{esc(r['title'])}</span>
       <span class="line-desc">{esc(r['desc'])}</span>
       {ARROW}
-      <span class="line-photo poster"><span class="poster-frame">{ctx.img(r['img'], lazy=i >= eager)}</span><span class="poster-cap" aria-hidden="true">{bullet(slug)}<b>{esc(r['title'])}</b></span></span>
+      <span class="line-photo poster"><span class="poster-frame">{ctx.img(r['img'], lazy=i >= eager)}</span><span class="poster-cap" aria-hidden="true">{bullet(slug)}<b data-cap="{esc(r['title'])}"></b></span></span>
     </a>
   </li>''')
     return '<ul class="lines">%s</ul>' % ''.join(out)
@@ -385,10 +385,10 @@ def line_map(ctx, groups):
             stations.append('<a class="%s" href="%s" data-i="%d" data-line="%s" aria-describedby="stn-d-%d" style="%s"><span class="stn-dot" aria-hidden="true"></span><span class="stn-name">%s</span></a>' % (
                 cls, ctx.url(c['href']), i, key, i, pos, esc(short)))
             signs.append(f'''<article class="stnsign{' is-on' if i == 0 else ''}" data-i="{i}" style="--n:{i}">
-        <p class="stnsign-meta">{tag(key, name)}<span class="count">Station {i + 1} of {total}</span></p>
-        <h3>{esc(c['title'])}</h3>
+        <div class="stnsign-id"><p class="stnsign-meta">{tag(key, name)}<span class="count">Station {i + 1} of {total}</span></p>
+        <h3>{esc(c['title'])}</h3></div>
         <p class="stnsign-desc" id="stn-d-{i}">{esc(c['desc'])}</p>
-        <a class="btn btn--exit btn--sm" href="{ctx.url(c['href'])}"><span>Exit to {esc(short)}</span>{arrow('ne')}</a>
+        <a class="btn btn--plate btn--sm" href="{ctx.url(c['href'])}"><span>Exit to {esc(short)}</span>{arrow('ne')}</a>
       </article>''')
             i += 1
 
@@ -398,18 +398,18 @@ def line_map(ctx, groups):
         return ('<svg class="map-svg map-svg--%s" viewBox="0 0 %d %d" aria-hidden="true" focusable="false">'
                 '<path class="map-x" d="%s"/><path class="map-line map-line--ny" data-line="ny" d="%s"/><path class="map-line map-line--nj" data-line="nj" d="%s"/></svg>') % (k, w, h, p['x'], p['ny'], p['nj'])
     return f'''<div class="linemap" data-map>
+    <div class="stnboard">
+      <div class="sign roll">
+      {''.join(signs)}
+      </div>
+      <p class="roll-nav"><button type="button" class="key roll-prev" aria-label="Previous station">{arrow('w')}</button><button type="button" class="key roll-next" aria-label="Next station">{ARROW}</button></p>
+    </div>
     <div class="map-panel">
       <div class="map-canvas">
         {svg('d')}{svg('m')}
         {''.join(tags)}
         {''.join(stations)}
       </div>
-    </div>
-    <div class="stnboard">
-      <div class="sign roll">
-      {''.join(signs)}
-      </div>
-      <p class="roll-nav"><button type="button" class="key roll-prev" aria-label="Previous station">{arrow('w')}</button><button type="button" class="key roll-next" aria-label="Next station">{ARROW}</button></p>
     </div>
   </div>'''
 
@@ -451,7 +451,7 @@ def page_home(ctx, d):
       <div class="hero-copy">
         <p class="lead">{esc(h['sub'])}</p>
         <p class="actions">{book_link(ctx)}{call_link()}</p>
-        <p class="rating">{stars()}<span>{esc(bk['rating'])}</span></p>
+        <p class="rating">{stars()}{''.join('<span>%s</span> ' % esc(x) for x in bk['rating'].split(' · '))}</p>
       </div>
       {flap_board(d)}
     </div>

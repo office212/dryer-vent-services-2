@@ -32,10 +32,10 @@ Warm near-black, never #000. No blue-black, no neon, no glass. Photos carry the 
 
 Two families, three voices.
 
-- **Display**: Archivo, `font-stretch: 125%`, weight 800 (750 for h2, 700 for row titles), tracking -0.02em, leading 0.92 to 1.
+- **Display**: Archivo, `font-stretch: 125%`, weight 800 (750 for h2, 700 for row titles), tracking -0.02em, leading 0.96 to 1.
   - home h1 `min(7.6vw, 13.2svh)` capped at 7.75rem; phone 13.4vw (four lines: Expert / Dryer Vent / Cleaning / & Repair)
-  - inner h1 `clamp(2.4rem, 5.6vw, 5.25rem)`; h2 `clamp(2rem, 4.4vw, 4rem)`; row titles `clamp(1.65rem, 4.4vw, 4rem)`
-  - numerals `8.4vw` (phone 19vw); the closing phone number fills the measure: `(100vw - 2 * pad) / 8.6`
+  - inner h1 `clamp(2.4rem, 5.6vw, 5.25rem)`; h2 `clamp(2rem, 4.4vw, 4rem)`; row titles `clamp(1.5rem, 3.55vw, 3.3rem)`
+  - numerals `8.4vw`, a pair (`.numerals--2`) `11.7vw`, phone 20.5vw; the closing phone number fills the measure: `(100vw - 2 * pad) / 8.6`
 - **Text**: Archivo at normal width. Body 17px/1.6 (16px on phones), lead 20px/1.5 (18px on phones), weights 400 and 500.
   h3 is Archivo at `font-stretch: 112%`, weight 700, 1.3rem.
 - **Labels**: JetBrains Mono 500, 13px, caps, tracking 0.08em, colour smoke. Never under 13px.
@@ -45,11 +45,13 @@ Two families, three voices.
 ## Grid and rhythm
 
 - `.wrap`: max 1400px, side padding `--pad: clamp(20px, 5vw, 80px)`. 12 columns, gap `--gap` (16 to 24px).
-- Section padding `--sec: clamp(72px, 10.5vw, 160px)` top and bottom. Sections are divided by their label row: label, a
+- Section padding `--sec: clamp(68px, 8.8vw, 136px)` top and bottom. Sections are divided by their label row: label, a
   short ticked segment in the section's temperature, then an ash hairline to the right edge.
 - Everything left-aligned. Nothing centred. Corners are 2px (machined), circles only for the rail thumb and the ring.
 - Spacing steps: 4, 8, 12, 16, 24, 36, 56, 88.
-- Bands: most sections sit on soot; the process and the reviews sit on coal (full bleed) to make the rhythm.
+- Bands: most sections sit on soot; the reviews sit on coal; the process sits on `.sec--heat`, a full-bleed coal band
+  that is hot at the left and cool at the right (top to bottom on phones). Use the heat band once per page at most.
+- `.sec--about`: the van photo runs off the left edge of the screen, heading and check list stand beside it.
 
 ## Components (the whole site is built from these)
 
@@ -65,8 +67,9 @@ Two families, three voices.
    the duct, edged by a thin ring in `--thermal`; under it the **rail** (ticked scale, CLOGGED at the hot end, CLEAR at
    the cool end, round thumb); a readout plate on the photo (Airflow: Restricted / Clearing / Clear); job counter and
    arrows for the 18 real jobs. Used in the hero (where it also drives the page heat) and wherever before/after appears.
-6. **Burner rows** `.burners`: a list of big display titles with hairlines. One row is always open and shows its
-   description and a small photo; hovering or focusing another row moves the opening (heights swap, the list never
+6. **Burner rows** `.burners`: a list of big display titles with hairlines. One row is always open. Numbered rows
+   (services, from 960px): title left, description always readable at the right, the photo opens under it. Plain rows
+   (areas) and narrow screens: description and photo open together. Hovering or focusing another row moves the opening (heights swap, the list never
    changes height). The open row's index turns ember and an ember underline grows along its hairline. On touch the
    services rows are simply all open; the area rows get a plus button. Used for services, areas and any linked list.
 7. **Heat line** `.heatline`: the process on one line that runs ember -> cool, three nodes, mono state label above each
@@ -121,8 +124,8 @@ Slow and thermal. Things glow in and settle; nothing flies, nothing loops.
 ## Phone
 
 - Header 60px: logo tag, a round Call button, `Menu`.
-- Hero: four-line headline at 13.4vw, intro, Book and Call side by side, then the photo (full width, about 300px tall)
-  with the rail under it. The rail thumb is 44px; the photo takes horizontal drags and lets vertical scrolling through.
+- Hero: four-line headline at 13.4vw, intro, Book and Call side by side, then the photo (full width, 5:4)
+  with the rail under it, all inside the first screen of a 390 x 844 phone; the trust facts follow. The rail thumb is 44px; the photo takes horizontal drags and lets vertical scrolling through.
 - A two-button dock (Call / Book) slides up from the bottom once the hero buttons have scrolled away, and steps aside
   at the closing band. The demo flag sits above it.
 - Burner rows: services all open (photo beside the description); areas closed with a plus button, one open at a time.

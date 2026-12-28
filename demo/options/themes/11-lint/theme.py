@@ -223,12 +223,14 @@ def faq_list(ctx, items, name):
     return '<div class="faq">%s</div>' % ''.join(out)
 
 
-def before_after(ctx, d, lazy=True):
-    """Before/after comparison over the 18 real jobs. script.js moves the seam and swaps the pair."""
-    first = d['ba'][0]
+def before_after(ctx, d, lazy=True, pairs=None):
+    """Before/after comparison over the 18 real jobs. script.js moves the seam and swaps the pair.
+    `pairs` may give the same 18 jobs in another order (the homepage opens on the clearest one)."""
+    pairs = pairs or d['ba']
+    first = pairs[0]
     alt = d['ba_alt']
-    n = len(d['ba'])
-    return f'''<figure class="ba" data-pairs="{','.join(d['ba'])}">
+    n = len(pairs)
+    return f'''<figure class="ba" data-pairs="{','.join(pairs)}">
   <div class="ba-view frame">
     {ctx.img({'src': first + '-before.webp', 'alt': alt['before']}, 'ba-before', lazy)}
     {ctx.img({'src': first + '-after.webp', 'alt': alt['after']}, 'ba-after', lazy)}
@@ -241,6 +243,14 @@ def before_after(ctx, d, lazy=True):
     <span class="ba-nav"><button type="button" class="round ba-prev" aria-label="Previous job">{ARROW_L}</button><button type="button" class="round ba-next" aria-label="Next job">{ARROW}</button></span>
   </figcaption>
 </figure>'''
+
+
+def job_picker(ctx, pairs, count=6):
+    """Round portholes of the first jobs: press one and the comparison shows that job."""
+    return '<div class="ba-picks" role="group" aria-label="Choose a job">%s</div>' % ''.join(
+        '<button type="button" class="pick" data-job="%d" aria-pressed="%s" aria-label="Show job %d">%s</button>' % (
+            i, 'true' if i == 0 else 'false', i + 1, ctx.img({'src': p + '-before.webp', 'alt': ''}))
+        for i, p in enumerate(pairs[:count]))
 
 
 SWATCH_TONES = ['t-linen', 't-mint', 't-paper', 't-teal']
@@ -321,6 +331,8 @@ def page_home(ctx, d):
     lines = [' '.join(w[0:2]), ' '.join(w[2:4]), ' '.join(w[4:])] if len(w) == 6 else [h['h1']]
     h1 = ' '.join('<span class="l%s">%s</span>' % (' it' if i == 2 else '', esc(t)) for i, t in enumerate(lines))
     trust = ''.join('<li>%s</li>' % esc(t) for t in h['trust'])
+    best = ['ba13', 'ba16', 'ba07', 'ba15', 'ba18', 'ba01']      # the clearest pairs first, then the rest in order
+    jobs = [p for p in best if p in d['ba']] + [p for p in d['ba'] if p not in best]
     numbers = stat_list([(n['value'], n['label']) for n in ab['numbers']])
     body = f'''<section class="hero" data-lint="hero">
   <div class="wrap hero-grid">
@@ -336,7 +348,7 @@ def page_home(ctx, d):
       </div>
     </div>
     <figure class="hero-photo frame" data-lint-dense>
-      {ctx.img({'src': 'ba02-after.webp', 'alt': d['ba_alt']['after']}, lazy=False)}
+      {ctx.img({'src': 'ba15-after.webp', 'alt': d['ba_alt']['after']}, lazy=False)}
       <figcaption class="tag">After</figcaption>
     </figure>
   </div>
@@ -361,7 +373,8 @@ def page_home(ctx, d):
       <p class="lead">Drag the slider to see the difference.</p>
       <p class="section-more">{more_link(ctx, '/gallery/', 'See more photos')}</p>
     </header>
-    {before_after(ctx, d)}
+    {before_after(ctx, d, pairs=jobs)}
+    {job_picker(ctx, jobs)}
   </div>
 </section>
 <section class="section process" id="process">

@@ -77,7 +77,8 @@ Numbers use `font-variant-numeric: tabular-nums lining-nums` wherever they sit i
 7. **Photo**: `.frame` (6px radius, hairline, object-fit cover, one crop per context: 4:5 for job photos, 3:2 for the van) and
    `.porthole` (circle, for small photos). A photo may carry one `.tag` (a small stitched label) in a corner. No other treatments.
 8. **Before/after** `.ba`: 4:5 frame, the divider is a sewn seam, the handle is a 56px round button; Before and After are tags;
-   round previous/next buttons and a counter in Fraunces italic.
+   round previous/next buttons and a counter in Fraunces italic. The homepage adds `.ba-picks`: six round portholes that jump to a
+   job (`job_picker`), and opens on the clearest pair (`before_after(..., pairs=[...])`, same 18 jobs, another order).
 9. **Airflow indicator** `.airflow`: three words (Blocked, Flowing, Clear) on a thread with one dot that travels; a text button
    beside it (Blow it clear / Clog it again). Words only, never numbers.
 10. **Questions** `.faq`: details/summary, Fraunces question, thread rules, a plus that turns into a minus.
@@ -86,8 +87,8 @@ Numbers use `font-variant-numeric: tabular-nums lining-nums` wherever they sit i
 13. **Lists**: `.checks` (thread tick), `.stats` (Fraunces numeral over a caps label), `.spec` rows (dl with a dotted leader)
     for zones, details and ways.
 14. **Closing band** `.cta`: teal, pinked top edge, the one centred block: big Fraunces line, Book, Call, WhatsApp.
-15. **Shell**: `.site-header` (84px desktop, 64px phone, sticky, paper white, hairline once scrolled), the phone sheet, the
-    `.site-footer` (linen, real logo, tagline set large in Fraunces italic).
+15. **Shell**: `.site-header` (84px desktop, 68px tablet, 64px phone, aligned to `.wrap`, sticky, paper white, hairline once scrolled), the phone sheet, the
+    `.site-footer` (linen, real logo, tagline across the full width in Fraunces italic with orange cross-stitches; three lines on phones).
 16. **Page header** `.page-header` for inner pages: crumbs as small stitched text, h1, lead, actions, optional framed photo, and a
     light dusting of lint (`data-lint="dust"`) that drifts off as the page loads.
 17. **Form** `.form`: paper fields with a linen edge, 52px tall, mint focus ring with a teal stitch; checkboxes are round.
@@ -108,7 +109,7 @@ Soft, floating, short. One easing: `--float` = cubic-bezier(.22, .8, .26, 1). Du
 - Header: logo, Book, Menu. The menu is a full sheet that unrolls from the top: Fraunces links, Book and the phone number at the
   bottom. Esc and the button close it; focus stays inside; the page behind does not scroll.
 - Hero stacks: headline, intro, Book (full width), Call, airflow indicator, photo. The lint is densest on the photo.
-- Care labels in one column; reviews become a swipeable rail of swatches with a peek of the next one; the process thread turns
+- Care labels in one column, compact: symbol and title left, porthole right; reviews become a swipeable rail of swatches with a peek of the next one; the process thread turns
   vertical; areas stack as two sewn panels; all targets 44px or more; nothing depends on hover.
 
 ## The signature: blow the lint away (script.js, `Lint`)
@@ -116,13 +117,17 @@ Soft, floating, short. One easing: `--float` = cubic-bezier(.22, .8, .26, 1). Du
 - The clean scene is the page itself: h1, intro, Book, Call and a real after photo. A `<canvas>` (2D, `pointer-events: none`,
   `aria-hidden`) is laid over the first screen by the script. No script or reduce motion: no canvas, the screen is clean.
 - Lint = sprites drawn once (fine fibres, long threads, specks, fuzzy tufts) in the lint greys and beiges. About 3,400 fibres and
-  220 tufts on a desktop, 1,200 and 90 on a phone; pixel ratio capped at 2 (1.5 on phones). Density follows the layout:
+  190 tufts on a desktop, 1,250 and 84 on a phone; pixel ratio capped at 2 (1.5 on phones). Density follows the layout:
   `data-lint-dense` (the photo) is thick, `data-lint-light` (the copy) gets a few stray fibres, `data-lint-none` (logo) none.
 - The pointer, a finger (touchmove is passive, the page still scrolls) or the auto gust is a jet of air: fibres inside its radius
   take an impulse away from it and along its movement, fly with drag and a little lift, tumble, fade and are gone. Weak pushes
-  only shove lint aside.
+  only shove lint aside. The jet acts along the whole path between two pointer events, so quick strokes leave no gaps, and lint that
+  is still settling can be blown too. Pressing and dragging over the lint does not select text or pick up the photo.
+- Slow devices: after a dozen slow frames the canvas drops to pixel ratio 1.
+- Once the page scrolls, the header sits above the lint; tufts never land on the header.
 - `.airflow` follows the share of lint that is gone: Blocked, then Flowing, then, once about two thirds is gone, one gust sweeps
-  the rest away and it reads Clear. The photo loses its grey cast at that moment.
+  the rest away and it reads Clear. The photo (ba15, the bright foil duct) is dimmed while blocked and brightens
+  step by step.
 - Nobody is stuck: after 4 idle seconds a gust crosses the screen by itself, and again every 7 seconds until it is clear.
   The button does the same on demand (keyboard: Enter or Space), then becomes "Clog it again", which lets fresh lint settle.
 - The loop runs only while something is moving and the hero is on screen and the tab is visible.

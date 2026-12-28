@@ -395,34 +395,35 @@ def page_home(ctx, d):
     <p class="sec-foot">{more_link(ctx, '/services/', 'View All Services')}</p>
   </div>
 </section>
-<section class="sec sec--coal" id="process">
+<section class="sec sec--heat" id="process">
   <div class="wrap">
     {sec_head('Process', cl['process']['h2'], esc(cl['process']['p']))}
     {step_list(cl['process']['steps'], states=('Restricted', 'Clearing', 'Clear'))}
   </div>
 </section>
-<section class="sec" id="about">
+<section class="sec sec--about" id="about">
   <div class="wrap">
-    {sec_head('About', ab['h1'], ctx.rich(ab['story'][1]))}
+    {sec_label('About')}
     <div class="about-grid">
       <figure class="about-photo rv"><span class="frame">{ctx.img(ab['img'], attrs=van)}</span><figcaption><b>{esc(ab['card']['h3'])}</b><span>{esc(ab['card']['p'])}</span></figcaption></figure>
       <div class="about-way rv">
+        <h2 class="sec-title">{esc(ab['h1'])}</h2>
+        <p class="sec-lead">{ctx.rich(ab['story'][1])}</p>
         <h3 class="mini mono">{esc(ab['way']['h2'])}</h3>
         {check_list(ctx, ab['way']['list'])}
         <p class="sec-foot">{more_link(ctx, '/about/', ab['h1'])}</p>
       </div>
     </div>
-    {stat_list([(n['value'], n['label']) for n in ab['numbers']])}
+    {stat_list([(n['value'], n['label']) for n in ab['numbers'][:2]], 'numerals--2')}
   </div>
 </section>
 <section class="sec sec--coal" id="reviews">
   <div class="wrap">
     {sec_head('Reviews', 'Customer Reviews', esc(bk['reviews']['p']))}
     <div class="reviews-grid">
-      <dl class="rating">{rating}</dl>
+      <div class="rating-col"><dl class="rating">{rating}</dl>{more_link(ctx, '/reviews/', 'Read All Reviews')}</div>
       {review_stage(bk['reviews'])}
     </div>
-    <p class="sec-foot">{more_link(ctx, '/reviews/', 'Read All Reviews')}</p>
   </div>
 </section>
 <section class="sec" id="areas">

@@ -102,16 +102,16 @@
       c.fillStyle = g; c.fillRect(x, y, 160, 160);
       for (k = 0; k < 9; k++) {
         var u = (R() - .5) * 2, v = (R() - .5) * 2, ox = cx + ax * u * 26 - ay * v * 13, oy = cy + ay * u * 26 + ax * v * 13; rad = 19 + R() * 15;
-        var t2 = FELT[(i + (k % 2)) % 4], a0 = (.34 + R() * .16).toFixed(2);
+        var t2 = FELT[(i + (k % 2)) % 4], a0 = (.3 + R() * .18).toFixed(2);
         g = c.createRadialGradient(ox, oy, 1, ox, oy, rad);
         g.addColorStop(0, 'rgba(' + t2.join(',') + ',' + a0 + ')'); g.addColorStop(.55, 'rgba(' + t2.join(',') + ',' + (a0 * .72).toFixed(2) + ')'); g.addColorStop(1, 'rgba(' + t2.join(',') + ',0)');
         c.fillStyle = g; c.fillRect(ox - rad, oy - rad, rad * 2, rad * 2);
       }
-      g = c.createRadialGradient(cx - 9, cy - 11, 1, cx - 9, cy - 11, 26); g.addColorStop(0, 'rgba(236,231,222,.3)'); g.addColorStop(1, 'rgba(236,231,222,0)');
+      g = c.createRadialGradient(cx - 9, cy - 11, 1, cx - 9, cy - 11, 26); g.addColorStop(0, 'rgba(236,231,222,.12)'); g.addColorStop(1, 'rgba(236,231,222,0)');
       c.fillStyle = g; c.fillRect(cx - 40, cy - 40, 80, 80);
-      for (k = 0; k < 260; k++) {
-        var pr = 46 * Math.pow(R(), .62), pa = R() * 6.2832, e = pr > 30 ? .5 : .28;
-        hair(cx + (Math.cos(pa) * ax * 1.25 - Math.sin(pa) * ay * .8) * pr, cy + (Math.cos(pa) * ay * 1.25 + Math.sin(pa) * ax * .8) * pr, 4 + R() * 9, .4 + R() * .3, pick(k % 3 > 0), .16 + R() * .3, R() * 6.2832, e);
+      for (k = 0; k < 400; k++) {
+        var pr = 50 * Math.pow(R(), .6), pa = R() * 6.2832, e = pr > 30 ? .5 : .28;
+        hair(cx + (Math.cos(pa) * ax * 1.25 - Math.sin(pa) * ay * .8) * pr, cy + (Math.cos(pa) * ay * 1.25 + Math.sin(pa) * ax * .8) * pr, 5 + R() * 12, .4 + R() * .35, pick(k % 3 > 0), .22 + R() * .42, R() * 6.2832, e);
       }
       for (k = 0; k < 10; k++) { var wa = R() * 6.2832, wr = 36 + R() * 16; hair(cx + Math.cos(wa) * wr, cy + Math.sin(wa) * wr, 9 + R() * 12, .45 + R() * .25, pick(true), .22 + R() * .2, R() * 6.2832, .3); }
       cells[0].push([x, y, 160, 160]);
@@ -134,9 +134,10 @@
     var N = 0, X, Y, VX, VY, ROT, VR, SC, AR, AL, FA, T, LIFE, WT, PH, HX, HY, OX, OY, DL, DUR, ST, KIND, CELL;
     var total = 0, lifted = 0, flying = 0, settling = 0, resting = 0;
     var state = 'clear', calm = reduce, visible = false, running = false, raf = 0, last = 0;
-    var jet = { x: 0, y: 0, vx: 0, vy: 0, p: 0, at: 0 };
+    var jet = { x: 0, y: 0,  vx: 0, vy: 0, p: 0, at: 0 };
+    var slow = 0;
     var gust = null, sweep = null, idle = 0, lastTouch = 0, gustCount = 0, done = null;
-    var RADIUS = small ? 92 : 122, BASE = hero ? .012 : .5, FAR = hero ? .1 : 0, HALO = small ? 44 : 64;
+    var RADIUS = small ? 92 : 132, BASE = hero ? .012 : .5, FAR = hero ? .1 : 0, HALO = small ? 44 : 64;
     var api = { onstate: null };
 
     function rects(sel) {
@@ -184,7 +185,7 @@
     function seed(animate) {
       measure(); seededW = W;
       var area = Math.max(.45, Math.min(1.3, (W * H) / (1440 * 900)));
-      var c = hero ? (small ? [70, 1120, 14, 110] : [Math.round(150 * area), Math.round(3100 * area), Math.round(34 * area), Math.round(300 * area)]) : [0, small ? 150 : 250, small ? 6 : 12, small ? 30 : 50];
+      var c = hero ? (small ? [84, 1120, 16, 110] : [Math.round(190 * area), Math.round(3100 * area), Math.round(34 * area), Math.round(300 * area)]) : [0, small ? 150 : 250, small ? 6 : 12, small ? 30 : 50];
       if (hero && !dense.length) c[0] = 0;
       N = c[0] + c[1] + c[2] + c[3]; alloc(N);
       total = lifted = flying = settling = resting = 0;
@@ -196,14 +197,14 @@
           do {
             x = Math.random() * W; y = Math.random() * H; tries++;
             var d = density(x, y);
-            if (kind === 0) ok = d > .6 && Math.random() < d * d && !nearText(x, y, 60);
+            if (kind === 0) ok = d > .74 && y > bleed + 48 && Math.random() < d * d && !nearText(x, y, 60);
             else if (kind === 2) ok = Math.random() < d * 1.2 && !nearText(x, y, 30);
             else ok = Math.random() < d;
           } while (!ok && tries < 60);
           KIND[i] = kind; CELL[i] = Math.floor(Math.random() * cells.length);
           HX[i] = x; HY[i] = y; X[i] = x; Y[i] = y;
           ROT[i] = Math.random() * 6.2832; VR[i] = 0; PH[i] = Math.random() * 6.2832;
-          SC[i] = kind === 0 ? .62 + Math.random() * .78 : kind === 2 ? .7 + Math.random() * .5 : .75 + Math.random() * .6;
+          SC[i] = kind === 0 ? .7 + Math.random() * .85 : kind === 2 ? .7 + Math.random() * .5 : .75 + Math.random() * .6;
           AR[i] = kind === 0 ? .6 + Math.random() * .4 : 1;
           AL[i] = kind === 0 ? .78 + Math.random() * .22 : .7 + Math.random() * .3;
           WT[i] = ok ? [7, 1, 2, .3][kind] * (kind === 0 ? SC[i] * SC[i] : 1) : 0;
@@ -233,17 +234,22 @@
       VR[i] = (Math.random() - .5) * (KIND[i] === 0 ? .09 : .42);
       LIFE[i] = (KIND[i] === 0 ? 900 : 620) + Math.random() * 800;
     }
-    function blow(jx, jy, mvx, mvy, power, radius) {
+    // the jet covers the whole stretch from (ax, ay), where it just was, to (jx, jy): fast strokes leave no gaps
+    function blow(jx, jy, mvx, mvy, power, radius, ax, ay) {
+      if (ax === undefined) { ax = jx; ay = jy; }
+      var sx = jx - ax, sy = jy - ay, sl = sx * sx + sy * sy, q;
       var R2 = radius * radius, sp = Math.sqrt(mvx * mvx + mvy * mvy), ux = sp > .4 ? mvx / sp : 0, uy = sp > .4 ? mvy / sp : 0, i, dx, dy, d2, d, f, nx, ny, ex, ey, el;
       for (i = 0; i < N; i++) {
-        if (ST[i] !== 0) continue;
-        dx = X[i] - jx; dy = Y[i] - jy; d2 = dx * dx + dy * dy;
+        if (ST[i] !== 0 && ST[i] !== 3) continue;
+        q = sl > 1 ? Math.max(0, Math.min(1, ((X[i] - ax) * sx + (Y[i] - ay) * sy) / sl)) : 1;
+        dx = X[i] - ax - sx * q; dy = Y[i] - ay - sy * q; d2 = dx * dx + dy * dy;
         if (d2 > R2) continue;
         d = Math.sqrt(d2) + .001; f = 1 - d / radius; f = f * f * power;
+        if (ST[i] === 3 && FA[i] < .12) { if (f > .055) { ST[i] = 2; settling--; lifted += WT[i]; } continue; }   // not landed yet: it never does
         nx = dx / d; ny = dy / d;
         ex = nx * .7 + ux * 1.05; ey = ny * .7 + uy * 1.05 - .22; el = Math.sqrt(ex * ex + ey * ey) + .001; ex /= el; ey /= el;
         if (f > (KIND[i] === 0 ? .1 : .055)) fly(i, ex, ey, 5 + f * 13 + Math.random() * 6);
-        else if (!calm) { X[i] += ex * f * 26; Y[i] += ey * f * 26; ROT[i] += (Math.random() - .5) * f * 3; }
+        else if (!calm && ST[i] === 0) { X[i] += ex * f * 26; Y[i] += ey * f * 26; ROT[i] += (Math.random() - .5) * f * 3; }
       }
     }
     function step(dt) {
@@ -280,7 +286,7 @@
       }
       if (total > 0) {
         var p = lifted / total;
-        if (resting + settling === 0) { if (flying === 0) finish(); }
+        if (resting + settling === 0) { if (flying === 0) finish(); else if (!sweep) setState('clear'); }
         else if (!sweep && settling === 0 && p >= .6) { sweep = { t: 0, dur: calm ? 1 : 640 }; }
         else if (p >= .16 && state === 'blocked') setState('flowing');
       }
@@ -303,7 +309,9 @@
     function busy() { return flying > 0 || settling > 0 || jet.p > .02 || !!gust || !!sweep; }
     function frame(now) {
       if (!running) return;
-      var dt = last ? Math.min(42, now - last) : 16.667; last = now;
+      var dt = last ? Math.min(80, now - last) : 16.667; last = now;
+      // a slow device: after a dozen slow frames the canvas drops to one pixel per pixel, once
+      if (dt > 30) { if (++slow === 12 && cv._d > 1) { cv.width = Math.round(W); cv.height = Math.round(H); dpr = cv._d = 1; } } else if (slow < 12 && slow > 0) slow--;
       step(dt); draw();
       if (busy() && visible && !doc.hidden) raf = win.requestAnimationFrame(frame); else running = false;
     }
@@ -325,10 +333,10 @@
       }, ms);
     }
     function point(cx, cy, puff) {
-      if (!visible || !resting) return;
+      if (!visible || !(resting + settling)) return;
       var b = cv.getBoundingClientRect(), x = cx - b.left, y = cy - b.top, now = Date.now();
       if (y < -40 || y > H + 40) return;
-      if (now - jet.at < 220 && !puff) { var dx = x - jet.x, dy = y - jet.y; jet.vx = jet.vx * .45 + dx * .55; jet.vy = jet.vy * .45 + dy * .55; jet.p = Math.min(1, jet.p + Math.sqrt(dx * dx + dy * dy) / 26); }
+      if (now - jet.at < 600 && !puff) { var dx = x - jet.x, dy = y - jet.y; jet.vx = jet.vx * .45 + dx * .55; jet.vy = jet.vy * .45 + dy * .55; jet.p = Math.min(1, jet.p + Math.sqrt(dx * dx + dy * dy) / 26); blow(x, y, jet.vx, jet.vy, jet.p, RADIUS * (.75 + .45 * jet.p), jet.x, jet.y); }
       else { jet.vx = jet.vy = 0; jet.p = puff ? 1 : Math.max(jet.p, .12); }
       jet.x = x; jet.y = y; jet.at = now; lastTouch = now; wake();
     }
@@ -354,8 +362,8 @@
     win.addEventListener('resize', onResize, opts);
 
     api.state = function () { return state; };
-    api.clog = function (animate) { seed(animate !== false); cv.style.display = ''; draw(); wake(); scheduleIdle(hero ? 4600 : 650); };
-    api.clear = function () { if (!N || state === 'clear') return; if (!sweep) sweep = { t: 0, dur: calm ? 1 : 640 }; lastTouch = Date.now(); wake(); if (calm || !visible) { step(16); draw(); wake(); } };
+    api.clog = function (animate) { seed(animate !== false); cv.style.display = ''; draw(); wake(); scheduleIdle(hero ? 4000 : 650); };
+    api.clear = function () { if (!N || state === 'clear') return; clearTimeout(idle); if (!sweep) sweep = { t: 0, dur: calm ? 1 : 640 }; lastTouch = Date.now(); wake(); if (calm || !visible) { step(16); draw(); wake(); } };
     api.whenClear = function (fn) { done = fn; };
     api.destroy = function () {
       running = false; win.cancelAnimationFrame(raf); clearTimeout(idle); clearTimeout(rt); if (io) io.disconnect();
@@ -373,6 +381,10 @@
     var air = heroEl.querySelector('[data-airflow]');
     var airBtn = air && air.querySelector('.airflow-btn'), airLive = air && air.querySelector('[role="status"]');
     var field = Lint(heroEl, 'hero');
+    // pressing and dragging over the lint is part of the game: it must not select text or pick up the photo
+    if (field) heroEl.addEventListener('mousedown', function (e) {
+      if (field.state() !== 'clear' && !e.target.closest('a, button, h1, .lead')) e.preventDefault();
+    });
     if (field && air) {
       var names = { blocked: 'Blocked', flowing: 'Flowing', clear: 'Clear' };
       field.onstate = function (s) {
@@ -433,10 +445,13 @@
           before.src = b; after.src = a;
           before.alt = i ? 'Before: job ' + (i + 1) + ' of ' + pairs.length : alt0[0]; after.alt = i ? 'After: job ' + (i + 1) + ' of ' + pairs.length : alt0[1];
           if (num) num.textContent = String(i + 1);
+          picks.forEach(function (b, j) { b.setAttribute('aria-pressed', String(j === i)); });
           set(50); view.classList.remove('swap'); busy = false;
         }, reduce ? 0 : 170);
       });
     }
+    var picks = [].slice.call((ba.closest('section') || ba).querySelectorAll('.pick'));
+    picks.forEach(function (b) { b.addEventListener('click', function () { show(+b.getAttribute('data-job')); }); });
     var p = ba.querySelector('.ba-prev'), n = ba.querySelector('.ba-next');
     if (p) p.addEventListener('click', function () { show(i - 1); });
     if (n) n.addEventListener('click', function () { show(i + 1); });
@@ -451,7 +466,7 @@
         x.target.classList.add('in'); mo.unobserve(x.target);
         if (x.target.classList.contains('ba-view')) { x.target.classList.add('nudge'); setTimeout(function () { x.target.classList.remove('nudge'); }, 1500); }
       });
-    }, { threshold: .18, rootMargin: '0px 0px -6% 0px' });
+    }, { threshold: 0, rootMargin: '0px 0px -14% 0px' });
     moments.forEach(function (el) { mo.observe(el); });
   } else moments.forEach(function (el) { el.classList.add('in'); });
 

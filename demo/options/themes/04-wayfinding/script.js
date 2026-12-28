@@ -20,6 +20,14 @@
     new IntersectionObserver(function (es) { es.forEach(function (e) { cb(e.isIntersecting); }); }, { rootMargin: margin || '0px', threshold: 0.2 }).observe(target);
   }
 
+  /* ---------------------------------------------------------------- the hanging logo plate folds into the band */
+  (function () {
+    var on = false;
+    function set() { var s = win.scrollY > 40; if (s !== on) { on = s; root.classList.toggle('is-scrolled', s); } }
+    win.addEventListener('scroll', set, { passive: true });
+    set();
+  })();
+
   /* ---------------------------------------------------------------- phone directory (the menu sign) */
   (function () {
     var btn = $('.hdr-menu'), nav = $('#site-nav');
@@ -219,7 +227,7 @@
     var pairs = (ba.getAttribute('data-pairs') || '').split(',').filter(Boolean);
     var rolls = $$('.ba-roll', ba), count = $('.ba-count', ba), line = $('.jobline', ba), marker = $('.jobline-marker', ba);
     var prev = $('.ba-prev', ba), next = $('.ba-next', ba);
-    var n = pairs.length, i = 0, busy = false, queued = null, flaps = null, live = null;
+    var n = pairs.length, i = 0, busy = false, queued = null, flaps = null, live = null, grab = false;
     if (n < 2 || rolls.length < 2) return;
     var firstAlt = rolls.map(function (r) { var im = $('img', r); return im ? im.alt : ''; });
 
@@ -240,7 +248,8 @@
       var t = two(i + 1);
       if (flaps) { if (animated) { flipTo(flaps[0], t.charAt(0), 0, 3, 90); flipTo(flaps[1], t.charAt(1), 60, 3, 90); } else { setFlap(flaps[0], t.charAt(0)); setFlap(flaps[1], t.charAt(1)); } }
       if (live) live.textContent = 'Job ' + (i + 1) + ' of ' + n;
-      if (marker && line) marker.style.transform = 'translateX(' + ((line.clientWidth - 12) * i / (n - 1)) + 'px)';
+      if (marker && line && !grab) marker.style.transform = 'translateX(' + ((line.clientWidth - 12) * i / (n - 1)) + 'px)';
+      if (line) { line.setAttribute('aria-valuenow', i + 1); line.setAttribute('aria-valuetext', 'Job ' + (i + 1) + ' of ' + n); }
     }
     function src(k, j) { return imgBase + pairs[k] + (j ? '-after.webp' : '-before.webp'); }
     function preload(k) { k = (k + n) % n; [0, 1].forEach(function (j) { var im = new Image(); im.src = src(k, j); }); }
@@ -281,11 +290,42 @@
     }
     if (prev) prev.addEventListener('click', function () { show(i - 1, -1); });
     if (next) next.addEventListener('click', function () { show(i + 1, 1); });
-    $$('.jobline-stop', ba).forEach(function (s) {
-      s.addEventListener('click', function () { var k = +s.getAttribute('data-job'); show(k, k > i ? 1 : -1); });
-    });
+    /* the job line is a slider: press or drag anywhere along it, or use the arrow keys */
+    if (line) {
+      line.setAttribute('role', 'slider');
+      line.tabIndex = 0;
+      line.setAttribute('aria-label', 'Choose a job');
+      line.setAttribute('aria-valuemin', 1);
+      line.setAttribute('aria-valuemax', n);
+      var seek = function (e) {
+        var r = line.getBoundingClientRect(), w = r.width - 12, x = clamp(e.clientX - r.left - 6, 0, w), k = Math.round(x / w * (n - 1));
+        if (marker) marker.style.transform = 'translateX(' + x + 'px)';
+        show(k, k > i ? 1 : -1);
+      };
+      var drop = function () { if (!grab) return; grab = false; line.classList.remove('is-grab'); if (!busy) status(false); };
+      line.addEventListener('pointerdown', function (e) { if (e.button) return; grab = true; if (line.setPointerCapture) line.setPointerCapture(e.pointerId); seek(e); });
+      line.addEventListener('pointermove', function (e) { if (grab) { line.classList.add('is-grab'); seek(e); } });
+      line.addEventListener('pointerup', drop);
+      line.addEventListener('pointercancel', drop);
+    }
+    /* posters: click for the next job, swipe sideways on a phone */
+    var posters = $('.ba-posters', ba), px = null, py = 0;
+    if (posters) {
+      posters.addEventListener('dragstart', function (e) { e.preventDefault(); });
+      posters.addEventListener('pointerdown', function (e) { px = e.button ? null : e.clientX; py = e.clientY; });
+      posters.addEventListener('pointercancel', function () { px = null; });
+      posters.addEventListener('pointerup', function (e) {
+        if (px === null) return;
+        var dx = e.clientX - px, dy = e.clientY - py;
+        px = null;
+        if (Math.abs(dx) > 34 && Math.abs(dx) > Math.abs(dy)) show(i + (dx < 0 ? 1 : -1), dx < 0 ? 1 : -1);
+        else if (Math.abs(dx) < 8 && Math.abs(dy) < 8) show(i + 1, 1);
+      });
+    }
     ba.addEventListener('keydown', function (e) {
-      if (e.key === 'ArrowRight') { show(i + 1, 1); e.preventDefault(); }
+      if (e.key === 'Home') { show(0, -1); e.preventDefault(); }
+      else if (e.key === 'End') { show(n - 1, 1); e.preventDefault(); }
+      else if (e.key === 'ArrowRight') { show(i + 1, 1); e.preventDefault(); }
       else if (e.key === 'ArrowLeft') { show(i - 1, -1); e.preventDefault(); }
     });
     status(false);
@@ -343,14 +383,14 @@
   $$('[data-map]').forEach(function (map) {
     var canvas = $('.map-canvas', map), stns = $$('.stn', map), roll = $('.roll', map), signs = $$('.stnsign', map);
     if (!canvas || !stns.length) return;
-    var cur = 0, raf = 0, state = null, cache = {};
+    var cur = reduce ? 0 : 3, raf = 0, state = null, cache = {}, touched = false;
     var marker = el('span', 'map-marker');
     marker.setAttribute('aria-hidden', 'true');
     canvas.insertBefore(marker, stns[0]);
     canvas.classList.add('js-marker');
 
     function svgNow() { return $$('.map-svg', map).filter(function (s) { return getComputedStyle(s).display !== 'none'; })[0]; }
-    function xy(i) { return [stns[i].offsetLeft, stns[i].offsetTop]; }
+    function xy(i) { return [stns[i].offsetLeft + stns[i].offsetWidth / 2, stns[i].offsetTop + stns[i].offsetHeight / 2]; }
     function put(p) { marker.style.transform = 'translate(' + p[0].toFixed(1) + 'px,' + p[1].toFixed(1) + 'px)'; }
     /* how far along its line a station sits, in the units of the drawing */
     function lengthAt(svg, path, i) {
@@ -426,6 +466,16 @@
     paint();
     reset();
     if ('ResizeObserver' in win) new ResizeObserver(reset).observe(canvas); else win.addEventListener('resize', reset);
+    /* the invitation: when the map first comes into view the marker runs down the line to the home station, once */
+    if (!reduce) {
+      ['pointerdown', 'keydown', 'pointerover'].forEach(function (t) { map.addEventListener(t, function () { touched = true; }, { passive: true }); });
+      var arrived = false;
+      onScreen(canvas, function (on) {
+        if (!on || arrived) return;
+        arrived = true;
+        setTimeout(function () { if (!touched) select(0); }, 500);
+      });
+    }
   });
 
   /* ---------------------------------------------------------------- gallery: open a photo large */
