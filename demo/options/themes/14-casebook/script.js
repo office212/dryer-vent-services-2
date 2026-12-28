@@ -12,7 +12,20 @@
   function clamp(v, a, b) { return Math.max(a, Math.min(b, v)); }
 
   /* ------------------------------------------------------------ frames that only wide screens show */
-  if (innerWidth >= 700) $$('img[data-wide-eager]').forEach(function (im) { im.loading = 'eager'; });
+  var wide = matchMedia('(min-width: 700px)').matches;
+  if (wide) $$('img[data-wide-eager]').forEach(function (im) { im.loading = 'eager'; });
+
+  /* ------------------------------------------------------------ photos further down the page
+     Browsers start on lazy photos two or three screens early. On a phone these wait until they are half a screen away. */
+  (function () {
+    var waiting = $$('.later');
+    function near(el) { el.classList.add('near'); }
+    if (!('IntersectionObserver' in window)) { waiting.forEach(near); return; }
+    var watch = new IntersectionObserver(function (es) {
+      es.forEach(function (e) { if (e.isIntersecting) { watch.unobserve(e.target); near(e.target); } });
+    }, { rootMargin: (wide ? 1000 : 420) + 'px 0px' });
+    waiting.forEach(function (el) { watch.observe(el); });
+  })();
 
   /* ------------------------------------------------------------ menu */
   var header = $('.site-header'), nav = doc.getElementById('site-nav');
@@ -96,13 +109,15 @@
       el = doc.createElement('div'); el.className = 'loupe'; el.setAttribute('aria-hidden', 'true');
       lens = doc.createElement('div'); lens.className = 'loupe-lens';
       view = doc.createElement('div'); view.className = 'loupe-view'; view.inert = true;
-      var copy = src.cloneNode(true);
+      // copied inside a <template>, where images do not start to load
+      var bench = doc.createElement('template'); bench.innerHTML = src.outerHTML;
+      var copy = bench.content.firstElementChild;
+      // frames that this screen does not show would only cost a download 
+      if (!matchMedia('(min-width: 700px)').matches) $$('.wide-only', copy).forEach(function (li) { li.remove(); });
       // the copy is only a picture: no links in it, and no second set of alt texts
       $$('a', copy).forEach(function (a) {
         var s = doc.createElement('span'); s.className = a.className; s.innerHTML = a.innerHTML; a.replaceWith(s);
       });
-      // frames that this screen does not show would only cost a download
-      if (innerWidth < 700) $$('.wide-only', copy).forEach(function (li) { li.remove(); });
       $$('img', copy).forEach(function (i) { i.loading = 'eager'; i.alt = ''; });
       view.appendChild(copy); lens.appendChild(view); el.appendChild(lens); sheet.appendChild(el);
       measure();
@@ -265,13 +280,14 @@
 
   // the inline print: arrows change the job
   $$('[data-proof]').forEach(function (p) {
-    var pairs = p.getAttribute('data-pairs').split(','), i = 0, divider = Divider($('.compare', p));
+    var pairs = p.getAttribute('data-pairs').split(','), total = p.getAttribute('data-total'), i = 0, divider = Divider($('.compare', p));
+    if (pairs.length < 2) return;
     function show(n) {
       i = (n + pairs.length) % pairs.length;
-      var b = $('.compare-before', p), a = $('.compare-after', p);
+      var b = $('.compare-before', p), a = $('.compare-after', p), job = 'Job ' + parseInt(pairs[i].slice(2), 10) + ' of ' + total;
       b.src = IMG + pairs[i] + '-before.webp'; a.src = IMG + pairs[i] + '-after.webp';
-      b.alt = 'Job ' + (i + 1) + ' of ' + pairs.length + ', before'; a.alt = 'Job ' + (i + 1) + ' of ' + pairs.length + ', after';
-      $('.proof-count', p).textContent = 'Job ' + (i + 1) + ' of ' + pairs.length;
+      b.alt = job + ', before'; a.alt = job + ', after';
+      $('.proof-count', p).textContent = job;
       divider.stop(); divider.set(50);
     }
     $('.proof-prev', p).addEventListener('click', function () { show(i - 1); });
@@ -439,4 +455,103 @@
     stack.addEventListener('pointercancel', up);
     lay();
   });
+
+  /* ------------------------------------------------------------ the typed line under a sheet names the frame you are on */
+  $$('.sheet').forEach(function (sh) {
+    var line = $('[data-cap]', sh); if (!line || !mouse) return;
+    var idle = line.textContent;
+    function name(e) { var f = e.target.closest('a.frame'); if (f) line.textContent = f.getAttribute('data-caption') || idle; }
+    sh.addEventListener('pointerover', name); sh.addEventListener('focusin', name);
+    sh.addEventListener('pointerleave', function () { line.textContent = idle; });
+  });
+
+  /* which of a list of headings is being read: marks its link in the list */
+  function follow(links, targets) {
+    if (!links.length) return;
+    var busy = false;
+    function look() {
+      busy = false;
+      var at = -1;
+      targets.forEach(function (t, i) { if (t && t.getBoundingClientRect().top < innerHeight * .34) at = i; });
+      links.forEach(function (a, i) { a.classList.toggle('is-here', i === at); });
+    }
+    addEventListener('scroll', function () { if (!busy) { busy = true; requestAnimationFrame(look); } }, { passive: true });
+    look();
+  }
+  function target(a) { return doc.getElementById(decodeURIComponent(a.hash.slice(1))); }
+
+  /* ------------------------------------------------------------ article: progress and contents */
+  var text = $('.reading .prose'), bar = $('.progress');
+  if (text && bar) {
+    var toc = $('.toc'), links = $$('.toc a'), due = false;
+    if (toc && !matchMedia('(min-width: 1180px)').matches) toc.open = false;
+    var read = function () {
+      due = false;
+      var b = text.getBoundingClientRect();
+      bar.style.setProperty('--read', clamp((innerHeight * .6 - b.top) / b.height, 0, 1).toFixed(4));
+    };
+    addEventListener('scroll', function () { if (!due) { due = true; requestAnimationFrame(read); } }, { passive: true });
+    addEventListener('resize', read); read();
+    follow(links, links.map(target));
+  }
+
+  /* ------------------------------------------------------------ FAQ: everything open beside the index; one at a time on a phone */
+  var faq = $('.interview .faq');
+  if (faq) {
+    var qs = $$('.qa', faq), jumps = $$('.q-index a');
+    if (!matchMedia('(min-width: 960px)').matches) qs.forEach(function (q, i) { q.open = i === 0 || '#' + q.id === location.hash; });
+    jumps.forEach(function (a) { a.addEventListener('click', function () { var q = target(a); if (q) q.open = true; }); });
+    follow(jumps, qs);
+  }
+
+  /* ------------------------------------------------------------ find an article */
+  var find = doc.getElementById('find'), list = $('[data-find]');
+  if (find && list) {
+    var stories = $$('.story', list), total = stories.length;
+    var words = stories.map(function (s) { return s.textContent.toLowerCase(); });
+    find.addEventListener('input', function () {
+      var q = find.value.toLowerCase().split(/\s+/).filter(Boolean), n = 0;
+      stories.forEach(function (s, i) {
+        // "towels" also finds "towel"
+        var hit = q.every(function (w) { return words[i].indexOf(w.length > 3 ? w.replace(/s$/, '') : w) > -1; });
+        s.hidden = !hit; if (hit) n++;
+      });
+      list.classList.toggle('is-finding', q.length > 0);
+      $('.find-count').textContent = q.length ? n + ' of ' + total + ' articles' : total + ' articles';
+      $('.find-none').hidden = n > 0;
+    });
+  }
+
+  /* ------------------------------------------------------------ contact form: says what is missing, beside the field */
+  var form = doc.getElementById('contact-form');
+  if (form) (function () {
+    var ids = ['name', 'email', 'zip', 'phone', 'phone2'], boxes = $$('[name="service"]', form);
+    function digits(v) { return v.replace(/\D/g, ''); }
+    function problem(id) {
+      var v = form.elements[id].value.trim();
+      if (!v) return { name: 'Enter your full name.', email: 'Enter your email.', zip: 'Enter your ZIP code.', phone: 'Enter your phone number.', phone2: 'Enter your phone number again.' }[id];
+      if (id === 'email' && !/^\S+@\S+\.\S+$/.test(v)) return 'Check the email: it should look like name@example.com.';
+      if (id === 'zip' && digits(v).length < 5) return 'A ZIP code has 5 digits.';
+      if (id === 'phone' && digits(v).length < 10) return 'A phone number has 10 digits.';
+      if (id === 'phone2' && digits(v) !== digits(form.elements.phone.value)) return 'The two phone numbers are different.';
+      return '';
+    }
+    function say(id, msg) {
+      var p = doc.getElementById(id + '-err'); p.textContent = msg; p.hidden = !msg;
+      if (id !== 'service') form.elements[id].setAttribute('aria-invalid', String(!!msg));
+      return !msg;
+    }
+    function services() { return say('service', boxes.some(function (b) { return b.checked; }) ? '' : 'Select at least one service.'); }
+    ids.forEach(function (id) {
+      var f = form.elements[id];
+      f.addEventListener('blur', function () { if (f.value.trim()) say(id, problem(id)); });
+      f.addEventListener('input', function () { if (f.getAttribute('aria-invalid') === 'true') say(id, problem(id)); });
+    });
+    boxes.forEach(function (b) { b.addEventListener('change', function () { if (b.checked) services(); }); });
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var bad = ids.filter(function (id) { return !say(id, problem(id)); }), ok = services();
+      if (bad.length) form.elements[bad[0]].focus(); else if (!ok) boxes[0].focus();
+    });
+  })();
 })();

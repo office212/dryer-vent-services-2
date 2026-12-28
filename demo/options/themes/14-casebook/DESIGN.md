@@ -114,3 +114,47 @@ Click, tap or Enter on a frame "prints" it: `dialog.viewer` opens, the print tra
 from before to after once. Drag anywhere on the print (mouse or finger) or use the arrow keys to move the divider.
 Previous / Next walk all 18 jobs (or the photos of the same sheet group).
 Second interaction: the review stack. Drag or swipe the top index card away, or use the arrow keys / buttons.
+
+## 8. Inner pages: one layout idea each
+
+| page | idea |
+|---|---|
+| services | a job board: each service is a ruled row with its own three-frame strip |
+| service | the compare print of that trade beside the headline; clipped print and reasons; an upright film strip of three steps |
+| areas | mounted slides on two tables: New York on paper, New Jersey on film, zone title stays put while slides pass |
+| area | one slide in the header, neighborhoods as typed sheets, a map sheet with a red ring |
+| articles | a reading table: lead, three cards, rows, second lead, rows, three cards (every row is full), plus a finder |
+| article | paper only: typed contents at the side, reading column, progress line, closing card |
+| about | the van print across the film/paper seam, stamps, a business card with the hours |
+| FAQ | jump list at the side, questions open on desktop, first one open on phones |
+| gallery | three contact sheets, one blown-up frame and one ringed frame each, then all pairs in sheets of six jobs |
+| reviews | the figure 5.0 as headline picture, a wall of index cards |
+| booking | headline and order card, three numbered steps, compare print with the included list |
+| contact | the form is the paper on the table; the direct ways to reach the firm are typed beside it |
+| thanks | the van print with a big grease tick |
+| 404 | a strip whose frame 404 is blank and crossed out in red |
+
+## 9. Components added for the inner pages (theme.py helper in brackets)
+
+17. **Page header** [`page_header`]: `tone` film or paper; `side` puts a print beside the words, `strip` a film band below,
+    `cls` picks a variant (`--split`, `--read`, `--gallery`...). On paper a line of sprocket holes closes the header bar.
+18. **Slide** [`slide`]: a mounted 35mm slide, 3:2, red dot. Places only. A place picture is never shown as our work.
+19. **Reasons** [`reasons`]: tick, Antonio title, one line of text, dashed rule.
+20. **Upright strip** [`film_steps`]: film running down the page, one frame beside each numbered step.
+21. **Film band** [`band`]: one strip of real job photos (6, or 4 on phones). It never says where a photo was taken.
+22. **Story** [`story`]: `--lead`, `--card`, `--row`. While the finder is in use all become rows (`.is-finding`).
+23. **Blown-up frame**: a film cell two columns and two strips large. Its index must fit both 6 and 3 columns
+    without leaving a hole: check both. Never the ringed frame.
+24. **Order card `.order`, business card `.bizcard`, map sheet**: card-white papers with a red rule. The full logo only.
+25. **Tick boxes and fields** (contact): grey field, ink underline; the message about an error stands under its field.
+26. **Marks**: `RING1` (one frame), `XMARK`, `BIGTICK`. One large mark per screen at most.
+
+Index cards are sized by length: `--k` (1 to 1.42, set by `index_card`) scales type and ruling together, so a short review
+fills its card. The marked phrase comes from `MARKED` and must be the customer's exact words.
+
+## 10. Loading on phones
+
+`later(html)` wraps photos further down; phones fetch them only when they are 420px away (script.js adds `.near`). Without the script
+they are ordinary lazy photos.
+The loupe copy is built inside a `<template>` with the `.wide-only` frames removed, otherwise the phone downloads
+photos it never shows. First load of the homepage on a phone: 930KB (guide: 1,200KB).
