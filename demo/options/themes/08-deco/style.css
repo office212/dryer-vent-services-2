@@ -12,7 +12,7 @@
   --font-d: "Josefin Sans", "Century Gothic", "Futura", sans-serif;
   --font-s: "Cormorant Garamond", "Cormorant", Georgia, serif;
   --font-b: "Jost", "Avenir Next", "Helvetica Neue", sans-serif;
-  --wrap: 1240px; --pad: clamp(20px, 4.4vw, 64px); --sec: clamp(72px, 9vw, 136px);
+  --wrap: 1240px; --pad: clamp(20px, 4.4vw, 64px); --sec: clamp(72px, 7.6vw, 112px);
   --header-h: 76px;
   /* geometry defaults: line, gap of the double keyline, ziggurat step, crown steps, chamfer */
   --t: 1px; --g: 5px; --s: 10px; --sx: 14px; --sy: 18px; --c: 9px;
@@ -47,7 +47,12 @@ ul, ol { margin: 0; }
 .section-more { display: flex; justify-content: center; margin: clamp(32px, 4vw, 52px) 0 0; }
 .note { font-size: .9375rem; line-height: 1.6; color: var(--fg2); max-width: 62ch; }
 
-/*__SHAPES__*/
+/* ---------- 3. geometry: three shapes, each as a filled polygon, a double keyline ring and the opening inside it.
+   They read --t (line) --g (gap) and --s / --sx --sy / --c (step sizes) set on the same element. Generated, do not edit by hand. */
+.zig, .crown, .oct { --gt: calc(var(--g) + var(--t)); }
+.zig { --shape: polygon(0 calc(2 * var(--s)), var(--s) calc(2 * var(--s)), var(--s) var(--s), calc(2 * var(--s)) var(--s), calc(2 * var(--s)) 0, calc(100% - calc(2 * var(--s))) 0, calc(100% - calc(2 * var(--s))) var(--s), calc(100% - var(--s)) var(--s), calc(100% - var(--s)) calc(2 * var(--s)), 100% calc(2 * var(--s)), 100% calc(100% - calc(2 * var(--s))), calc(100% - var(--s)) calc(100% - calc(2 * var(--s))), calc(100% - var(--s)) calc(100% - var(--s)), calc(100% - calc(2 * var(--s))) calc(100% - var(--s)), calc(100% - calc(2 * var(--s))) 100%, calc(2 * var(--s)) 100%, calc(2 * var(--s)) calc(100% - var(--s)), var(--s) calc(100% - var(--s)), var(--s) calc(100% - calc(2 * var(--s))), 0 calc(100% - calc(2 * var(--s)))); --shape-in: polygon(var(--g) calc(calc(2 * var(--s)) + var(--g)), calc(var(--s) + var(--g)) calc(calc(2 * var(--s)) + var(--g)), calc(var(--s) + var(--g)) calc(var(--s) + var(--g)), calc(calc(2 * var(--s)) + var(--g)) calc(var(--s) + var(--g)), calc(calc(2 * var(--s)) + var(--g)) var(--g), calc(100% - calc(2 * var(--s)) - var(--g)) var(--g), calc(100% - calc(2 * var(--s)) - var(--g)) calc(var(--s) + var(--g)), calc(100% - var(--s) - var(--g)) calc(var(--s) + var(--g)), calc(100% - var(--s) - var(--g)) calc(calc(2 * var(--s)) + var(--g)), calc(100% - var(--g)) calc(calc(2 * var(--s)) + var(--g)), calc(100% - var(--g)) calc(100% - calc(2 * var(--s)) - var(--g)), calc(100% - var(--s) - var(--g)) calc(100% - calc(2 * var(--s)) - var(--g)), calc(100% - var(--s) - var(--g)) calc(100% - var(--s) - var(--g)), calc(100% - calc(2 * var(--s)) - var(--g)) calc(100% - var(--s) - var(--g)), calc(100% - calc(2 * var(--s)) - var(--g)) calc(100% - var(--g)), calc(calc(2 * var(--s)) + var(--g)) calc(100% - var(--g)), calc(calc(2 * var(--s)) + var(--g)) calc(100% - var(--s) - var(--g)), calc(var(--s) + var(--g)) calc(100% - var(--s) - var(--g)), calc(var(--s) + var(--g)) calc(100% - calc(2 * var(--s)) - var(--g)), var(--g) calc(100% - calc(2 * var(--s)) - var(--g))); --shape-ring: polygon(evenodd, 0 calc(2 * var(--s)), var(--s) calc(2 * var(--s)), var(--s) var(--s), calc(2 * var(--s)) var(--s), calc(2 * var(--s)) 0, calc(100% - calc(2 * var(--s))) 0, calc(100% - calc(2 * var(--s))) var(--s), calc(100% - var(--s)) var(--s), calc(100% - var(--s)) calc(2 * var(--s)), 100% calc(2 * var(--s)), 100% calc(100% - calc(2 * var(--s))), calc(100% - var(--s)) calc(100% - calc(2 * var(--s))), calc(100% - var(--s)) calc(100% - var(--s)), calc(100% - calc(2 * var(--s))) calc(100% - var(--s)), calc(100% - calc(2 * var(--s))) 100%, calc(2 * var(--s)) 100%, calc(2 * var(--s)) calc(100% - var(--s)), var(--s) calc(100% - var(--s)), var(--s) calc(100% - calc(2 * var(--s))), 0 calc(100% - calc(2 * var(--s))), 0 calc(2 * var(--s)), var(--t) calc(calc(2 * var(--s)) + var(--t)), calc(var(--s) + var(--t)) calc(calc(2 * var(--s)) + var(--t)), calc(var(--s) + var(--t)) calc(var(--s) + var(--t)), calc(calc(2 * var(--s)) + var(--t)) calc(var(--s) + var(--t)), calc(calc(2 * var(--s)) + var(--t)) var(--t), calc(100% - calc(2 * var(--s)) - var(--t)) var(--t), calc(100% - calc(2 * var(--s)) - var(--t)) calc(var(--s) + var(--t)), calc(100% - var(--s) - var(--t)) calc(var(--s) + var(--t)), calc(100% - var(--s) - var(--t)) calc(calc(2 * var(--s)) + var(--t)), calc(100% - var(--t)) calc(calc(2 * var(--s)) + var(--t)), calc(100% - var(--t)) calc(100% - calc(2 * var(--s)) - var(--t)), calc(100% - var(--s) - var(--t)) calc(100% - calc(2 * var(--s)) - var(--t)), calc(100% - var(--s) - var(--t)) calc(100% - var(--s) - var(--t)), calc(100% - calc(2 * var(--s)) - var(--t)) calc(100% - var(--s) - var(--t)), calc(100% - calc(2 * var(--s)) - var(--t)) calc(100% - var(--t)), calc(calc(2 * var(--s)) + var(--t)) calc(100% - var(--t)), calc(calc(2 * var(--s)) + var(--t)) calc(100% - var(--s) - var(--t)), calc(var(--s) + var(--t)) calc(100% - var(--s) - var(--t)), calc(var(--s) + var(--t)) calc(100% - calc(2 * var(--s)) - var(--t)), var(--t) calc(100% - calc(2 * var(--s)) - var(--t)), var(--t) calc(calc(2 * var(--s)) + var(--t)), var(--g) calc(calc(2 * var(--s)) + var(--g)), calc(var(--s) + var(--g)) calc(calc(2 * var(--s)) + var(--g)), calc(var(--s) + var(--g)) calc(var(--s) + var(--g)), calc(calc(2 * var(--s)) + var(--g)) calc(var(--s) + var(--g)), calc(calc(2 * var(--s)) + var(--g)) var(--g), calc(100% - calc(2 * var(--s)) - var(--g)) var(--g), calc(100% - calc(2 * var(--s)) - var(--g)) calc(var(--s) + var(--g)), calc(100% - var(--s) - var(--g)) calc(var(--s) + var(--g)), calc(100% - var(--s) - var(--g)) calc(calc(2 * var(--s)) + var(--g)), calc(100% - var(--g)) calc(calc(2 * var(--s)) + var(--g)), calc(100% - var(--g)) calc(100% - calc(2 * var(--s)) - var(--g)), calc(100% - var(--s) - var(--g)) calc(100% - calc(2 * var(--s)) - var(--g)), calc(100% - var(--s) - var(--g)) calc(100% - var(--s) - var(--g)), calc(100% - calc(2 * var(--s)) - var(--g)) calc(100% - var(--s) - var(--g)), calc(100% - calc(2 * var(--s)) - var(--g)) calc(100% - var(--g)), calc(calc(2 * var(--s)) + var(--g)) calc(100% - var(--g)), calc(calc(2 * var(--s)) + var(--g)) calc(100% - var(--s) - var(--g)), calc(var(--s) + var(--g)) calc(100% - var(--s) - var(--g)), calc(var(--s) + var(--g)) calc(100% - calc(2 * var(--s)) - var(--g)), var(--g) calc(100% - calc(2 * var(--s)) - var(--g)), var(--g) calc(calc(2 * var(--s)) + var(--g)), var(--gt) calc(calc(2 * var(--s)) + var(--gt)), calc(var(--s) + var(--gt)) calc(calc(2 * var(--s)) + var(--gt)), calc(var(--s) + var(--gt)) calc(var(--s) + var(--gt)), calc(calc(2 * var(--s)) + var(--gt)) calc(var(--s) + var(--gt)), calc(calc(2 * var(--s)) + var(--gt)) var(--gt), calc(100% - calc(2 * var(--s)) - var(--gt)) var(--gt), calc(100% - calc(2 * var(--s)) - var(--gt)) calc(var(--s) + var(--gt)), calc(100% - var(--s) - var(--gt)) calc(var(--s) + var(--gt)), calc(100% - var(--s) - var(--gt)) calc(calc(2 * var(--s)) + var(--gt)), calc(100% - var(--gt)) calc(calc(2 * var(--s)) + var(--gt)), calc(100% - var(--gt)) calc(100% - calc(2 * var(--s)) - var(--gt)), calc(100% - var(--s) - var(--gt)) calc(100% - calc(2 * var(--s)) - var(--gt)), calc(100% - var(--s) - var(--gt)) calc(100% - var(--s) - var(--gt)), calc(100% - calc(2 * var(--s)) - var(--gt)) calc(100% - var(--s) - var(--gt)), calc(100% - calc(2 * var(--s)) - var(--gt)) calc(100% - var(--gt)), calc(calc(2 * var(--s)) + var(--gt)) calc(100% - var(--gt)), calc(calc(2 * var(--s)) + var(--gt)) calc(100% - var(--s) - var(--gt)), calc(var(--s) + var(--gt)) calc(100% - var(--s) - var(--gt)), calc(var(--s) + var(--gt)) calc(100% - calc(2 * var(--s)) - var(--gt)), var(--gt) calc(100% - calc(2 * var(--s)) - var(--gt)), var(--gt) calc(calc(2 * var(--s)) + var(--gt)), var(--g) calc(calc(2 * var(--s)) + var(--g)), var(--t) calc(calc(2 * var(--s)) + var(--t))); }
+.crown { --shape: polygon(0 calc(3 * var(--sy)), var(--sx) calc(3 * var(--sy)), var(--sx) calc(2 * var(--sy)), calc(2 * var(--sx)) calc(2 * var(--sy)), calc(2 * var(--sx)) var(--sy), calc(3 * var(--sx)) var(--sy), calc(3 * var(--sx)) 0, calc(100% - calc(3 * var(--sx))) 0, calc(100% - calc(3 * var(--sx))) var(--sy), calc(100% - calc(2 * var(--sx))) var(--sy), calc(100% - calc(2 * var(--sx))) calc(2 * var(--sy)), calc(100% - var(--sx)) calc(2 * var(--sy)), calc(100% - var(--sx)) calc(3 * var(--sy)), 100% calc(3 * var(--sy)), 100% 100%, 0 100%); --shape-in: polygon(var(--g) calc(calc(3 * var(--sy)) + var(--g)), calc(var(--sx) + var(--g)) calc(calc(3 * var(--sy)) + var(--g)), calc(var(--sx) + var(--g)) calc(calc(2 * var(--sy)) + var(--g)), calc(calc(2 * var(--sx)) + var(--g)) calc(calc(2 * var(--sy)) + var(--g)), calc(calc(2 * var(--sx)) + var(--g)) calc(var(--sy) + var(--g)), calc(calc(3 * var(--sx)) + var(--g)) calc(var(--sy) + var(--g)), calc(calc(3 * var(--sx)) + var(--g)) var(--g), calc(100% - calc(3 * var(--sx)) - var(--g)) var(--g), calc(100% - calc(3 * var(--sx)) - var(--g)) calc(var(--sy) + var(--g)), calc(100% - calc(2 * var(--sx)) - var(--g)) calc(var(--sy) + var(--g)), calc(100% - calc(2 * var(--sx)) - var(--g)) calc(calc(2 * var(--sy)) + var(--g)), calc(100% - var(--sx) - var(--g)) calc(calc(2 * var(--sy)) + var(--g)), calc(100% - var(--sx) - var(--g)) calc(calc(3 * var(--sy)) + var(--g)), calc(100% - var(--g)) calc(calc(3 * var(--sy)) + var(--g)), calc(100% - var(--g)) calc(100% - var(--g)), var(--g) calc(100% - var(--g))); --shape-ring: polygon(evenodd, 0 calc(3 * var(--sy)), var(--sx) calc(3 * var(--sy)), var(--sx) calc(2 * var(--sy)), calc(2 * var(--sx)) calc(2 * var(--sy)), calc(2 * var(--sx)) var(--sy), calc(3 * var(--sx)) var(--sy), calc(3 * var(--sx)) 0, calc(100% - calc(3 * var(--sx))) 0, calc(100% - calc(3 * var(--sx))) var(--sy), calc(100% - calc(2 * var(--sx))) var(--sy), calc(100% - calc(2 * var(--sx))) calc(2 * var(--sy)), calc(100% - var(--sx)) calc(2 * var(--sy)), calc(100% - var(--sx)) calc(3 * var(--sy)), 100% calc(3 * var(--sy)), 100% 100%, 0 100%, 0 calc(3 * var(--sy)), var(--t) calc(calc(3 * var(--sy)) + var(--t)), calc(var(--sx) + var(--t)) calc(calc(3 * var(--sy)) + var(--t)), calc(var(--sx) + var(--t)) calc(calc(2 * var(--sy)) + var(--t)), calc(calc(2 * var(--sx)) + var(--t)) calc(calc(2 * var(--sy)) + var(--t)), calc(calc(2 * var(--sx)) + var(--t)) calc(var(--sy) + var(--t)), calc(calc(3 * var(--sx)) + var(--t)) calc(var(--sy) + var(--t)), calc(calc(3 * var(--sx)) + var(--t)) var(--t), calc(100% - calc(3 * var(--sx)) - var(--t)) var(--t), calc(100% - calc(3 * var(--sx)) - var(--t)) calc(var(--sy) + var(--t)), calc(100% - calc(2 * var(--sx)) - var(--t)) calc(var(--sy) + var(--t)), calc(100% - calc(2 * var(--sx)) - var(--t)) calc(calc(2 * var(--sy)) + var(--t)), calc(100% - var(--sx) - var(--t)) calc(calc(2 * var(--sy)) + var(--t)), calc(100% - var(--sx) - var(--t)) calc(calc(3 * var(--sy)) + var(--t)), calc(100% - var(--t)) calc(calc(3 * var(--sy)) + var(--t)), calc(100% - var(--t)) calc(100% - var(--t)), var(--t) calc(100% - var(--t)), var(--t) calc(calc(3 * var(--sy)) + var(--t)), var(--g) calc(calc(3 * var(--sy)) + var(--g)), calc(var(--sx) + var(--g)) calc(calc(3 * var(--sy)) + var(--g)), calc(var(--sx) + var(--g)) calc(calc(2 * var(--sy)) + var(--g)), calc(calc(2 * var(--sx)) + var(--g)) calc(calc(2 * var(--sy)) + var(--g)), calc(calc(2 * var(--sx)) + var(--g)) calc(var(--sy) + var(--g)), calc(calc(3 * var(--sx)) + var(--g)) calc(var(--sy) + var(--g)), calc(calc(3 * var(--sx)) + var(--g)) var(--g), calc(100% - calc(3 * var(--sx)) - var(--g)) var(--g), calc(100% - calc(3 * var(--sx)) - var(--g)) calc(var(--sy) + var(--g)), calc(100% - calc(2 * var(--sx)) - var(--g)) calc(var(--sy) + var(--g)), calc(100% - calc(2 * var(--sx)) - var(--g)) calc(calc(2 * var(--sy)) + var(--g)), calc(100% - var(--sx) - var(--g)) calc(calc(2 * var(--sy)) + var(--g)), calc(100% - var(--sx) - var(--g)) calc(calc(3 * var(--sy)) + var(--g)), calc(100% - var(--g)) calc(calc(3 * var(--sy)) + var(--g)), calc(100% - var(--g)) calc(100% - var(--g)), var(--g) calc(100% - var(--g)), var(--g) calc(calc(3 * var(--sy)) + var(--g)), var(--gt) calc(calc(3 * var(--sy)) + var(--gt)), calc(var(--sx) + var(--gt)) calc(calc(3 * var(--sy)) + var(--gt)), calc(var(--sx) + var(--gt)) calc(calc(2 * var(--sy)) + var(--gt)), calc(calc(2 * var(--sx)) + var(--gt)) calc(calc(2 * var(--sy)) + var(--gt)), calc(calc(2 * var(--sx)) + var(--gt)) calc(var(--sy) + var(--gt)), calc(calc(3 * var(--sx)) + var(--gt)) calc(var(--sy) + var(--gt)), calc(calc(3 * var(--sx)) + var(--gt)) var(--gt), calc(100% - calc(3 * var(--sx)) - var(--gt)) var(--gt), calc(100% - calc(3 * var(--sx)) - var(--gt)) calc(var(--sy) + var(--gt)), calc(100% - calc(2 * var(--sx)) - var(--gt)) calc(var(--sy) + var(--gt)), calc(100% - calc(2 * var(--sx)) - var(--gt)) calc(calc(2 * var(--sy)) + var(--gt)), calc(100% - var(--sx) - var(--gt)) calc(calc(2 * var(--sy)) + var(--gt)), calc(100% - var(--sx) - var(--gt)) calc(calc(3 * var(--sy)) + var(--gt)), calc(100% - var(--gt)) calc(calc(3 * var(--sy)) + var(--gt)), calc(100% - var(--gt)) calc(100% - var(--gt)), var(--gt) calc(100% - var(--gt)), var(--gt) calc(calc(3 * var(--sy)) + var(--gt)), var(--g) calc(calc(3 * var(--sy)) + var(--g)), var(--t) calc(calc(3 * var(--sy)) + var(--t))); }
+.oct { --shape: polygon(0 var(--c), var(--c) 0, calc(100% - var(--c)) 0, 100% var(--c), 100% calc(100% - var(--c)), calc(100% - var(--c)) 100%, var(--c) 100%, 0 calc(100% - var(--c))); --shape-in: polygon(var(--g) calc(var(--c) + .4142 * var(--g)), calc(var(--c) + .4142 * var(--g)) var(--g), calc(100% - var(--c) - .4142 * var(--g)) var(--g), calc(100% - var(--g)) calc(var(--c) + .4142 * var(--g)), calc(100% - var(--g)) calc(100% - var(--c) - .4142 * var(--g)), calc(100% - var(--c) - .4142 * var(--g)) calc(100% - var(--g)), calc(var(--c) + .4142 * var(--g)) calc(100% - var(--g)), var(--g) calc(100% - var(--c) - .4142 * var(--g))); --shape-ring: polygon(evenodd, 0 var(--c), var(--c) 0, calc(100% - var(--c)) 0, 100% var(--c), 100% calc(100% - var(--c)), calc(100% - var(--c)) 100%, var(--c) 100%, 0 calc(100% - var(--c)), 0 var(--c), var(--t) calc(var(--c) + .4142 * var(--t)), calc(var(--c) + .4142 * var(--t)) var(--t), calc(100% - var(--c) - .4142 * var(--t)) var(--t), calc(100% - var(--t)) calc(var(--c) + .4142 * var(--t)), calc(100% - var(--t)) calc(100% - var(--c) - .4142 * var(--t)), calc(100% - var(--c) - .4142 * var(--t)) calc(100% - var(--t)), calc(var(--c) + .4142 * var(--t)) calc(100% - var(--t)), var(--t) calc(100% - var(--c) - .4142 * var(--t)), var(--t) calc(var(--c) + .4142 * var(--t)), var(--g) calc(var(--c) + .4142 * var(--g)), calc(var(--c) + .4142 * var(--g)) var(--g), calc(100% - var(--c) - .4142 * var(--g)) var(--g), calc(100% - var(--g)) calc(var(--c) + .4142 * var(--g)), calc(100% - var(--g)) calc(100% - var(--c) - .4142 * var(--g)), calc(100% - var(--c) - .4142 * var(--g)) calc(100% - var(--g)), calc(var(--c) + .4142 * var(--g)) calc(100% - var(--g)), var(--g) calc(100% - var(--c) - .4142 * var(--g)), var(--g) calc(var(--c) + .4142 * var(--g)), var(--gt) calc(var(--c) + .4142 * var(--gt)), calc(var(--c) + .4142 * var(--gt)) var(--gt), calc(100% - var(--c) - .4142 * var(--gt)) var(--gt), calc(100% - var(--gt)) calc(var(--c) + .4142 * var(--gt)), calc(100% - var(--gt)) calc(100% - var(--c) - .4142 * var(--gt)), calc(100% - var(--c) - .4142 * var(--gt)) calc(100% - var(--gt)), calc(var(--c) + .4142 * var(--gt)) calc(100% - var(--gt)), var(--gt) calc(100% - var(--c) - .4142 * var(--gt)), var(--gt) calc(var(--c) + .4142 * var(--gt)), var(--g) calc(var(--c) + .4142 * var(--g)), var(--t) calc(var(--c) + .4142 * var(--t))); }
 
 /* ---------- 4. type */
 h1, h2, h3, h4 { margin: 0; font-family: var(--font-d); font-weight: 300; text-transform: uppercase; text-wrap: balance; }
@@ -110,6 +115,7 @@ h3 { font-size: 1.0625rem; font-weight: 600; line-height: 1.35; letter-spacing: 
 .louver-frame { position: relative; display: block; aspect-ratio: var(--ar, 4 / 5); --g: 6px; }
 .louver-frame::after { content: ""; position: absolute; inset: 0; z-index: 2; background: var(--line); clip-path: var(--shape-ring); pointer-events: none; }
 .louver-photo { position: absolute; inset: 0; display: block; background: var(--night); clip-path: var(--shape-in); }
+.hero-window img { transform: scale(1.12); }
 .louver-photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: var(--pos, 50% 50%); }
 .louver--oct .louver-frame { --c: 29.2893%; aspect-ratio: 1; }
 .louver--plate .louver-frame { --c: clamp(26px, 4vw, 52px); aspect-ratio: 3 / 2; }
@@ -173,12 +179,14 @@ html.anim:not(.ready) .slats i::before { animation: louver-failsafe 1s 5s forwar
   html.js .nav-list .chev { display: block; width: 18px; height: 18px; margin-top: calc(-1 * var(--cap)); color: var(--brass); }
   html.js .nav-list a[aria-current="page"] .chev { transform: rotate(90deg); }
   html.js .nav-foot { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 0; padding: 14px clamp(14px, 4vw, 44px) calc(14px + env(safe-area-inset-bottom, 0px)); }
-  html.js .nav-foot .plaque { min-height: 54px; padding-inline: 10px; letter-spacing: .12em; }
-  html.js .nav-foot .plaque > span { margin-right: -.12em; }
-  html.menu-open { overflow: hidden; }
+  html.js .nav-foot .plaque { min-height: 54px; padding-inline: 8px; font-size: .8125rem; letter-spacing: .08em; }
+  html.js .nav-foot .plaque > span { margin-right: -.08em; }
+  html.menu-open { overflow: hidden; --demo-flag-bottom: 100px; --demo-flag-left: 46%; }
 }
 @media (max-width: 699px) { .header-phone { display: none; } .header-book { margin-left: auto; } }
-@media (max-width: 379px) { .bar { padding-inline: 12px; gap: 8px; } .plaque--sm { padding-inline: 14px; } .menu-button { padding-inline: 10px; } .brand { padding-inline: 11px; } }
+.site-header .plaque, .nav-foot .plaque, .hero-actions .plaque { white-space: nowrap; }
+@media (max-width: 479px) { .brand { padding: 8px 11px 12px; } .brand img { height: 46px; } .plaque--sm { padding-inline: 13px; letter-spacing: .08em; } .plaque--sm > span { margin-right: -.08em; } .menu-button { padding-inline: 11px; letter-spacing: .1em; } }
+@media (max-width: 379px) { .bar { padding-inline: 12px; gap: 8px; } .plaque--sm { padding-inline: 10px; } .menu-button { padding-inline: 8px; gap: 7px; } .brand { padding-inline: 8px; } .brand img { height: 42px; } }
 
 /* ---------- 10. home: hero */
 .hero { position: relative; isolation: isolate; background: radial-gradient(130% 100% at 50% 100%, #10463c 0, var(--emerald) 40%, #082b25 100%); }
@@ -193,8 +201,8 @@ html.anim .hero.is-lit .rays line { opacity: 1; transform: none; }
 .hero-emblem { grid-area: em; position: relative; display: grid; justify-items: center; width: 100%; text-align: center; }
 .hero-emblem::before { content: ""; position: absolute; inset: 46% -4% -5% -4%; z-index: -1; background: radial-gradient(closest-side, rgba(12, 59, 51, .94) 50%, rgba(12, 59, 51, 0)); }
 .hero-emblem .fan { width: 200px; }
-.hero-plate { --s: 10px; --g: 6px; margin-top: 16px; padding: 26px 22px 28px; }
-.lockup { --lk: clamp(2.2rem, 10.4vw, 5rem); display: grid; justify-items: center; row-gap: .22em; margin: 0; padding: 0; color: var(--cream); font: 300 var(--lk)/.72 var(--font-d); letter-spacing: .1em; text-transform: uppercase; text-wrap: nowrap; }
+.hero-plate { --s: 10px; --g: 6px; margin-top: 16px; padding: 26px 16px 28px; }
+.lockup { --lk: clamp(2.1rem, 9.7vw, 5rem); display: grid; justify-items: center; row-gap: .22em; margin: 0; padding: 0; color: var(--cream); font: 300 var(--lk)/.72 var(--font-d); letter-spacing: .1em; text-transform: uppercase; text-wrap: nowrap; }
 .lockup > span { display: block; padding-top: .22em; white-space: nowrap; }
 .lockup-2 { margin-right: -.1em; }
 .lockup-3 { margin-right: -.1em; font-size: .616em; }
@@ -218,13 +226,13 @@ html.anim .hero.is-lit .rays line { opacity: 1; transform: none; }
 }
 @media (min-width: 1024px) {
   .hero-in { grid-template-columns: minmax(150px, 232px) auto minmax(150px, 232px); grid-template-areas: "wl em wr"; justify-content: center; align-items: start; column-gap: clamp(34px, 4.4vw, 76px); min-height: max(620px, calc(100vh - var(--header-h) - 66px)); min-height: max(620px, calc(100svh - var(--header-h) - 66px)); padding: clamp(26px, 5vh, 50px) var(--pad) 0; }
-  .lockup { --lk: clamp(3rem, min(6.4vw, 11.4vh), 6.4rem); }
+  .lockup { --lk: clamp(3rem, min(6.4vw, 11.4vh), 7.6rem); }
   .hero-emblem .fan { width: 240px; }
   .hero-plate { --s: 12px; margin-top: clamp(12px, 2vh, 20px); padding: clamp(26px, 4.6vh, 44px) clamp(28px, 2.8vw, 42px) clamp(28px, 5vh, 48px); }
   .hero-deck { margin-top: clamp(18px, 3.4vh, 32px); }
   .hero-actions { margin-top: clamp(18px, 3.4vh, 32px); }
   .hero-window { max-width: none; justify-self: stretch; }
-  .hero-window .louver-frame { --sx: 16px; --sy: 22px; aspect-ratio: auto; height: clamp(430px, calc(100vh - var(--header-h) - 66px - 150px), 640px); height: clamp(430px, calc(100svh - var(--header-h) - 66px - 150px), 640px); }
+  .hero-window .louver-frame { --sx: 16px; --sy: 22px; aspect-ratio: auto; height: clamp(430px, calc(100vh - var(--header-h) - 66px - 150px), 780px); height: clamp(430px, calc(100svh - var(--header-h) - 66px - 150px), 780px); }
 }
 
 /* the frieze of trust facts */
@@ -248,17 +256,18 @@ html.anim .hero.is-lit .rays line { opacity: 1; transform: none; }
 .work-copy .head { margin-bottom: 8px; }
 .work-more { margin: 0; }
 .grille { display: grid; justify-items: center; gap: 30px; margin: 0; }
-.grille-frame { --sx: 14px; --sy: 10px; --g: 6px; position: relative; isolation: isolate; display: grid; grid-template-columns: minmax(0, 1fr) 46px; width: min(100%, 470px, (100vh - 190px) * .667 + 76px); padding: 48px 6px 16px 16px; }
+.grille-frame { --sx: 14px; --sy: 10px; --g: 6px; position: relative; isolation: isolate; display: grid; grid-template-columns: minmax(0, 1fr) 46px; width: 100%; max-width: clamp(330px, calc((100vh - 190px) * .667 + 76px), 480px); padding: 48px 6px 16px 16px; }
 .grille-frame::before { content: ""; position: absolute; inset: 0; z-index: -1; background: var(--fill); clip-path: var(--shape); }
 .grille-frame::after { content: ""; position: absolute; inset: 0; background: var(--line); clip-path: var(--shape-ring); pointer-events: none; }
 .grille-view { position: relative; aspect-ratio: 2 / 3; overflow: hidden; background: #050908; outline: 1px solid rgba(200, 162, 74, .7); }
-.grille-fallback { display: grid; grid-template-columns: 1fr 1fr; gap: 1px; height: 100%; background: var(--brass); }
+.grille-fallback { display: grid; grid-template-columns: 1fr 1fr; gap: 1px; height: 100%; background: linear-gradient(var(--brass), var(--brass)) 50% 0 / 1px 100% no-repeat #050908; }
 .grille-fallback img { width: 100%; height: 100%; object-fit: cover; }
 .grille.is-live .grille-fallback { display: none; }
 .grille.is-live .grille-view { cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='40' viewBox='0 0 40 40'%3E%3Cpath d='M12 1h16l11 11v16L28 39H12L1 28V12z' fill='%23072722' stroke='%23e6cf8f'/%3E%3Cpath d='m14 17 6-6 6 6m-12 6 6 6 6-6' fill='none' stroke='%23e6cf8f' stroke-width='1.6'/%3E%3C/svg%3E") 20 20, ns-resize; touch-action: pan-y; -webkit-user-select: none; user-select: none; -webkit-tap-highlight-color: transparent; }
 .grille-slats { position: absolute; inset: 0; display: grid; grid-template-rows: repeat(var(--n), minmax(0, 1fr)); gap: 1px; perspective: 1100px; }
 .slat { position: relative; transform-style: preserve-3d; will-change: transform; }
 .face { position: absolute; inset: 0; background-color: #13241f; background-repeat: no-repeat; background-size: 100% calc(var(--n) * 100% + (var(--n) - 1) * 1px); background-position: 50% calc(var(--i) / (var(--n) - 1) * 100%); box-shadow: inset 0 1px 0 rgba(230, 207, 143, .5), inset 0 -1px 0 rgba(3, 14, 12, .55); -webkit-backface-visibility: hidden; backface-visibility: hidden; }
+.face i { position: absolute; inset: 0; background: #04100d; opacity: 0; }
 .face-after { transform: rotateX(180deg); }
 .grille-tag { position: absolute; left: 10px; z-index: 3; padding: calc(.55em + var(--cap)) .7em .55em .95em; border: 1px solid var(--brass); background: rgba(7, 39, 34, .9); color: var(--cream); font: 600 .8125rem/1 var(--font-d); letter-spacing: .24em; text-transform: uppercase; opacity: 0; pointer-events: none; transition: opacity .35s linear; }
 .tag-after { top: 10px; }
@@ -284,13 +293,13 @@ html:not(.js) .grille-frame { grid-template-columns: minmax(0, 1fr); padding-rig
 .ba-count { grid-area: count; margin: 0; padding-left: .26em; color: var(--accent); font: 600 .875rem/1.3 var(--font-d); letter-spacing: .26em; text-transform: uppercase; }
 .grille-nav { grid-area: nav; display: flex; gap: 12px; margin: 4px 0 0; }
 @media (min-width: 1024px) {
-  .work-grid { grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: center; column-gap: clamp(28px, 4.5vw, 72px); }
+  .work-grid { grid-template-columns: minmax(0, 1fr) clamp(330px, calc((100vh - 190px) * .667 + 76px), 480px) minmax(0, 1fr); align-items: center; column-gap: clamp(28px, 4.5vw, 72px); }
   .work .grille { grid-column: 2 / 4; grid-template-columns: subgrid; align-items: center; gap: 0; }
   .work .grille-panel { gap: 18px; }
   .work-copy .head h2 { font-size: clamp(1.7rem, 2.6vw, 2.6rem); }
 }
 @media (min-width: 700px) and (max-width: 1023px) {
-  .grille { grid-template-columns: auto auto; justify-content: center; align-items: center; gap: 44px; }
+  .grille { grid-template-columns: 440px auto; justify-content: center; align-items: center; gap: 44px; }
 }
 
 /* ---------- 12. directory board: the six service plaques */
@@ -335,14 +344,14 @@ html:not(.js) .grille-frame { grid-template-columns: minmax(0, 1fr); padding-rig
 /* ---------- 13. tiers: a process as a ziggurat */
 .tiers { display: grid; justify-items: center; max-width: 1080px; margin: 0 auto; padding: 0; list-style: none; }
 .tiers::after { content: ""; width: 100%; height: 7px; border-block: 1px solid var(--line); }
-.tier { position: relative; display: grid; grid-template-columns: auto minmax(0, 31em); justify-content: center; align-items: center; column-gap: clamp(20px, 3vw, 46px); width: calc(56% + 44% * var(--i) / (var(--count) - 1)); padding: 30px 28px 32px; background: var(--fill); }
+.tier { position: relative; display: grid; grid-template-columns: 64px minmax(0, 27em); justify-content: center; align-items: center; column-gap: 28px; width: calc(56% + 44% * var(--i) / (var(--count) - 1)); padding: 30px 28px 32px; background: var(--fill); }
 .tier::before { content: ""; position: absolute; inset: 0 0 auto 0; height: 1px; background: var(--line); transition: transform .9s var(--ease) calc(var(--i) * 240ms); }
 .tier::after { content: ""; position: absolute; inset: 0; border-inline: 1px solid var(--line); pointer-events: none; transform-origin: 50% 0; transition: transform .7s var(--ease) calc(var(--i) * 240ms + 320ms); }
 html.anim .tiers:not(.is-in) .tier::before { transform: scaleX(0); }
 html.anim .tiers:not(.is-in) .tier::after { transform: scaleY(0); }
 .tier .num { color: var(--num); font: 300 clamp(3.4rem, 2.4rem + 3.4vw, 5.25rem)/.72 var(--font-d); padding-top: .22em; }
 .tier h3 { margin-bottom: 8px; color: var(--accent); }
-.tier p { margin: 0; color: var(--fg2); }
+.tier p { margin: 0; color: var(--fg2); text-wrap: pretty; }
 @media (max-width: 767px) {
   .tier { grid-template-columns: minmax(0, 1fr); justify-items: center; row-gap: 14px; width: calc(100% - (var(--count) - 1 - var(--i)) * 28px); padding: 26px 18px 28px; text-align: center; }
 }
@@ -364,6 +373,7 @@ html.anim .tiers:not(.is-in) .tier::after { transform: scaleY(0); }
 .numerals::before { content: ""; position: absolute; inset: 5px 0; border-block: 1px solid var(--line); opacity: .55; pointer-events: none; }
 .numerals > div { display: grid; justify-items: center; align-content: center; gap: 14px; padding: 40px 12px 36px; text-align: center; }
 .numerals > div + div { border-left: 1px solid var(--hair); }
+.numerals[style*="--count:4"] dd { font-size: clamp(1.75rem, 1rem + 2.6vw, 3.4rem); }
 .numerals dd { order: -1; margin: 0; color: var(--num); font: 300 clamp(2.6rem, 1.6rem + 4.6vw, 5.75rem)/.72 var(--font-d); letter-spacing: .02em; padding-top: .22em; white-space: nowrap; }
 .numerals dt { color: var(--accent); font: 600 .8125rem/1.4 var(--font-d); letter-spacing: .22em; text-transform: uppercase; padding-left: .22em; }
 @media (max-width: 699px) {
@@ -405,10 +415,11 @@ html.anim .tiers:not(.is-in) .tier::after { transform: scaleY(0); }
 
 /* ---------- 16. directory board: the service areas */
 .directory--areas { --s: 12px; display: grid; }
+.area-col { grid-row: span 4; grid-template-rows: subgrid; row-gap: 0; }   /* both columns share their rows */
 .area-col { display: grid; justify-items: center; align-content: start; padding: 44px clamp(20px, 4vw, 64px) 38px; text-align: center; }
 .area-col + .area-col { border-top: 1px solid var(--hair); }
 .area-col h3 { margin-top: 16px; padding-left: .3em; font-size: clamp(1.35rem, 1rem + 1.4vw, 1.9rem); font-weight: 300; letter-spacing: .3em; }
-.area-note { max-width: 24em; margin: 10px 0 24px; color: var(--fg2); font: italic 500 1.375rem/1.3 var(--font-s); }
+.area-note { max-width: 24em; text-wrap: balance; margin: 10px 0 24px; color: var(--fg2); font: italic 500 1.375rem/1.3 var(--font-s); }
 .area-col ul, .link-list { width: 100%; padding: 0; list-style: none; text-align: left; }
 .area-col li a, .link-list a { display: flex; align-items: center; gap: 16px; min-height: 56px; padding-top: var(--cap); border-top: 1px solid var(--hair); color: var(--fg); font: 500 1rem/1.25 var(--font-d); letter-spacing: .14em; text-transform: uppercase; text-decoration: none; transition: color .3s; }
 .area-col li a i, .link-list a i { flex: 1; height: 1px; margin-top: calc(-1 * var(--cap)); background: repeating-linear-gradient(90deg, var(--line) 0 2px, transparent 2px 8px); opacity: .6; transition: opacity .3s; }
@@ -419,7 +430,7 @@ html.anim .tiers:not(.is-in) .tier::after { transform: scaleY(0); }
   .area-col li a:hover i, .link-list a:hover i { opacity: 1; }
   .area-col li a:hover .chev, .link-list a:hover .chev { transform: translateX(6px); }
 }
-@media (min-width: 860px) {
+@media (min-width: 640px) {
   .directory--areas { grid-template-columns: 1fr 1fr; }
   .area-col + .area-col { border-top: 0; border-left: 1px solid var(--hair); }
 }
@@ -465,7 +476,7 @@ html.anim .tiers:not(.is-in) .tier::after { transform: scaleY(0); }
 .brand--foot img { width: 150px; height: auto; }
 .site-footer h2 { margin-bottom: 14px; padding-bottom: 12px; border-bottom: 1px solid var(--hair); color: var(--brass-lt); font: 600 .8125rem/1.3 var(--font-d); letter-spacing: .26em; }
 .site-footer ul { padding: 0; list-style: none; }
-.site-footer li a { display: inline-flex; align-items: center; min-height: 44px; color: var(--cream); text-decoration: none; transition: color .3s; }
+.site-footer li a { display: inline-flex; align-items: center; min-height: 44px; min-width: 44px; color: var(--cream); text-decoration: none; transition: color .3s; }
 .site-footer .footer-tel { color: var(--brass); font: 300 clamp(1.7rem, 1.3rem + 1.4vw, 2.2rem)/1 var(--font-d); letter-spacing: .05em; padding-top: var(--cap); }
 .footer-base { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 28px; margin: 0; padding: 22px 0 72px; border-top: 1px solid var(--hair); font-size: .875rem; }
 .footer-base a { display: inline-flex; align-items: center; min-height: 44px; color: var(--brass-lt); }
@@ -482,7 +493,7 @@ html.anim .tiers:not(.is-in) .tier::after { transform: scaleY(0); }
 .page-header { position: relative; padding: clamp(22px, 3vw, 40px) 0 clamp(56px, 7vw, 104px); background: radial-gradient(120% 130% at 50% 0, #10463c 0, var(--emerald) 46%, #082b25 100%); }
 .page-header > .wrap { display: grid; gap: 28px clamp(32px, 5vw, 80px); }
 .crumbs { display: flex; flex-wrap: wrap; align-items: center; gap: 0 12px; min-height: 44px; color: var(--mist); font-size: .875rem; line-height: 1.3; }
-.crumbs a { display: inline-flex; align-items: center; min-height: 44px; color: var(--brass-lt); text-decoration: none; }
+.crumbs a { display: inline-flex; align-items: center; min-height: 44px; min-width: 44px; color: var(--brass-lt); text-decoration: none; }
 .crumbs i { width: 5px; height: 5px; background: var(--brass); transform: rotate(45deg); }
 .page-title { display: grid; justify-items: center; gap: 20px; width: 100%; max-width: 920px; margin: 0 auto; text-align: center; }
 .page-title .frame { --s: 12px; --g: 6px; padding: clamp(24px, 3.2vw, 40px) clamp(22px, 4vw, 56px); }
@@ -537,6 +548,7 @@ html.anim .tiers:not(.is-in) .tier::after { transform: scaleY(0); }
 .prose li::marker { color: var(--accent); }
 .prose strong, .prose-block strong { font-weight: 500; }
 .article-aside { display: grid; gap: 36px; }
+.aside-box .plaque { padding-inline: 16px; letter-spacing: .12em; }
 .aside-box { --fill: var(--deep); --line: var(--brass); --fg: var(--cream); --fg2: var(--mist); display: grid; gap: 14px; padding: 34px 26px 30px; color: var(--cream); }
 .aside-box h2, .keep-reading h2 { font-size: 1.0625rem; font-weight: 600; letter-spacing: .18em; line-height: 1.4; }
 .aside-box p { margin: 0; color: var(--mist); font-size: 1rem; }
@@ -574,7 +586,111 @@ html.anim .tiers:not(.is-in) .tier::after { transform: scaleY(0); }
 .form fieldset label { display: flex; align-items: center; gap: 14px; min-height: 44px; }
 .form input[type="checkbox"] { width: 22px; height: 22px; margin: 0; accent-color: var(--emerald); }
 
-/* ---------- 21. reduced motion: nothing sweeps, nothing eases; the louvers are simply open */
+/* ---------- 21. phone: the same fittings at pocket size. Rows instead of stacks, so the whole lobby is a short walk */
+@media (max-width: 639px) {
+  :root { --sec: 41px; }
+  .deck { font-size: 1.3125rem; line-height: 1.28; }
+  body { font-size: 1rem; line-height: 1.6; }
+  .head { gap: 10px; margin-bottom: 20px; }
+  .head .fan { width: 200px; }
+  .section-more { margin-top: 12px; }
+  /* hero: the two windows are low and wide apart from the emblem's plaques */
+  .hero-in { gap: 24px 14px; padding: 18px var(--pad) 70px; }
+  .hero-plate { margin-top: 10px; }
+  .hero-deck { margin-top: 18px; }
+  .hero-actions { flex-wrap: nowrap; gap: 8px; margin-top: 18px; }
+  .hero-actions .plaque { flex: 1 1 auto; min-height: 54px; padding-inline: 10px; font-size: .8125rem; letter-spacing: .07em; }
+  .hero-actions .plaque > span { margin-right: -.07em; }
+  .hero-window { max-width: none; }
+  .hero-window .louver-frame { --sx: 11px; --sy: 10px; aspect-ratio: 1 / 1.12; }
+  .frieze li { min-height: 54px; }
+  /* the grille */
+  .work-grid { gap: 14px; }
+  .work-copy .head { margin-bottom: 0; }
+  .work-copy .head h2 { font-size: 1.6rem; }
+  .work-more { order: 9; }
+  .grille { gap: 16px; }
+  .grille-frame { max-width: 330px; padding: 42px 4px 14px 14px; }
+  .grille-panel { grid-template-columns: 56px 150px 56px; grid-template-areas: "prev dial next" "prev count next"; align-items: center; gap: 6px 22px; }
+  .dial { width: 150px; }
+  .grille-nav { display: contents; }
+  .ba-prev { grid-area: prev; }
+  .ba-next { grid-area: next; }
+  .ba-count { font-size: .8125rem; letter-spacing: .2em; }
+  /* services: the board becomes a strip two rows high that you draw sideways, a third of the next pair always showing */
+  .directory--six { grid-template: repeat(2, auto) / none; grid-auto-flow: column; grid-auto-columns: min(88%, 340px); margin-inline: calc(-1 * var(--pad)); padding: 7px var(--pad); overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: var(--pad); scrollbar-width: none; background: var(--deep); border-block: 1px solid var(--brass); box-shadow: inset 0 5px 0 -4px var(--brass), inset 0 -5px 0 -4px var(--brass); }
+  .directory--six::-webkit-scrollbar { display: none; }
+  .directory--six.frame::before, .directory--six.frame::after { content: none; }
+  .directory--six li, .directory--six li:nth-child(3n), .directory--six li:nth-last-child(-n+2) { scroll-snap-align: start; border-right: 1px solid var(--hair); border-bottom: 0; }
+  .directory--six li:nth-child(odd) { border-bottom: 1px solid var(--hair); }
+  .plaque-card { grid-template-columns: 70px minmax(0, 1fr); grid-template-areas: "pic title" "num text"; grid-template-rows: auto 1fr; column-gap: 14px; row-gap: 4px; padding: 18px 14px 18px 0; }
+  .directory--six li:nth-child(n+3) .plaque-card { padding-left: 16px; }
+  .plaque-card .louver { grid-row: 1 / 3; width: 70px; margin: 0; }
+  .plaque-card .num { display: none; }
+  .plaque-card h3 { font-size: .9375rem; letter-spacing: .035em; white-space: nowrap; }
+  .plaque-card p { font-size: 1rem; line-height: 1.42; }
+  /* tiers */
+  .tier { grid-template-columns: 30px minmax(0, 1fr); justify-items: start; align-items: start; column-gap: 14px; width: calc(100% - (var(--count) - 1 - var(--i)) * 12px); padding: 16px 14px; text-align: left; }
+  .tier .num { font-size: 2.7rem; }
+  .tier h3 { margin-bottom: 4px; font-size: 1rem; letter-spacing: .05em; }
+  .tier p { line-height: 1.5; }
+  /* about */
+  .about-grid { gap: 20px; }
+  .about-photo { gap: 12px; }
+  .about-cap { text-wrap: balance; }
+  .about-copy .fan, .head--left .fan { display: none; }
+  .about-copy { gap: 12px; }
+  .about-copy h3 { margin-top: 6px; }
+  .checks li { padding-block: 8px; line-height: 1.5; }
+  .checks li::before { top: calc(8px + .75em - 4px); }
+  .about .numerals { margin-top: 28px; }
+  .numerals { grid-template-columns: minmax(0, 1fr) minmax(0, 1.55fr) minmax(0, 1fr); }
+  .numerals > div { align-content: start; gap: 10px; padding: 24px 8px 18px; }
+  .numerals > div + div { border-top: 0; border-left: 1px solid var(--hair); }
+  .numerals dd { font-size: clamp(1.9rem, 9.4vw, 2.5rem); }
+  .numerals dt { letter-spacing: .08em; padding-left: .08em; }
+  /* reviews */
+  .score { gap: 16px; margin: -6px 0 22px; }
+  .guests--three .guest, .guests--three .guest:nth-child(odd) { flex-basis: 90%; }
+  .guest { padding: 26px 22px 18px; }
+  .guest figcaption { gap: 4px 10px; }
+  .guest-meta { white-space: nowrap; }
+  .guest blockquote p { font-size: 1.3125rem; line-height: 1.34; }
+  .guest figcaption { margin-top: 14px; padding-top: 14px; }
+  .guests--three .guest { display: grid; align-content: space-between; }
+  /* areas: New York and New Jersey stay side by side, as on the board */
+  .directory--areas { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); padding: 6px; }
+  .area-col { padding: 26px 6px 14px; }
+  .area-col .fan { width: 110px; }
+  .area-col + .area-col { border-top: 0; border-left: 1px solid var(--hair); }
+  .area-col h3 { margin-top: 12px; padding-left: .12em; font-size: 1.125rem; letter-spacing: .12em; white-space: nowrap; }
+  .area-note { margin: 6px 0 12px; padding: 0 4px; font-size: 1.1875rem; line-height: 1.14; text-wrap: balance; }
+  .area-col li a { justify-content: center; gap: 8px; min-height: 45px; font-size: .875rem; letter-spacing: .06em; text-align: center; }
+  .area-col li a i, .area-col li a .chev { display: none; }
+  /* questions, closing, footer */
+  .questions-grid { gap: 20px; }
+  .questions-copy .head { margin-bottom: 6px; }
+  .questions-copy h2 { font-size: 1.5rem; letter-spacing: .1em; }
+  .faq summary { min-height: 56px; padding: calc(9px + var(--cap)) 0 9px; letter-spacing: .06em; line-height: 1.35; }
+  .faq .answer { padding: 0 24px 16px 0; }
+  .closing { padding: 36px 0 66px; }
+  .closing-frame { gap: 10px; padding: 32px 14px 20px; }
+  .closing-frame .fan { display: none; }
+  .closing-phone { margin-bottom: 8px; }
+  .score-side .label { letter-spacing: .12em; white-space: nowrap; }
+  .closing .actions { flex-direction: column; gap: 8px; }
+  .footer-crest { display: none; }
+  .footer-grid { gap: 20px 20px; padding: 28px 0 14px; }
+  .footer-brand { display: flex; align-items: center; gap: 18px; }
+  .footer-brand p { margin: 0; line-height: 1.45; }
+  .brand--foot { padding: 9px 11px 10px; }
+  .brand--foot img { width: 112px; }
+  .site-footer h2 { margin-bottom: 6px; padding-bottom: 8px; }
+  .footer-tag { display: none; }   /* the same words stand on the logo just above */
+  .footer-base { gap: 2px 20px; padding: 16px 0 60px; }
+}
+
+/* ---------- 22. reduced motion: nothing sweeps, nothing eases; the louvers are simply open */
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; transition-delay: 0s !important; animation-duration: .01ms !important; animation-delay: 0s !important; }
   .sunburst .rays-a, .sunburst .rays-b { transform: none; }

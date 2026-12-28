@@ -216,8 +216,10 @@ def faq_list(ctx, items, name):
 def before_after(ctx, d, lazy=True):
     """The grille: the before/after comparison over the 18 real jobs. Without JavaScript the two photos stand side by side.
     script.js builds 12 slats (before on the front face, after on the back), the rod drives them, the dial shows the job."""
-    first, alt, n, total = d['ba'][0], d['ba_alt'], 12, len(d['ba'])
-    return f'''<figure class="grille" data-pairs="{','.join(d['ba'])}" data-n="{n}" style="--n:{n};--jobs:{total};--job:0">
+    lead = ['ba15', 'ba16', 'ba07', 'ba18', 'ba02']              # the clearest jobs come first, the rest follow in page order
+    pairs = lead + [p for p in d['ba'] if p not in lead]
+    first, alt, n, total = pairs[0], d['ba_alt'], 12, len(pairs)
+    return f'''<figure class="grille" data-pairs="{','.join(pairs)}" data-n="{n}" style="--n:{n};--jobs:{total};--job:0">
   <div class="grille-frame crown">
     <div class="grille-view" role="group" aria-label="Before and after photos of a real job">
       <div class="grille-fallback">
