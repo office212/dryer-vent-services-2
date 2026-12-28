@@ -50,7 +50,7 @@ Measure: text columns are three to four grid columns wide (about 34 to 62 charac
   `.wrap` gives the margins, `.grid` the columns. Text hangs from a column's left edge.
 - `.gridlines` (13 hairlines on the column edges) is printed into a field where the construction should show:
   hero, process, areas, closing. They draw from the top when the field enters the screen.
-- Spacing is a multiple of 8. Fields pad `clamp(72px, 9.5vw, 152px)` top and bottom; head to content `clamp(32px, 4.5vw, 72px)`.
+- Spacing is a multiple of 8. Fields pad `clamp(42px, 9vw, 144px)` top and bottom; head to content `clamp(20px, 4.5vw, 72px)`.
 - Rules: `1px` hairlines between rows, a `3px` rule to open a list or a block. No boxes, no cards, no radius, no shadow.
 - Vertical labels (`.spine`): 14px, weight 600, turned ninety degrees in the left margin of a field (720px and up).
 
@@ -72,7 +72,7 @@ Measure: text columns are three to four grid columns wide (about 34 to 62 charac
    On the homepage it carries the signature cursor photo.
 9. **Photo** `.ph`: square-cornered, greyscale with firm contrast. Job, service and van photos turn to their real colour
    on hover / focus / press (`.ph`); atmosphere pictures (areas, articles) turn to an orange duotone (`.ph--duo`).
-10. **Diptych** `.dip`: before | after side by side, giant job numeral, previous / next, swipe, arrow keys, a Colour switch.
+10. **Diptych** `.dip`: before | after side by side, giant job numeral, previous / next, swipe, arrow keys, a Color switch.
 11. **Quote stage** `.quotes`: one huge flush-left quote at a time with previous / next; `.quote-list` shows them all (inner pages).
 12. **Bold list** `.areas`: two long lists (New York, New Jersey) in d2 type; a row swaps to black with signal type on hover.
 13. **Numbered questions** `.faq`: `<details>` rows with 01, 02, 03, a drawn plus that turns into a minus.
@@ -99,7 +99,8 @@ Measure: text columns are three to four grid columns wide (about 34 to 62 charac
 - 720px and up, JavaScript on: the six photos live in one tilted frame (`.svc-frame`, 3:4, greyscale, 1px outline,
   paper mat, caption strip with the row number). At rest it is **docked** small in the empty two-column gap between a
   row's title and its text, on the active row (row 01 first; the row nearest the middle of the screen while you scroll).
-- Pointer over a row: the frame leaves the dock, grows, and follows the cursor with a short lag; it leans up to 7 degrees
+- Pointer over a row: the frame leaves the dock, grows, and follows the cursor with a short lag (it never covers the title of the row
+  you point at, and changes side when the pointer reaches the description); it leans up to 7 degrees
   with the direction of travel and settles at -3. Entering another row wipes the next photo in. A signal block sits
   offset behind the frame instead of a shadow. Leaving the list sends it back to the dock.
 - Keyboard: Tab to a row docks the frame on that row. The whole row is one link.
@@ -107,15 +108,16 @@ Measure: text columns are three to four grid columns wide (about 34 to 62 charac
   its text and a "View service" link (one open at a time, the first is open on arrival); a second tap on the title goes to the page.
 - Reduce motion: the frame only docks (on hover and focus), no lag, no lean.
 
-Other interactions: numerals (count once, drift); the **Grid** switch (footer, and floating bottom right from 900px;
-key `G`) lays the twelve columns over the page; diptych previous / next / swipe / Colour; quote previous / next / swipe.
+Other interactions: numerals (count once, drift); the **Grid** switch (footer, and floating bottom right from 900px once the hero has scrolled;
+key `G`) lays the twelve columns over the page; diptych previous / next / swipe / Color; quote previous / next / swipe.
 
-## 7. Phone (under 720px)
+## 7. Phone (under 720px; the CSS sits in block 10b)
 
-Four columns, 20px margins. The h1 breaks into four lines at 17.4vw. The hero stacks: h1, lead, two full-width
-buttons (Book, Call), the three figures as full-width rows of 26vw numerals on hairlines, the info block, then the
-van photo hanging over the bottom edge of the signal field. Services are the tap-to-open list. The diptych stays side by side
-(two columns each). Steps put the numeral left and the text right. Area lists stack. Every target is at least 44px.
+Four columns, 20px margins, tight fields (42px padding): the homepage is about nine screens. The h1 breaks into four lines at 17.4vw.
+The hero stacks: h1, lead, Book and Call side by side, 2,000+ at full width (27vw) over 103 | 2020, then the van hanging over the
+bottom edge of the signal field. The hours are in the menu and the closing field; the van is not repeated in Who We Are, only its two
+facts. Services are the tap-to-open list, one line per row. The diptych stays side by side. Steps put the numeral left and the text
+right. The two area lists stand side by side with 12 behind them. Footer links in two columns. Every target is at least 44px.
 Vertical labels and the floating Grid button are dropped; the Grid switch stays in the footer.
 
 ## 8. Rules for whoever continues

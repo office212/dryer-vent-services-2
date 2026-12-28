@@ -60,7 +60,7 @@ def field(body, color='paper', cls='', sid='', lines=False, label=()):
 def num(value, cls=''):
     """A real figure as a numeral. Screen readers and no-JS visitors get the value; script.js counts the visible copy up once."""
     v = esc(value)
-    return '<span class="num %s" data-count="%s"><span class="sr">%s</span><span class="num-v" aria-hidden="true">%s</span></span>' % (cls, v, v, v)
+    return '<span class="num %s" data-count="%s"><span class="sr">%s</span><span class="num-v" aria-hidden="true">%s</span></span>' % (cls, v, v, v.replace(',', '<span class="num-c">,</span>'))
 
 
 def ph(ctx, im, cls='', lazy=True, duo=False, attrs=''):
@@ -95,12 +95,13 @@ def more_link(ctx, href, label):
     return '<a class="more" href="%s"><span>%s</span>%s</a>' % (ctx.url(href), esc(label), ARROW)
 
 
-def info_block(cls='', serving=False):
+def info_block(cls='', serving=False, call=True):
     """Phone and hours as label / value rows on hairlines. Top right of every poster header."""
     hours = ''.join('<span>%s</span>' % esc(x.strip()) for x in SITE_INFO.get('Hours', '').split('·') if x.strip())
+    tel = f'<div><dt>Call</dt><dd><a class="info-tel" href="{TEL}">{PHONE}</a></dd></div>' if call else ''
     serve = '<div><dt>Serving</dt><dd>%s</dd></div>' % esc(SITE_INFO.get('Serving', '')) if serving else ''
     return f'''<aside class="info {cls}" aria-label="Phone and hours"><dl>
-  <div><dt>Call</dt><dd><a class="info-tel" href="{TEL}">{PHONE}</a></dd></div>
+  {tel}
   <div><dt>Hours</dt><dd class="info-hours">{hours}</dd></div>
   {serve}</dl></aside>'''
 
@@ -176,7 +177,7 @@ def layout(ctx, meta, body, current='', top=None):
     </div>
   </div>
 </footer>
-<button class="grid-switch grid-float" type="button" data-grid aria-pressed="false"><span class="grid-ico" aria-hidden="true"><i></i><i></i><i></i></span><span>Grid</span></button>
+<button class="grid-switch grid-float is-off" type="button" data-grid aria-pressed="false"><span class="grid-ico" aria-hidden="true"><i></i><i></i><i></i></span><span>Grid</span></button>
 <div class="grid-overlay" aria-hidden="true"><div class="wrap">{'<i></i>' * 12}</div></div>
 <script src="{ctx.shared('guard.js')}" defer></script>
 <script src="{ctx.asset('script.js')}" defer></script>
@@ -228,7 +229,7 @@ def cta(ctx, h2, p='', btn='Book Now', first=None, demo_book=False, sid=''):
   <p class="closing-call"><a class="closing-tel num" href="{TEL}"><span class="sr">Call </span>{PHONE}</a></p>
   <div class="closing-foot">
     <p class="actions">{b} {wa_link()}</p>
-    {info_block('closing-info', serving=True)}
+    {info_block('closing-info', serving=True, call=False)}
   </div>
 </div>'''
     return field(body, 'black', 'closing', sid, lines=True)
@@ -259,7 +260,7 @@ def before_after(ctx, d, lazy=True):
     <div class="dip-ctrl">
       <button type="button" class="sq dip-prev" aria-label="Previous job">{ARROW}</button>
       <button type="button" class="sq dip-next" aria-label="Next job">{ARROW}</button>
-      <button type="button" class="switch dip-colour" aria-pressed="false"><span class="switch-box" aria-hidden="true"></span>Colour</button>
+      <button type="button" class="switch dip-colour" aria-pressed="false"><span class="switch-box" aria-hidden="true"></span>Color</button>
     </div>
   </div>
 </div>'''
@@ -301,7 +302,7 @@ def check_list(ctx, items):
 def step_list(items):
     """1, 2, 3 as giant numerals standing on a rule, the text hanging under them."""
     return '<ol class="steps">%s</ol>' % ''.join(
-        '<li class="step"><span class="num step-no" aria-hidden="true">%d</span><div class="step-body"><h3>%s</h3><p>%s</p></div></li>' % (i + 1, esc(s['h']), esc(s['p']))
+        '<li class="step"><span class="num step-no" aria-hidden="true"><span>%d</span></span><div class="step-body"><h3>%s</h3><p>%s</p></div></li>' % (i + 1, esc(s['h']), esc(s['p']))
         for i, s in enumerate(items))
 
 

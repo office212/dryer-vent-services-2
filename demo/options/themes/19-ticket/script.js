@@ -91,7 +91,8 @@
       if (empty) empty.hidden = ticket.length > 0;
     });
     var text = ticket.map(function (t) { return t.n; }).join(', ');
-    sums.forEach(function (el) { el.textContent = text; });
+    var latest = ticket.map(function (t) { return t.n; }).reverse().join(', ');   // the newest entry first: the line may be cut short
+    sums.forEach(function (el) { el.textContent = latest; });
     outs.forEach(function (el) { el.hidden = ticket.length === 0; });
     boxes.forEach(function (b) { b.checked = onTicket(b.getAttribute('data-svc')); });
     root.classList.toggle('has-ticket', ticket.length > 0);
@@ -141,7 +142,9 @@
   }
   function judgePocket() {
     if (!pocket || flying) return;
-    if (pocket) pocket.classList.toggle('has-ticket', ticket.length > 0);
+    pocket.classList.toggle('has-ticket', ticket.length > 0);
+    var slim = small.matches && !pastTop && stubState !== 'on' && !!$('.ticket-stub') && ticket.length > 0;
+    if (slim || pastTop || stubState === 'on') pocket.classList.toggle('is-slim', slim);
     var on = false;
     if (stubState === 'on') on = true;
     else if (stubState !== 'off') on = (ticket.length > 0 && !stubInView) || (small.matches && pastTop);
@@ -253,6 +256,8 @@
       var mine = ++turn, t0 = Date.now(), left = 2;
       var bs = img + pairs[i] + '-before.webp', as = img + pairs[i] + '-after.webp';
       nos.forEach(function (b, j) { if (j === i) b.setAttribute('aria-current', 'true'); else b.removeAttribute('aria-current'); });
+      var row = nos[i] && nos[i].closest('.job-index');                       // on phones the numbers are one row that slides
+      if (row && row.scrollWidth > row.clientWidth + 2) row.scrollTo({ left: nos[i].parentNode.offsetLeft - row.offsetLeft - (row.clientWidth - nos[i].offsetWidth) / 2, behavior: reduce ? 'auto' : 'smooth' });
       if (count) count.textContent = 'Job ' + (i + 1) + ' of ' + n;
       fig.classList.add('is-leaving');
       var swap = function () {

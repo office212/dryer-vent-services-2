@@ -39,7 +39,7 @@ Blue is print, red and green are rubber stamps, pencil is the human hand. An ele
 - The desk has a gutter `--gutter: clamp(10px, 3.2vw, 60px)`. Sheets are at most `--sheet: 1320px` wide and centred.
 - Inside a sheet: 12 columns on desktop, padding `--pad: clamp(16px, 2.2vw, 30px)`. Field padding 32px top (room for the
   label) and 20px elsewhere.
-- Between documents on the desk: `--gap: clamp(64px, 9vw, 136px)`. Things that belong together overlap or touch.
+- Between documents on the desk: `--gap: clamp(42px, 7.6vw, 112px)`. Things that belong together overlap or touch.
 - Rules: 1px blue inside a form, 2px blue for a frame, a 3px + 1px double rule under a letterhead. Radius is 0 on paper,
   2px on boxes, 6px on stamps and index tabs. Rotation only on stamps, prints and loose small sheets (under 1 degree for
   sheets, 2 to 8 degrees for stamps and prints).
@@ -78,11 +78,17 @@ motion everything is simply there and state changes are instant.
 
 ## Phone
 
-One column of documents, 10px of desk left and right. The letterhead keeps logo, Call, Book and Menu. The job ticket
-stacks: Job, Description, Rating, the six checkboxes as full-width 56px rows (the first of them are on the first screen),
-then the stub below a horizontal perforation. The pocket strip (phone number, your ticked services, Book) appears at the
-bottom edge once you scroll past the ticket or tick a box, so the thumb always has Call and Book. Prints sit in a pile:
-tap the one behind to bring it forward. No hover is needed anywhere; every target is 44px or more.
+One column of documents, 10px of desk left and right; the homepage stays under 9 screens (390 x 844).
+- Letterhead: logo, Call, Book, Menu. The job ticket stacks Job, Description, Rating, then the six boxes two across, so
+  they start on the first screen; the stub follows below a horizontal perforation, then the tear-off strip.
+- Work orders and comment cards are strips to swipe (scroll snap, the next sheet peeks in, focusable for arrow keys).
+- Prints lie side by side; the arrows sit beside the count and the job numbers become one row that slides.
+- The document label of a sheet becomes an index tab on its top edge; on the desk it shares a line with the "view all" link.
+- The route sheet keeps its two columns (New York, New Jersey). Process steps set number, heading and tick on one line.
+- Left out on phones because the same facts stand elsewhere on the page: the stub's hours and second phone number, the
+  third paragraph of the letter, the three figures under the van.
+- The pocket strip appears once you scroll past the ticket. While you are still on the ticket it is one slim line
+  (`.is-slim`: the newest service, Book) so it does not cover the boxes. No hover needed; targets are 44px or more.
 
 ## Signature interaction: build your ticket
 
@@ -91,7 +97,7 @@ tap the one behind to bring it forward. No hover is needed anywhere; every targe
 - Ticking draws the tick by hand and writes the service in Kalam onto the stub list `[data-ticket-list]` ("Your ticket",
   beside the form on desktop, below it on phones). Unticking erases the line. The stub's button leads to the booking page.
 - When the stub is out of sight and something is ticked, the pocket strip at the bottom carries the ticket
-  (`[data-ticket-summary]`) with Call and Book. `[data-ticket-out]` on the booking page lists the ticked services again.
+  (`[data-ticket-summary]`, newest entry first) with Call and Book. `[data-ticket-out]` on the booking page lists the ticked services again.
 - Keyboard: Tab to a box, Space ticks. Screen readers hear the list change (`aria-live`). Without JavaScript the boxes
   still tick (CSS) and the Book button still works. With reduce motion the tick and the writing appear at once.
 

@@ -209,7 +209,7 @@ def cta(ctx, h2, p='', btn='Book Now', first=None, demo_book=False, sid=''):
       {'<p class="lead">%s</p>' % esc(p) if p else ''}
       <p class="actions">{first or b} <a class="btn btn--line" href="{WA}" target="_blank" rel="noopener">Chat on WhatsApp</a></p>
     </div>
-    <p class="slip-tel"><span class="field-label">Telephone</span><a href="{TEL}"><span class="slip-call">Call</span> <b>{PHONE}</b></a></p>
+    <p class="slip-tel"><a href="{TEL}"><span class="slip-call">Call</span> <b>{PHONE}</b></a></p>
   </div>
 </section>'''
 
@@ -255,7 +255,7 @@ def comment_card(r, cls=''):
   <div class="comment-body"><span class="field-label">Comments</span><blockquote>%s</blockquote></div>
   <figcaption class="comment-foot">
     <span class="comment-name"><span class="field-label">Name</span><b class="hand">%s</b></span>
-    <span class="comment-when"><span class="field-label">Posted</span><span class="typed">%s · Google</span></span>
+    <span class="comment-when"><span class="typed">%s · Google</span></span>
   </figcaption>
 </figure>''' % (' ' + cls if cls else '', STARS, esc(r['text']), esc(reviewer(r)), esc(r['when']))
 
@@ -263,7 +263,8 @@ def comment_card(r, cls=''):
 def review_list(rev, limit=None, cls=''):
     """Real Google reviews (the ten on the live booking page) as customer comment cards."""
     items = rev['items'][:limit] if limit else rev['items']
-    return '<div class="comments%s">%s</div>' % (' ' + cls if cls else '', ''.join(comment_card(r) for r in items))
+    swipe = ' tabindex="0" role="group" aria-label="Customer comment cards"' if 'comments--pile' in cls else ''   # a strip to swipe on phones
+    return '<div class="comments%s"%s>%s</div>' % (' ' + cls if cls else '', swipe, ''.join(comment_card(r) for r in items))
 
 
 def stat_list(stats):
@@ -385,7 +386,7 @@ def page_home(ctx, d):
     <p class="lead">{esc(si['sub'])}</p>
     <p class="desk-more">{more_link(ctx, '/services/', 'View All Services')}</p>
   </header>
-  <div class="orders-grid">{orders}</div>
+  <div class="orders-grid" tabindex="0" role="group" aria-label="The six services">{orders}</div>
 </section>
 
 <section class="attached" id="work">
@@ -429,10 +430,14 @@ def page_home(ctx, d):
     <span class="doc-label">Comment cards</span>
     <h2>{esc(bk['reviews']['h2'])}</h2>
     <p class="lead">{esc(bk['reviews']['p'])}</p>
-    <p class="voices-score"><span class="rating-num">{esc(rating[0])}{RING}</span><span class="rating-side">{STARS}<span class="typed">{esc(rating[1])}<br>{esc(count[0])} {esc(count[1])}</span></span></p>
   </header>
-  {review_list(bk['reviews'], 3, 'comments--pile')}
-  <p class="voices-more">{more_link(ctx, '/reviews/', 'Read All Reviews')}</p>
+  <div class="voices-grid">
+    {review_list(bk['reviews'], 3, 'comments--pile')}
+    <div class="voices-side">
+      <p class="voices-score"><span class="rating-num">{esc(rating[0])}{RING}</span><span class="rating-side">{STARS}<span class="typed">{esc(rating[1])}<br>{esc(count[0])} {esc(count[1])}</span></span></p>
+      <p class="voices-more">{more_link(ctx, '/reviews/', 'Read All Reviews')}</p>
+    </div>
+  </div>
 </section>
 
 <section class="areas sheet" id="areas">
