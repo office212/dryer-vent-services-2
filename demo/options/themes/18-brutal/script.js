@@ -42,6 +42,7 @@
     var things = arr(pile.querySelectorAll('[data-win]'));
     var cards = things.filter(function (w) { return w.classList.contains('win'); });
     var tidy = pile.querySelector('[data-pile-tidy]');
+    var hint = pile.querySelector('[data-pile-hint]');
     var nav = stage.querySelector('[data-deck-nav]');
     var count = stage.querySelector('[data-deck-count]');
     var z = 10;
@@ -59,7 +60,11 @@
       w.style.setProperty('--dx', Math.round(x) + 'px');
       w.style.setProperty('--dy', Math.round(y) + 'px');
     }
-    function moved() { if (tidy) tidy.hidden = !things.some(function (w) { return w._pos.x || w._pos.y; }); }
+    function moved() {
+      var any = things.some(function (w) { return w._pos.x || w._pos.y; });
+      if (tidy) tidy.hidden = !any;
+      if (hint) hint.hidden = any;
+    }
     function reset() {
       things.forEach(function (w) { put(w, 0, 0); w.style.removeProperty('z-index'); w.style.removeProperty('--tilt'); });
       z = 10;
@@ -264,6 +269,8 @@
     function label(k) {
       if (count) count.textContent = 'Job ' + (k + 1) + ' of ' + n;
       keys.forEach(function (b, j) { b.setAttribute('aria-pressed', j === k ? 'true' : 'false'); });
+      var on = keys[k], strip = on && on.parentNode;
+      if (strip && strip.scrollWidth > strip.clientWidth + 4) strip.scrollTo({ left: on.offsetLeft - strip.offsetLeft - (strip.clientWidth - on.offsetWidth) / 2, behavior: reduce() ? 'auto' : 'smooth' });
       before.alt = k === 0 ? (ba.getAttribute('data-alt-before') || 'Before') : 'Before, job ' + (k + 1) + ' of ' + n;
       after.alt = k === 0 ? (ba.getAttribute('data-alt-after') || 'After') : 'After, job ' + (k + 1) + ' of ' + n;
     }
@@ -291,6 +298,7 @@
     if (nx) nx.addEventListener('click', function () { show(i + 1); });
     keys.forEach(function (b, j) { b.addEventListener('click', function () { show(j); }); });
     set(parseFloat(slider.value) || 50);
+    if (keys[i] && keys[i].parentNode.scrollWidth > keys[i].parentNode.clientWidth + 4) keys[i].parentNode.scrollLeft = keys[i].offsetLeft - keys[i].parentNode.offsetLeft - (keys[i].parentNode.clientWidth - keys[i].offsetWidth) / 2;
   });
 
   /* ---------- bands: the marquees rest while they are off screen ---------- */
@@ -362,6 +370,9 @@
     window.addEventListener('scroll', function () { if (!ticking) { ticking = true; requestAnimationFrame(update); } }, { passive: true });
     update();
   })();
+
+  /* phones start with the three questions closed, so all of them are in view */
+  if (!mqDesk.matches) arr(doc.querySelectorAll('.page-home .faq details[open]')).forEach(function (d) { d.open = false; });
 
   /* ---------- accordions: one open at a time, also where <details name> is not supported yet ---------- */
   arr(doc.querySelectorAll('details[name]')).forEach(function (d) {

@@ -118,7 +118,7 @@ def layout(ctx, meta, body, current=''):
     <nav aria-label="Explore"><h2>Explore</h2><ul>{explore}</ul></nav>
     <nav aria-label="Services"><h2>Services</h2><ul>{services}</ul></nav>
     <div><h2>Get in touch</h2><ul>
-      <li><a href="{TEL}">{PHONE}</a></li>
+      <li class="footer-dup"><a href="{TEL}">{PHONE}</a></li>
       <li><a href="mailto:{MAIL}">{MAIL}</a></li>
       <li><a href="{WA}" target="_blank" rel="noopener">WhatsApp Business</a></li></ul></div>
   </div>
@@ -354,11 +354,11 @@ def page_home(ctx, d):
     trust = ''.join('<li>%s</li>' % esc(t) for t in h['trust'])
     sub = esc(h['sub'])
 
-    stage = f'''<section class="stage" data-split data-home="auto" data-intro="20">
+    stage = f'''<section class="stage" data-split data-home="auto" data-intro="20" data-split-grab>
   <div class="world world-after">
     <div class="stage-grid">
       <h1 class="stage-title">{title}</h1>
-      <div class="stage-photo" data-split-grab>{ctx.img({'src': pair + '-after.webp', 'alt': a_alt}, lazy=False)}<span class="tag tag--a" aria-hidden="true">After</span></div>
+      <div class="stage-photo">{ctx.img({'src': pair + '-after.webp', 'alt': a_alt}, lazy=False)}<span class="tag tag--a" aria-hidden="true">After</span></div>
       <div class="stage-copy"><p class="stage-sub">{sub}</p><div class="cta-slot"></div></div>
       <ul class="stage-trust">{trust}</ul>
     </div>
@@ -402,9 +402,10 @@ def page_home(ctx, d):
   </div>
 </section>'''
 
+    van = 'srcset="%s 900w, %s 1620w" sizes="(max-width: 1199px) 100vw, 57vw"' % (ctx.pic('van-900.webp'), ctx.pic('van.webp'))
     about = f'''<section class="sec sec--about" id="about">
   <div class="wrap about-grid">
-    <figure class="about-photo" data-wipe>{ctx.img(ab['img'])}
+    <figure class="about-photo wipe-photo" data-wipe>{ctx.img(ab['img'], attrs=van)}
       <figcaption><b>{esc(ab['card']['h3'])}</b> <span>{esc(ab['card']['p'])}</span></figcaption></figure>
     <div class="about-text">
       <h2>{esc(ab['h1'])}</h2>
@@ -465,7 +466,7 @@ def page_services(ctx, d):
 def page_service(ctx, d, s):
     """One of the six services. s['why'] = h2, p[], list[], img.  s['process'] = h2, p, steps[].  s['cta'] = h2, btn."""
     others = [r for r in d['services_index']['rows'] if not r['href'].endswith('/%s/' % s['slug'])]
-    why = '<div class="duo"><div>%s%s</div><figure class="duo-photo" data-wipe>%s</figure></div>' % (
+    why = '<div class="duo"><div>%s%s</div><figure class="duo-photo wipe-photo" data-wipe>%s</figure></div>' % (
         ''.join('<p>%s</p>' % ctx.rich(p) for p in s['why']['p']), check_list(ctx, s['why']['list']), ctx.img(s['why']['img']))
     body = page_header(ctx, [('/services/', 'Services'), ('', s['h1'])], s['h1'], s['sub'], pair=SERVICE_PAIR.get(s['slug']), d=d) + f'''
 {section(s['why']['h2'], why)}
@@ -488,7 +489,7 @@ def page_area(ctx, d, a):
     zones = rows([(z['name'], ', '.join(esc(p) for p in z['places'])) for z in a['serve']['zones']], 'rows--zones')
     extra = '<p class="label">%s</p>' % esc(a['label']) if a['label'] else ''
     n = [x['slug'] for x in d['areas']].index(a['slug'])
-    serve = '<div class="duo"><div>%s</div><figure class="duo-photo" data-wipe>%s</figure></div>' % (zones, ctx.img({'src': a['photo'], 'alt': a['h1']}))
+    serve = '<div class="duo"><div>%s</div><figure class="duo-photo wipe-photo" data-wipe>%s</figure></div>' % (zones, ctx.img({'src': a['photo'], 'alt': a['h1']}))
     body = page_header(ctx, [('/areas/', 'Service Areas'), ('', a['h1'])], a['h1'], a['sub'], extra=extra, btn=a['btn'] or 'Book Now',
                        pair=AREA_PAIRS[n % len(AREA_PAIRS)], d=d) + f'''
 {section(a['serve']['h2'], serve, '', esc(a['serve']['p']))}

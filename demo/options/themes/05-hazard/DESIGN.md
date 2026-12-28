@@ -20,8 +20,8 @@ blocks, never as wallpaper; at least half of any screen stays paper, white or bl
 ## Type
 
 - Display: **Big Shoulders Display** 900 (h1, numerals, phone number) and 800 (h2, h3, label titles, questions). Always caps.
-  h1 home `clamp(3.3rem, 8.3vw, 8.1rem)/.86` · h1 inner `clamp(2.7rem, 6.2vw, 5.6rem)/.9` · h2 `clamp(2.6rem, 6vw, 5.6rem)/.88`
-  · h3 `clamp(1.6rem, 2.1vw, 2rem)/1` · numerals `clamp(4.2rem, 9vw, 8.4rem)/.8` · closing phone `16.2vw`. Tracking .01em.
+  h1 home `clamp(3.3rem, 8.3vw, 7.5rem)/.86` · h1 inner `clamp(2.7rem, 6.2vw, 5.6rem)/.9` · h2 `clamp(2.6rem, 6vw, 5.6rem)/.88`
+  · h3 `clamp(1.6rem, 2.1vw, 2rem)/1` · numerals `clamp(4.2rem, 9vw, 8.4rem)/.8` · closing phone `16.6cqi` (the full width of the wrap). Tracking .01em.
 - Text: **Barlow** 400 body `1.0625rem/1.55` (never under 16px), 500 lead `clamp(1.125rem, 1.45vw, 1.3125rem)/1.45`, 600 strong.
 - Label: **Barlow Semi Condensed** 600, caps, tracking .09em, 13 to 16px: bands, buttons, captions, navigation, table heads.
 - Nothing under 13px. Line length of running text stays under 68 characters.
@@ -29,7 +29,7 @@ blocks, never as wallpaper; at least half of any screen stays paper, white or bl
 ## Grid and rhythm
 
 - `.wrap`: max 1344px, side padding `--pad: clamp(16px, 4vw, 56px)`. 12 columns in spirit: heads split 7/5, hero 58/42.
-- Spacing steps: 4 · 8 · 12 · 16 · 24 · 32 · 48 · 64 · 96 · 128. Sections: `padding-block: clamp(64px, 9vw, 128px)`.
+- Spacing steps: 4 · 8 · 12 · 16 · 24 · 32 · 48 · 64 · 96 · 128. Sections: `padding-block: clamp(56px, 7vw, 104px)`, 40px on phones; two sections on the paper ground share one gap.
 - Section head (`.sec-head`): huge h2 left, lead and link right on the same baseline, a 3px rule under both. No centred heads.
 - Keyline `--key: 3px` everywhere; radius `--r: 18px` for labels, 10px for buttons and small frames. No drop shadows on
   stock (the only shadow in the system is the one under the peeling flap).
@@ -37,7 +37,7 @@ blocks, never as wallpaper; at least half of any screen stays paper, white or bl
 ## Components (the whole site is made of these)
 
 1. **Hazard stripe** `.stripe`: 45° yellow/black, 8 to 14px high, only along edges: top of page, top of the closing band,
-   bottom of the footer, bottom of the evidence band. Slides 56px once when first seen.
+   bottom of the footer. Slides 56px once when first seen.
 2. **Signal band** `.band`: black strip, 44px, label type; left = the signal word (yellow `b`), right = a quiet note.
    It heads every label. On a page header it carries the breadcrumb.
 3. **Label** `.label`: white stock, 3px keyline, 18px corners, band on top, cells divided by 3px rules.
@@ -50,7 +50,7 @@ blocks, never as wallpaper; at least half of any screen stays paper, white or bl
 6. **Tag** `.tag`: white stock with clipped top corners, a punched hole with a ring, optionally a string to a rail (`.tag-rail`).
    Used for the inspection tag (process), reviews, the score, steps on inner pages, the booking work order.
 7. **Sticker** `.peel`: the before/after unit. A BEFORE sticker (red band) lies on an AFTER print (black band) of the same
-   size; white die-cut margin, keyline frame, 2:3 photo. See "Signature interaction". Free-standing photos use the
+   size; white die-cut margin, keyline frame, 2:3 photo (4:5 in the hero). See "Signature interaction". Free-standing photos use the
    same frame as `.snap` (white margin, keyline, optional black caption tab, tilted 1 to 2 degrees).
 8. **Stamp** `.stamp`: green CLEARED in display type inside a double green frame on white, turned -8°. It thumps in.
 9. **Buttons** `.btn`: yellow, keyline, caps label type, 56px high, arrow. Hover/focus inverts to black with yellow type.
@@ -81,10 +81,14 @@ Mechanical and short; every motion happens once or answers the hand. No fade-ups
 
 - Header: logo and a MENU button (44px). The menu is a full sheet: eight ruled rows in display caps, then e-mail and WhatsApp.
 - A dock at the bottom on every page: Book Now (yellow) and Call (black). The demo flag sits above it.
+- Target: the whole homepage in 9 screens (390x844) or fewer.
 - Hero: band, h1 on yellow in four lines, then the sticker overlapping the edge of the yellow field so the curled corner is
-  in the first screen, then the intro panel and the trust cells two by two.
-- Service labels in one column with the pictogram square at the left. Evidence strip swipes sideways (the corner of a
-  sticker takes the drag, the rest of it scrolls). Tags stack. Shipping labels stack. Figures become three ruled rows.
+  in the first screen, its caption in the white field at its left; then the intro line and the trust cells two by two.
+  The panel buttons and small pictograms are left out here: the dock carries Book and Call.
+- Service labels two by two: band title over a pictogram on yellow, without the description (it is on the services pages).
+- Evidence strip and review tags swipe sideways (the corner of a sticker takes the drag, the rest of it scrolls); no arrows.
+- Process: no photo, check boxes at the right. Notice: no story paragraph, figures in three cells.
+- Shipping labels stack, destinations in two columns. Footer links in two columns.
 - Tap targets are at least 44px. Nothing depends on hover.
 
 ## Signature interaction: peel the sticker (`[data-peel]`, script.js `Peel`)
@@ -94,7 +98,7 @@ Mechanical and short; every motion happens once or answers the hand. No fade-ups
 - Drag the corner: the paper folds along the perpendicular bisector of (corner, pointer), so the curl follows the hand in
   any direction. The front is cut with `clip-path`; the back of the sticker, its shadow and the shade on the print are
   three polygons in an inline SVG. Past 40% of the diagonal (or with a flick) a release peels it off; otherwise it lies back.
-- Tap or click the corner, or press Enter or Space on it: the sticker peels itself. Arrow keys nudge the peel.
+- Tap or click the corner, the sticker itself or the words under it, or press Enter or Space on it: the sticker peels itself. Arrow keys nudge the peel.
 - Open state: the AFTER print with the green CLEARED stamp thumping in; the removed sticker parks as a small sticker at the
   corner. Press it (same button, `aria-pressed`) to put the sticker back. The caption under the sticker says what to do.
 - The same engine drives the hero sticker and every sticker of the evidence strip (`before_after()`), on any page.

@@ -32,9 +32,9 @@ BARS = _svg('<path d="M3 6.5h18M3 12h18M3 17.5h18" %s/>' % _LINE, 'ico-bars')
 PHONE_ICO = _svg('<path fill="currentColor" d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25c1.12.37 2.33.57 3.6.57a1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1.02z"/>', 'ico-phone')
 GRIP = _svg('<g fill="currentColor"><rect x="1" y="1" width="4" height="4"/><rect x="9" y="1" width="4" height="4"/><rect x="1" y="9" width="4" height="4"/>'
             '<rect x="9" y="9" width="4" height="4"/><rect x="1" y="17" width="4" height="4"/><rect x="9" y="17" width="4" height="4"/></g>', 'ico-grip', '0 0 14 22', 14, 22)
-# the brand bullet: a square vent cover with three slats
-LOUVER = _svg('<rect x="2" y="2" width="24" height="24" fill="none" stroke="currentColor" stroke-width="3"/><path d="M7.5 9h13M7.5 14h13M7.5 19h13" fill="none" stroke="currentColor" stroke-width="3"/>',
-              'ico-louver', '0 0 28 28', 28, 28)
+# the brand bullet: the front of a dryer, panel on top and the round door
+DRYER = _svg('<path d="M2.5 2.5h23v23h-23zM2.5 8.5h23" fill="none" stroke="currentColor" stroke-width="3"/><circle cx="14" cy="17" r="4" fill="none" stroke="currentColor" stroke-width="3"/>',
+             'ico-dryer', '0 0 28 28', 28, 28)
 STAR = '<svg class="star" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><path d="M12 2.2l2.9 6.5 7 .8-5.2 4.8 1.4 7L12 17.8l-6.1 3.5 1.4-7L2.1 9.5l7-.8z"/></svg>'
 # the handle of the before/after divider
 BA_GRIP = _svg('<path d="M9 6.5 3.5 12 9 17.5M15 6.5l5.5 5.5-5.5 5.5" %s/>' % _LINE, 'ico-ba')
@@ -93,7 +93,7 @@ def window(title, body, cls='', foot='', meta='', dot='orange', tag='div', drag=
 
 def band(items, cls='band--orange', halves=2):
     """A marquee between two black rules. `items` are escaped strings. The first group is the real list, the clones are hidden from readers."""
-    group = ''.join('<li>%s%s</li>' % (i, LOUVER) for i in items)
+    group = ''.join('<li>%s%s</li>' % (i, DRYER) for i in items)
     clones = ''.join('<ul class="band-group" aria-hidden="true">%s</ul>' % group for _ in range(2 * halves - 1))
     return '<div class="band %s" data-band><div class="band-track"><ul class="band-group">%s</ul>%s</div></div>' % (cls, group, clones)
 
@@ -209,17 +209,17 @@ def ba_keys(d, start=0):
     return '<div class="ba-keys" role="group" aria-label="Choose a job">%s</div>' % keys
 
 
-def ba_section(ctx, d, title='Before and After', lead='Drag the slider to see the difference.', more='', sid='', lazy=True):
+def ba_section(ctx, d, title='Before and After', lead='Drag the slider to see the difference.', more='', sid='', lazy=True, start=0):
     """The blue before/after band used on several pages: words and job keys on the left, the window on the right."""
     return f'''<section class="work fill-blue"{' id="%s"' % sid if sid else ''} data-ba-scope>
   <div class="wrap work-grid">
     <div class="work-copy">
       <h2>{esc(title)}</h2>
       <p class="lead">{esc(lead)}</p>
-      {ba_keys(d)}
-      {'<p class="work-more">%s</p>' % more if more else ''}
+      {ba_keys(d, start)}
     </div>
-    {before_after(ctx, d, lazy=lazy, cls='work-win')}
+    {before_after(ctx, d, lazy=lazy, start=start, cls='work-win')}
+    {'<p class="work-more">%s</p>' % more if more else ''}
   </div>
 </section>'''
 
@@ -289,11 +289,10 @@ def area_groups(ctx, groups, skip='', level=3):
     out = ''
     for i, g in enumerate(groups):
         name = g['h2'].replace(' Service Zones', '')
-        mono = ''.join(w[0] for w in name.split())
         pills = ''.join('<li><a class="pill" href="%s"><span>%s</span>%s</a></li>' % (ctx.url(c['href']), esc(c['title']), ARROW)
                         for c in g['cards'] if not (skip and c['href'].endswith('/%s/' % skip)))
-        out += '<div class="block area-block fill-%s"><span class="area-mono" aria-hidden="true">%s</span><h%d>%s</h%d><p>%s</p><ul class="pills">%s</ul></div>' % (
-            'blue' if i % 2 == 0 else 'orange', esc(mono), level, esc(name), level, esc(g['p']), pills)
+        out += '<div class="block area-block fill-%s"><h%d>%s</h%d><p>%s</p><ul class="pills">%s</ul></div>' % (
+            'blue' if i % 2 == 0 else 'orange', level, esc(name), level, esc(g['p']), pills)
     return '<div class="areas">%s</div>' % out
 
 
@@ -411,6 +410,7 @@ def page_home(ctx, d):
       {win_van}
       {win_rate}
       {since}
+      <p class="pile-hint" data-pile-hint aria-hidden="true">{GRIP}<span>Drag the windows</span></p>
       <button type="button" class="pile-tidy" data-pile-tidy hidden>Tidy up</button>
     </div>
     <div class="deck-nav" data-deck-nav>
@@ -435,7 +435,7 @@ def page_home(ctx, d):
         {actions(more_link(ctx, '/about/', 'About Dryer Vent Services'))}
       </div>
       <div class="about-side">
-        {window('Staten Island, NY', '<div class="win-photo">%s</div>' % ctx.img(van), cls='about-win', dot='mint', tag='figure', foot='<span>%s</span>' % esc(ab['card']['h3']))}
+        {window('Staten Island, NY', '<div class="win-photo">%s</div>' % ctx.img(van), cls='about-win', dot='mint', tag='figure')}
         <div class="about-figs">{figs}</div>
       </div>
     </div>
@@ -460,7 +460,7 @@ def page_home(ctx, d):
     body = f'''{hero}
 {band([esc(t) for t in h['trust']], 'band--orange', halves=2)}
 {section('What We Do', svc_grid(ctx, si['rows']), 'services', esc(si['sub']), 'services', more_link(ctx, '/services/', 'View All Services'))}
-{ba_section(ctx, d, more=more_link(ctx, '/gallery/', 'See more photos'), sid='work')}
+{ba_section(ctx, d, more=more_link(ctx, '/gallery/', 'See more photos'), sid='work', start=15 if len(d['ba']) > 15 else 0)}
 {section(cl['process']['h2'], step_list(cl['process']['steps']), 'process', esc(cl['process']['p']), 'process')}
 {about}
 {reviews}

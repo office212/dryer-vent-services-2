@@ -32,12 +32,12 @@ colour (`--focus`) and shadow colour (`--drop`: ink everywhere, cream on ink).
   typical, tracking 0. Sentence case.
 
 Scale: h1 home `clamp(2.6rem, min(6.4vw, 10.4vh), 5.9rem)` in four short lines; h1 inner `clamp(2rem, 4.6vw, 4rem)`;
-h2 `clamp(1.75rem, 3.7vw, 3.4rem)`; h3 `clamp(1.15rem, 1.6vw, 1.5rem)`; big numerals `clamp(3.5rem, 7vw, 6.5rem)`.
+h2 (`--h2`) `clamp(1.75rem, 4.6vw, 4.2rem)` at weight 900, about 26px on phones; h3 `clamp(1.15rem, 1.6vw, 1.5rem)`; big numerals `clamp(3.5rem, 7vw, 6.5rem)`.
 
 ## Grid and rhythm
 
 - `.wrap`: max 1360px, side padding `--pad` = clamp(16px, 4vw, 40px). 12 columns, gap `--gap` = clamp(16px, 2vw, 28px).
-- Spacing steps: 4 8 12 16 24 32 48 72 112. Sections: `padding-block: clamp(64px, 9vw, 128px)`.
+- Spacing steps: 4 8 12 16 24 32 48 72 112. Sections: `--sec` clamp(56px, 8vw, 116px), 28px on phones (28 + 28 between sections).
 - Uneven on purpose: rows alternate 7 / 5 and 5 / 7 columns; neighbours are offset vertically by 32 to 64px; a window may
   hang over the edge of the block it belongs to. Left edges always line up with the wrap.
 - Line 3px everywhere. Shadows, no blur: `--sh-sm` 4px (pills, small buttons), `--sh` 6px (cards, buttons),
@@ -54,15 +54,17 @@ h2 `clamp(1.75rem, 3.7vw, 3.4rem)`; h3 `clamp(1.15rem, 1.6vw, 1.5rem)`; big nume
 4. **Pill** `.pill`: round, 3px line, white; inverts to ink on hover. Area links, breadcrumb, tags (`.tag`, mono).
 5. **Sticker** `.sticker`: round or rectangular label turned 3 to 10 degrees with a 4px shadow. Figures and dates only.
 6. **Band** `.band`: full-bleed marquee between two 3px rules (orange = trust facts, blue = logo tagline in the footer).
-   Separator is the drawn louver glyph (a square vent cover with three slats).
-7. **Service card** `.svc`: numbered link block, outlined numeral, title, text, framed photo, arrow box. Presses.
+   Separator is the drawn dryer glyph (panel and round door). On phones the blue footer band is left out.
+7. **Service card** `.svc`: numbered link block, big numeral, title, text, arrow box; the photo runs to the card edges behind one 3px
+   line. Presses. Under 1000px: compact card (numeral, title and a corner photo in one row, text below), 2 columns, 1 on phones.
 8. **Before/after** `.ba`: window with a draggable divider (chunky orange handle), Before / After tags, job stepper and
    (optional) the 18 numbered job keys.
 9. **Step** `.step`: numbered block with the numeral on a coloured square hanging off its corner; thick elbow arrows
    (drawn, like duct bends) join the steps.
 10. **Quote card** `.quote`: review, tilted about 1 degree, five drawn stars, name in bold, date in mono; lives in a rail.
 11. **Accordion** `.faq details`: block; the plus sits in a square and turns 45 degrees; the open block gets a yellow marker.
-12. **Section head** `.sec-head`: h2 left, lead and "more" button right on desktop, stacked on phones. No eyebrow labels.
+12. **Section head** `.sec-head`: h2 left, lead and "more" button right on desktop, stacked on phones, where the "more" button becomes a
+    46px square arrow key beside the h2 (its label stays for screen readers). No eyebrow labels.
 13. **Page header** `.phead` + tone: full-bleed colour block with a breadcrumb pill, h1, lead, actions and (optional)
     a photo window that hangs over its bottom edge.
 14. **Check list** `.checks`, **stats** `.stats` (figure blocks), **area blocks** `.areas`, **closing** `.closing`
@@ -85,11 +87,11 @@ Desktop and tablet (760px and up): four things lie in a pile beside the headline
 works inside it), the van window, the Google rating window and the round "Since 2020" sticker. Grab a title bar (or the
 sticker) and carry it anywhere inside the hero; a click brings a window to the front; it is clamped to the hero. Each
 title bar has a grip button: focus it and use the arrow keys (Shift = bigger steps) to move the window, Enter to bring it
-forward. "Tidy up" appears once something moved and puts the pile back. Without JavaScript the pile simply sits there.
+forward. A quiet "Drag the windows" note sits under the pile until something moves; then "Tidy up" takes its place and puts the pile back. Without JavaScript the pile simply sits there.
 
 Phone (under 760px): the three windows become one deck of equal cards with the edges of the next cards showing like a
 hard shadow. Swipe the top card left or right (or use the two arrow keys under it) and it flies to the back. The photo
-area itself is the before/after slider. The sticker moves up next to the headline. Without JavaScript the cards stack
+area itself is the before/after slider; swipe that card by its title bar. The sticker moves up next to the headline. Without JavaScript the cards stack
 vertically.
 
 ## Phone behaviour
@@ -97,7 +99,11 @@ vertically.
 - Header: logo, Menu button. The menu is a `<dialog>` window on a blue ground with eight big rows, Book and Call.
 - After the first screen a dock with Call and Book stays at the thumb (hidden near the footer).
 - One column, 16px side padding, blocks keep the 3px line and a 5 to 6px shadow; the uneven offsets are dropped.
-- Rails (reviews) scroll natively with snap; job keys wrap in rows of six; process arrows point down.
+- Rails (reviews) scroll natively with snap; the 18 job keys become one row that scrolls sideways and follows the chosen job;
+  process arrows point down; the review arrows are hidden.
+- The homepage aims for nine 844px screens: the questions start closed, the about block shows its figures as three square
+  stickers (the van is the deck's second card), footer links flow in rows, and the giant footer number replaces the extra
+  call buttons.
 
 ## Helpers in theme.py (use these, do not hand-roll)
 

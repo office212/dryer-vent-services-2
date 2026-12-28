@@ -202,8 +202,8 @@ def before_after(ctx, d, lazy=True):
     n = len(d['ba'])
     return f'''<figure class="ba" data-pairs="{','.join(d['ba'])}">
   <div class="window ba-window">
-    {ctx.img({'src': first + '-before.webp', 'alt': alt['before']}, 'ba-before', lazy)}
     {ctx.img({'src': first + '-after.webp', 'alt': alt['after']}, 'ba-after', lazy)}
+    {ctx.img({'src': first + '-before.webp', 'alt': alt['before']}, 'ba-before', lazy)}
   </div>
   <figcaption class="ba-controls">
     <label class="switch">
@@ -221,15 +221,15 @@ def before_after(ctx, d, lazy=True):
 </figure>'''
 
 
-def review_list(rev, limit=None):
+def review_list(rev, limit=None, wide=False):
     """Real Google reviews on a display. script.js turns the list into one review at a time with a stepper;
-    without it every review is listed on the display."""
+    without it every review is listed on the display. wide=True sets the name in a column beside a larger quote."""
     items = rev['items'][:limit] if limit else rev['items']
     n = len(items)
     lis = ''.join(
         '<li class="review"><figure><blockquote>%s</blockquote><figcaption><b>%s</b> <span>%s</span> <span>Google</span> %s</figcaption></figure></li>' % (
             esc(r['text']), esc(reviewer(r)), esc(r['when']), STARS) for r in items)
-    return f'''<div class="reviews" data-stepper>
+    return f'''<div class="reviews{' is-wide' if wide else ''}" data-stepper>
   <div class="display"><div class="lcd"><ol class="review-list">{lis}</ol></div></div>
   <div class="stepper">
     {chip('Review <b class="step-n">01</b> / %02d' % n, 'step-count', 'p', 'aria-live="polite"')}
@@ -266,7 +266,7 @@ def card_grid(ctx, items, eager=0):
 
 def area_groups(ctx, groups, skip='', uid='band'):
     """The twelve service areas behind a New York / New Jersey segmented switch (two native radios; without CSS
-    support for the switch both lists simply show). Each area is a row: name, one line, arrow."""
+    support for the switch both lists simply show). Each area is a key on a keypad: name, one line, arrow."""
     ins, labs, bands = '', '', ''
     for i, g in enumerate(groups):
         name = g['h2'].replace(' Service Zones', '')
@@ -275,7 +275,7 @@ def area_groups(ctx, groups, skip='', uid='band'):
         rows = ''.join(
             '<li><a href="%s"><span class="area-name">%s</span><span class="area-desc">%s</span>%s</a></li>' % (ctx.url(c['href']), esc(c['title']), esc(c['desc']), ARROW)
             for c in g['cards'] if not (skip and c['href'].endswith('/%s/' % skip)))
-        bands += '<div class="band band-%d"><div class="band-head"><h3>%s</h3><p>%s</p></div><ul class="area-rows">%s</ul></div>' % (i, esc(g['h2']), esc(g['p']), rows)
+        bands += '<div class="band band-%d"><div class="band-head"><h3>%s</h3><p>%s</p></div><ul class="keypad">%s</ul></div>' % (i, esc(g['h2']), esc(g['p']), rows)
     return '<div class="bands">%s<div class="segmented">%s<i class="seg-thumb" aria-hidden="true"></i></div>%s</div>' % (ins, labs, bands)
 
 
@@ -326,7 +326,7 @@ def page_home(ctx, d):
     facts = ''.join('<li>%s</li>' % esc(t) for t in h['trust'])
     figures = [(x['value'], x['label']) for x in ab['numbers']] + [tuple(rv['stats'][1])]
     hours = ab['details']['rows'][0]
-    hours_chip = chip('<b>%s</b> %s' % (esc(hours[0]), esc(hours[1])), 'chip-hours', 'p')
+    hours_chip = chip('<b>%s</b> %s' % (esc(hours[0]), ' '.join('<span>%s</span>' % esc(x) for x in hours[1].split(' · '))), 'chip-hours', 'p')
     body = f'''<section class="hero">
   <div class="nameplate">
     <h1>{esc(h['h1'])}</h1>
@@ -342,8 +342,7 @@ def page_home(ctx, d):
         {book_link(ctx, 'Book Now', 'key-xl')}
         {call_link(cls='call-lg')}
       </div>
-      <section class="plate proof-plate" aria-labelledby="h-proof">
-        <h2 class="sr" id="h-proof">Before and After</h2>
+      <section class="plate proof-plate" aria-label="Before and After">
         {before_after(ctx, d, lazy=False)}
         {more_link(ctx, '/gallery/', 'See more photos')}
       </section>
@@ -359,24 +358,24 @@ def page_home(ctx, d):
 <section class="section about" id="about">
   <header class="section-head"><h2>{esc(ab['h1'])}</h2><p class="lead">{ctx.rich(ab['story'][1])}</p></header>
   <div class="section-body">
-    {stat_list(figures)}
-    <div class="about-grid">
+    <div class="tray about-tray">
       {window(ctx, ab['img'], 'van', cap='<b>%s</b> %s' % (esc(ab['card']['h3']), esc(ab['card']['p'])))}
-      <div class="way">
+      <div class="plate way">
         <h3>{esc(ab['way']['h2'])}</h3>
         {check_list(ctx, ab['way']['list'])}
         {more_link(ctx, '/about/', ab['h1'])}
       </div>
+      {stat_list(figures)}
     </div>
   </div>
 </section>
 
-<section class="section split reviews-sec" id="reviews">
-  <header class="section-head"><h2>Customer Reviews</h2><p class="lead">{esc(bk['reviews']['p'])}</p>{more_link(ctx, '/reviews/', 'Read All Reviews')}</header>
-  <div class="section-body">{review_list(bk['reviews'])}</div>
+<section class="section reviews-sec" id="reviews">
+  <header class="section-head"><h2>Customer Reviews</h2><div class="head-side"><p class="lead">{esc(bk['reviews']['p'])}</p>{more_link(ctx, '/reviews/', 'Read All Reviews')}</div></header>
+  <div class="section-body">{review_list(bk['reviews'], wide=True)}</div>
 </section>
 
-<section class="section split areas" id="areas">
+<section class="section areas" id="areas">
   <header class="section-head"><h2>{esc(ai['h1'])}</h2><p class="lead">{esc(ai['sub'])}</p></header>
   <div class="section-body">{area_groups(ctx, ai['groups'])}</div>
 </section>
@@ -395,7 +394,7 @@ def page_services(ctx, d):
     si = d['services_index']
     body = page_header(ctx, [('', 'Services')], si['h1'], si['sub']) + f'''
 <section class="section bare">{card_grid(ctx, si['rows'], eager=3)}</section>
-{section('Before and After', plate(before_after(ctx, d), 'proof-wide'), '', 'Drag the slider to see the difference.', 'split')}
+{section('Before and After', plate(before_after(ctx, d), 'proof-wide'), '', 'Flip the switch to see the difference.', 'split')}
 {cta(ctx, d['about']['cta']['h2'])}'''
     return layout(ctx, si['meta'], body, '/services/')
 
@@ -507,7 +506,7 @@ def page_gallery(ctx, d):
         esc(f['cap']), ctx.img(f['img'], lazy=i > 3), esc(f['cap'])) for i, f in enumerate(g['figs']))
     body = page_header(ctx, [('', 'Gallery')], g['h1'], g['sub'], actions=False) + f'''
 <section class="section bare"><div class="gallery">{figs}</div></section>
-{section('Before and After', plate(before_after(ctx, d), 'proof-wide'), '', 'Drag the slider to see the difference.', 'split')}
+{section('Before and After', plate(before_after(ctx, d), 'proof-wide'), '', 'Flip the switch to see the difference.', 'split')}
 <dialog class="lightbox" aria-label="Photo"><div class="window"><img src="{ctx.pic(g['figs'][0]['img']['src'])}" alt=""></div><p></p><form method="dialog"><button class="key">Close</button></form></dialog>
 {cta(ctx, d['about']['cta']['h2'])}'''
     return layout(ctx, g['meta'], body, '/gallery/')
@@ -542,7 +541,7 @@ def page_booking(ctx, d):
   {vent('vent-head')}
 </section>
 {section(b['steps']['h2'], step_list(b['steps']['items']), '', esc(b['steps']['p']))}
-{section('Before and After', plate(before_after(ctx, d), 'proof-wide'), '', 'Drag the slider to see the difference.', 'split')}
+{section('Before and After', plate(before_after(ctx, d), 'proof-wide'), '', 'Flip the switch to see the difference.', 'split')}
 {section(b['included']['h2'], check_list(ctx, b['included']['items']) + '<p class="note">%s</p>' % esc(b['included']['note']), '', esc(b['included']['p']), 'split')}
 {section(b['reviews']['h2'], review_list(b['reviews']) + '<p class="legend band-legend">Proudly serving</p><ul class="facts">%s</ul>' % band, '', '%s %s. %s' % (esc(b['reviews']['score']), esc(b['reviews']['count']), more_link(ctx, '/reviews/', 'Read all reviews')), 'split')}
 {section(b['faq']['h2'], faq_list(ctx, b['faq']['items'], 'booking-faq'), '', esc(b['faq']['p']), 'split')}

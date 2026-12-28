@@ -83,7 +83,13 @@ Semantic aliases `--bg --text --text-2 --line --accent` are what components use.
 14. **Lists** `.checks` (copper lozenge markers), `.details` / `.zones` / `.ways` (definition rows between rules).
 15. **Cards** `.cards`: framed photo, Bodoni title, one line. No boxes. (`.cards-wide` for landscape photos.)
 16. **Form** `.form`: fields are a label over an underlined input on umber; focus draws the copper line.
-17. **Shell**: header with the logo on a hanging bone plaque, caps navigation, phone, small Book button; full-screen phone
+17. **Paper** (bone surface): anything read at length or written on. Articles, the article list, the contact form
+    `.sheet`, the booking `.calling-card`, the tips on the thank-you page. Everything else stays on espresso.
+18. **Stations** (`station_list`): steps as lozenges on one copper line. Horizontal on wide screens, vertical on phones.
+19. **Reasons** (`reason_list`): lead-in phrase and text between rules, for the service pages.
+20. **Lightbox** `dialog.lightbox`: photo, count, caption, previous / next, close. Arrow keys, Home / End, swipe, Escape;
+    focus goes back to the photo it came from.
+21. **Shell**: header with the logo on a hanging bone plaque, caps navigation, phone, small Book button; full-screen phone
     menu; footer on ink.
 
 ## 5. Motion
@@ -112,8 +118,9 @@ highlight placed at `--gx --gy`, the light's position in the element's own coord
 - **No JavaScript:** the CSS defaults (`--gx: 30%; --gy: 20%`) leave a fixed, quiet highlight.
 
 Second: the **plates** row (native scroll-snap for touch and keyboard, pointer drag with inertia for the mouse, a round
-"Drag" cursor, arrows, a counter and a thin progress line; the photos are asked
-for in order once the row comes near, unless the visitor saves data). Third: the hero **Book button is faintly magnetic** (max 7px).
+"Drag" cursor, arrows, a counter and a thin progress line). Its photos are held back (`data-src`, set by `HOLD_PLATES`) and asked for only
+for the plates in view and the next two, as the visitor moves along; plates never reached are never downloaded. A check
+that only scrolls down the page therefore reports the later plates as not loaded: step through the row to see them all. Third: the hero **Book button is faintly magnetic** (max 7px).
 Fourth: the **services index** swaps the tall photo beside it as rows are hovered or focused.
 
 Photos hidden by a mask or a clip are invisible to native lazy loading: script.js sets them to eager 1.5 screens early.
@@ -131,9 +138,33 @@ Any new clipped photo needs `data-mask` (or the same treatment), otherwise its f
   peeks). Steps become rows with the numeral at the left. Reviews are swiped, with the same arrows. Areas: two lists, stacked.
 - Every target is at least 44px high. Nothing depends on hover.
 
-## 8. For whoever builds the inner pages
+- The homepage is tightened below 720px (the block before section 16 in `style.css`): service rows with a small photo,
+  the two area lists side by side, shorter section padding, a two-column footer. All content stays.
+
+## 8. The inner pages
+
+| page | its own idea |
+|---|---|
+| services | `.suite`: six framed photos on two staggered columns |
+| service | `.svc-grid`: the photo stays pinned while the headline and reasons pass; stations; the other five |
+| areas | `.atlas`: per state one large, two, three; mirrored for New Jersey |
+| area | `.panorama` across the page, `.gazetteer` of place names, the map as a framed plate |
+| articles | one lead, a row of three, then `.folio`s on paper (one large, five small) |
+| article | first photo across the dark / paper edge, pinned contents, drop cap, progress line |
+| about | the van with a card laid over it, figures, statement, story in columns |
+| FAQ | a large metal numeral follows the open question |
+| gallery | `.gallery`: hangings of eleven, one large, four beside it, six narrow; mirrored every second time |
+| reviews | the 5.0 at full height, one review as a headline, a wall of the rest |
+| booking | `.calling-card` on paper; on phones a `.book-bar` once the card has left the screen |
+| contact | the form as a sheet of paper beside the phone number |
+| thank you | what happens next as vertical stations, tips on paper |
+| 404 | the zero is a dryer vent; its louvres open |
+
+Do not set `decoding="async"` on photos: while the light moves, async photos can wait seconds in an empty frame.
+
+## 9. Helpers
 
 `theme.py` helpers: `mix`, `label`, `frame`, `book_link`, `call_link`, `more_link`, `crumbs`, `page_header`, `section`,
 `cta`, `faq_list`, `before_after`, `review_list`, `review_stage`, `stat_list`, `check_list`, `step_list`, `card_grid`,
-`index_list`, `area_groups`, `seal`, `stars`. Add `data-metal` to anything copper, `data-rise` to a headline,
+`index_list`, `area_groups`, `lead_in`, `reason_list`, `station_list`, `metal_title`, `plates_section`, `closing_line`, `seal`, `stars`. Add `data-metal` to anything copper, `data-rise` to a headline,
 `data-mask` to a frame, `data-draw` to a rule. Put long reading inside `.paper`.

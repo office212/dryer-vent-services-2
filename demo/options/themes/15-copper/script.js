@@ -2,7 +2,8 @@
    Everything on the page stays readable and usable when this file does not run.
 
    1 phone menu · 2 reveals (type rises, photos unmask) · 3 the light on the copper (the signature)
-   4 seal · 5 magnetic button · 6 services index · 7 plates (drag with inertia) · 8 reviews · 9 gallery */
+   4 seal · 5 magnetic button · 6 services index · 7 plates (drag with inertia) · 8 reviews · 9 gallery
+   10 article · 11 questions · 12 booking bar · 13 contact form · 14 vent cover */
 (function () {
   'use strict';
   var win = window, doc = document, root = doc.documentElement;
@@ -64,9 +65,9 @@
         if (n.nodeType === 3) {
           if (!n.nodeValue.trim()) return;
           var frag = doc.createDocumentFragment();
-          n.nodeValue.split(/(\s+)/).forEach(function (p) {
+          n.nodeValue.split(/([ \t\n\r]+)/).forEach(function (p) {
             if (!p) return;
-            if (/^\s+$/.test(p)) { frag.appendChild(doc.createTextNode(' ')); return; }
+            if (/^[ \t\n\r]+$/.test(p)) { frag.appendChild(doc.createTextNode(' ')); return; }
             var w = doc.createElement('span'), i = doc.createElement('span');
             w.className = 'w'; i.className = 'w-in'; i.textContent = p;
             w.appendChild(i); frag.appendChild(w); words.push(w);
@@ -124,9 +125,8 @@
   } else startReveals();
 
   /* Photos hidden by a clip never count as "near the screen" for the browser's own lazy loading, so they would only
-     start to load once unmasked. This asks for them while their box is still a screen and a half away. The plates are
-     asked for in order when their row comes near, two at a time, so a thrown row never lands on an empty plate
-     (not when the visitor saves data: then the browser's lazy loading decides). */
+     start to load once unmasked. This asks for them while their box is still a screen and a half away.
+     (The plates look after themselves, see 7: only the plates in view and the next two are ever asked for.) */
   function near(el, fn) {
     if (!hasIO) { fn(); return; }
     var o = new IntersectionObserver(function (es) {
@@ -134,25 +134,13 @@
     }, { rootMargin: '150% 0px' });
     o.observe(el);
   }
-  function eager(im) { im.loading = 'eager'; }
+  function eager(im) {
+    im.loading = 'eager';
+    if (im.hasAttribute('data-src')) { im.src = im.getAttribute('data-src'); im.removeAttribute('data-src'); }
+  }
   $$('[data-mask], .index-stage').forEach(function (el) {
     if ($('img[loading="lazy"]', el)) near(el.closest('[data-index]') || el, function () { $$('img', el).forEach(eager); });
   });
-  if (!(win.navigator.connection && win.navigator.connection.saveData)) $$('[data-plates]').forEach(function (row) {
-    near(row, function () {
-      var queue = $$('img', row);
-      function pull() {
-        var im = queue.shift();
-        if (!im) return;
-        eager(im);
-        if (im.complete && im.naturalWidth) { pull(); return; }
-        im.addEventListener('load', pull, { once: true });
-        im.addEventListener('error', pull, { once: true });
-      }
-      pull(); pull();
-    });
-  });
-
   /* ---------------------------------------------------------------- 3 the light on the copper
      One light. With a mouse it eases after the pointer; every visible [data-metal] element gets the light's position
      in its own coordinates (--gx, --gy), so the highlight crosses the headline word, the hairlines, the frame edges,
@@ -284,6 +272,7 @@
   function glide(track, to, ms, done) {
     caf(track.__anim || 0);
     to = clamp(to, 0, track.scrollWidth - track.clientWidth);
+    if (track.__aim) track.__aim(to);
     if (reduce || !ms || Math.abs(to - track.scrollLeft) < 1) { track.scrollLeft = to; finish(); return; }
     track.classList.add('is-free');
     var from = track.scrollLeft, t0 = 0;
@@ -333,8 +322,21 @@
     if (prev) prev.addEventListener('click', back);
     if (next) next.addEventListener('click', forward);
     arrows(track, back, forward, function () { glide(track, 0, 900, paint); }, function () { glide(track, max(), 900, paint); });
-    onScroll(track, paint);
-    win.addEventListener('resize', paint, { passive: true });
+    /* photos: the plates in view and the next two, no more (18 jobs are 36 photos). They start when the row is near
+       the screen and go on as the visitor moves through it. `at` is where the row is going, when that is known. */
+    var ahead = win.navigator.connection && win.navigator.connection.saveData ? 0 : 2, awake = false;
+    function load(at) {
+      if (!awake) return;
+      var x = typeof at === 'number' ? at : track.scrollLeft, base = items[0].offsetLeft, seen = 0;
+      items.forEach(function (it) {
+        var l = it.offsetLeft - base, inView = l + it.offsetWidth > x && l < x + track.clientWidth;
+        if (inView || (l >= x + track.clientWidth && seen++ < ahead)) $$('img', it).forEach(eager);
+      });
+    }
+    track.__aim = load;
+    near(box, function () { awake = true; load(); });
+    onScroll(track, function () { paint(); load(); });
+    win.addEventListener('resize', function () { paint(); load(); }, { passive: true });
     paint();
 
     // the mouse: drag, throw, settle
@@ -418,18 +420,118 @@
     paint(true);
   });
 
-  /* ---------------------------------------------------------------- 9 gallery: open a photo large */
-  var box = $('dialog.lightbox');
-  if (box && box.showModal) {
-    $$('.gallery .shot').forEach(function (b) {
-      b.addEventListener('click', function () {
-        var im = $('img', b), big = $('img', box), cap = $('p', box);
-        big.src = im.currentSrc || im.src;
-        big.alt = im.alt;
-        if (cap) cap.textContent = im.alt;
-        box.showModal();
-      });
+  /* ---------------------------------------------------------------- 9 gallery: every photo opens large
+     Buttons, arrow keys, Home/End and a swipe move on; Escape, Close and the empty surface close it.
+     The focus goes back to the photo the visitor ended on. */
+  var box = $('dialog.lightbox'), shots = $$('.gallery .shot');
+  if (box && box.showModal && shots.length) {
+    var big = $('img', box), cap = $('.lightbox-cap', box), count = $('[data-shot-now]', box), at = 0;
+    var show = function (i) {
+      at = (i + shots.length) % shots.length;
+      var im = $('img', shots[at]);
+      big.setAttribute('width', im.getAttribute('width'));
+      big.setAttribute('height', im.getAttribute('height'));
+      big.src = im.src;
+      big.alt = im.alt;
+      cap.textContent = im.alt;
+      count.textContent = pad(at + 1);
+      [1, -1].forEach(function (k) { new Image().src = $('img', shots[(at + k + shots.length) % shots.length]).src; });
+    };
+    shots.forEach(function (b, i) { b.addEventListener('click', function () { show(i); root.classList.add('menu-open'); box.showModal(); }); });
+    $('[data-shot-prev]', box).addEventListener('click', function () { show(at - 1); });
+    $('[data-shot-next]', box).addEventListener('click', function () { show(at + 1); });
+    box.addEventListener('keydown', function (e) {
+      var to = { ArrowRight: at + 1, ArrowLeft: at - 1, Home: 0, End: shots.length - 1 }[e.key];
+      if (to !== undefined) { e.preventDefault(); show(to); }
     });
-    box.addEventListener('click', function (e) { if (e.target === box) box.close(); });
+    box.addEventListener('click', function (e) { if (e.target === box || e.target.classList.contains('lightbox-stage')) box.close(); });
+    box.addEventListener('close', function () { root.classList.remove('menu-open'); shots[at].focus({ preventScroll: false }); });
+    var sx = null, sy = 0;
+    box.addEventListener('touchstart', function (e) { sx = e.touches.length === 1 ? e.touches[0].clientX : null; sy = e.touches[0].clientY; }, { passive: true });
+    box.addEventListener('touchend', function (e) {
+      if (sx === null) return;
+      var dx = e.changedTouches[0].clientX - sx, dy = e.changedTouches[0].clientY - sy;
+      sx = null;
+      if (Math.abs(dx) > 44 && Math.abs(dx) > Math.abs(dy) * 1.4) show(at + (dx < 0 ? 1 : -1));
+    }, { passive: true });
   }
+
+  /* ---------------------------------------------------------------- 10 article: progress line and the list of parts */
+  var reading = $('[data-reading]');
+  if (reading) {
+    var line = doc.createElement('span'), prose = $('.prose', reading), parts = $$('.prose > h2[id]', reading);
+    var links = $$('.contents a', reading), hdr = $('.site-header .bar'), tick = 0;
+    line.className = 'read-line'; line.setAttribute('aria-hidden', 'true');
+    hdr.appendChild(line);
+    var follow = function () {
+      tick = 0;
+      var r = prose.getBoundingClientRect(), vh = win.innerHeight, k = -1;
+      line.style.transform = 'scaleX(' + clamp((vh * 0.6 - r.top) / Math.max(1, r.height), 0, 1).toFixed(4) + ')';
+      parts.forEach(function (h, i) { if (h.getBoundingClientRect().top < vh * 0.42) k = i; });
+      links.forEach(function (a, i) { if (i === k) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current'); });
+    };
+    win.addEventListener('scroll', function () { if (!tick) tick = raf(follow); }, { passive: true });
+    win.addEventListener('resize', follow, { passive: true });
+    follow();
+  }
+
+  /* ---------------------------------------------------------------- 11 questions: the numeral follows the open one */
+  $$('[data-faq]').forEach(function (page) {
+    var num = $('[data-faq-now]', page), all = $$('details', page);
+    all.forEach(function (d, i) { d.addEventListener('toggle', function () { if (d.open) num.textContent = i + 1; }); });
+  });
+
+  /* ---------------------------------------------------------------- 12 booking: on a phone the button comes along
+     once the calling card has left the screen, and steps aside when the closing statement brings its own. */
+  var bar = $('[data-book-bar]'), card = $('.calling-card'), end = $('.closing');
+  if (bar && card && hasIO) {
+    var away = false, closing = false;
+    var io2 = new IntersectionObserver(function (es) {
+      es.forEach(function (e) { if (e.target === card) away = !e.isIntersecting && e.boundingClientRect.top < 0; else closing = e.isIntersecting || e.boundingClientRect.top < 0; });
+      bar.classList.toggle('is-on', away && !closing);
+    });
+    io2.observe(card); if (end) io2.observe(end);
+  }
+
+  /* ---------------------------------------------------------------- 13 contact: say what is missing, beside the field */
+  var form = $('#contact-form');
+  if (form) {
+    var mark = function (el, host, msg) {
+      var old = $('.field-error', host), id = (el.id || 'service') + '-error';
+      if (old) old.remove();
+      if (!msg) { el.removeAttribute('aria-invalid'); el.removeAttribute('aria-describedby'); return true; }
+      var p = doc.createElement('p');
+      p.className = 'field-error'; p.id = id; p.textContent = msg;
+      host.appendChild(p);
+      el.setAttribute('aria-invalid', 'true'); el.setAttribute('aria-describedby', id);
+      return false;
+    };
+    var check = function (el) {
+      var v = el.value.trim(), msg = '';
+      if (el.required && !v) msg = 'Please fill in this field.';
+      else if (el.type === 'email' && !/^\S+@\S+\.\S+$/.test(v)) msg = 'Please check the email address.';
+      else if (el.id === 'phone2' && v.replace(/\D/g, '') !== form.phone.value.replace(/\D/g, '')) msg = 'The two phone numbers do not match.';
+      return mark(el, el.closest('.field'), msg);
+    };
+    var fields = $$('.field input', form), boxes = $$('input[type="checkbox"]', form), set = $('fieldset', form), tried = false;
+    var service = function () { return mark(boxes[0], set, boxes.some(function (b) { return b.checked; }) ? '' : 'Please select at least one service.'); };
+    form.addEventListener('submit', function () {
+      tried = true;
+      var bad = fields.filter(function (f) { return !check(f); });
+      if (!service()) bad.push(boxes[0]);
+      if (bad.length) bad[0].focus();
+    });
+    form.addEventListener('input', function (e) {
+      if (!tried) return;
+      if (e.target.type === 'checkbox') service(); else if (e.target.closest('.field') && e.target.tagName === 'INPUT') check(e.target);
+    });
+  }
+
+  /* ---------------------------------------------------------------- 14 the 404 page's vent cover */
+  $$('[data-vent]').forEach(function (v) {
+    v.addEventListener('click', function () {
+      var open = v.getAttribute('aria-pressed') !== 'true';
+      v.setAttribute('aria-pressed', String(open));
+    });
+  });
 })();

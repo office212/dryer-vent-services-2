@@ -41,7 +41,7 @@ Geist (variable 200 to 700) and Geist Mono (400 to 600), from Google Fonts. Noth
 | Body | 17 / 16px | Geist 400, line 1.55, max 68ch |
 | Legend (engraved) | 13px | Geist 500, capitals, +0.08em, `--label`; 1px light text-shadow below |
 | Readout | 15px (13px counters) | Geist Mono 400/500 on `--lcd`; display title Geist Mono 500 26 / 22px |
-| Figure | 104 / 64px | Geist 200, -0.05em, tabular: the very large light numerals (2020, 2,000+, 5.0, 103, step 1 2 3, the phone number) |
+| Figure | 96 / 47px on the rating plate, 128 / 72px for step numbers | Geist 200, -0.05em, tabular: the very large light numerals (2020, 2,000+, 5.0, 103, step 1 2 3, the phone number) |
 
 Real content keeps its own capitalisation (service names, headings). Only interface legends are set in capitals.
 
@@ -49,7 +49,7 @@ Real content keeps its own capitalisation (service names, headings). Only interf
 
 - Strict 8px unit. Spacing steps: 8, 16, 24, 32, 48, 64, 96, 128. Seams between plates in a tray are one unit (8px).
 - Container: 1392px max, 24px side margin (16px on phones). Twelve columns in the head; modules snap to 4 / 6 / 8 columns.
-- Sections are 128px apart on desktop, 96 on tablet, 72 on phone.
+- Sections are 112px apart on desktop, 88 on tablet, 64 on phone. Modules in a tray and sections printed straight on the panel alternate.
 - Radii: plate 12, tray 20, key 8, well and display 8, bezel 10. Lamps and the dial are the only circles.
 
 ## Components (the whole site is built from these)
@@ -71,11 +71,16 @@ Real content keeps its own capitalisation (service names, headings). Only interf
    All are native inputs or `<details>`, so they work without JavaScript and from the keyboard.
 8. **Stepper**: two square keys and a counter chip (`Job 01 / 18`, `Review 01 / 10`).
 9. **Window**: every photo sits behind an ink bezel like a viewing window: 6px bezel, 10px radius, cover crop, no filters.
-   Job photos are cropped square or 4:5, the van 3:2. A caption or state tag sits on a solid plate, never on the photo.
+   Job photos are cropped square, 5:4 or 4:5, the van 3:2. In a before/after window the after photo lies
+   underneath and the before photo is wiped off it. A caption or state tag sits on a solid plate, never on the photo.
 10. **Rating plate**: a riveted plate of fields, legend above and a very large light figure below, divided by grooves.
 11. **Rail**: the process. A recessed channel with three lamp sockets; the lamps light in order, each beside its step.
 12. **Vent**: the perforated dot field (3px holes on the 8px grid). The only ornament. Used at the foot of the nameplate,
     on the closing module and as the grille of the base (footer).
+
+13. **Keypad**: a tray of large keys that are links: the service areas (name, one line, arrow). Three across on desktop, two on
+   tablet and phone; on a phone the keys carry the name only (`.keypad`).
+14. **Review display**: one wide LCD, reviewer in a narrow column, the quote large beside it (`review_list(wide=True)`).
 
 Plain pieces: engraved list (`.checks`, square index marks), groove (`hr`-like rule), text link (`.text-link`, underlined
 with a drawn arrow), embed note (a blank display with a legend).
@@ -109,10 +114,12 @@ Six detents, 60 degrees apart, service 1 at twelve o'clock.
 ## Phone behaviour
 
 - One column. The tray becomes a stack of plates in this order: dial, display, Book key, before/after window.
+  The name of the selected service is on the display directly under the dial, so both are in view while turning.
+- The homepage stays under 9 screens at 390 x 844.
 - The dial is sized from the width (about 244px at 390): labels sit three above and three below, at least 48px tall.
 - Header: logo plate, Book key, Menu key (60px, sticky). The menu is a keypad sheet under the header: eight keys in two
   columns, the current page latched with its lamp lit, then the Book key and the number.
-- Figures stack as a table (legend left, figure right). The process rail turns vertical.
+- The rating plate is two by two. The process rail turns vertical.
 - Every target is at least 44px. Nothing depends on hover.
 
 ## Helpers in theme.py (use these, do not re-invent)

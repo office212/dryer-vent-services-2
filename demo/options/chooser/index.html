@@ -245,7 +245,11 @@ h1 b { color: var(--accent); font-weight: 900; }
   PAGES.forEach(function (p) { var o = el('option', '', p[1]); o.value = p[0]; vPage.appendChild(o); });
   var other = el('option', '', 'עמוד אחר באתר'); other.value = '__other'; other.hidden = true; vPage.appendChild(other);
 
-  function file(p) { return /\.html$/.test(p) ? p : p + 'index.html'; }
+  var PACKED = false; // true in the hosted copy, where every page but the home page is packed into p.html#<key>
+  function file(p) {
+    p = /\.html$/.test(p) ? p : p + 'index.html';
+    return PACKED && p !== 'index.html' ? 'p.html#' + p.replace(/(\/?index)?\.html$/, '').replace(/\//g, '_') : p;
+  }
   function load() {
     var t = THEMES[cur];
     viewer.classList.add('loading');

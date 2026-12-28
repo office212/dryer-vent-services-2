@@ -126,7 +126,7 @@ def hours_cells(d):
     row = next((r for r in d['about']['details']['rows'] if r[0] == 'Hours'), None)
     if not row:
         return ''
-    return '<ul class="hours">%s</ul>' % ''.join('<li>%s</li>' % esc(x.strip()) for x in row[1].split('·'))
+    return '<ul class="hours">%s</ul>' % ''.join('<li><b>%s:</b> %s</li>' % tuple(esc(y.strip()) for y in x.split(':', 1)) for x in row[1].split('·'))
 
 
 # ------------------------------------------------------------------ the shell
@@ -401,7 +401,7 @@ def page_home(ctx, d):
     hero = f'''<section class="hero">
   <div class="wrap">
     <div class="hero-label">
-      {band('<span class="tagline">%s</span>' % tagline, 'Staten Island, New York', 'hero-band')}
+      {band('<span class="tagline">%s</span>' % tagline, cls='hero-band')}
       <div class="hero-head"><h1>{h1}</h1></div>
       <div class="hero-proof">
         {peel(ctx, HERO_PAIR, job_alt(d, HERO_PAIR), d['ba'].index(HERO_PAIR) + 1, total, lazy=False, cls='peel--hero')}
@@ -422,7 +422,7 @@ def page_home(ctx, d):
                        side=more_link(ctx, '/services/', 'View All Services'))
 
     work = section('Before and After', '', 'work', 'Peel a sticker to see the difference.', 'section--black',
-                   side=more_link(ctx, '/gallery/', 'See more photos'), bleed=before_after(ctx, d, skip=HERO_PAIR))
+                   side=more_link(ctx, '/gallery/', 'See more photos'), bleed=before_after(ctx, d))
 
     insp = si['rows'][3]
     process = f'''<section class="section process" id="process">

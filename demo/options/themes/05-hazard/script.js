@@ -186,7 +186,7 @@
   Peel.prototype.label = function (open) {
     this.btn.setAttribute('aria-pressed', String(open));
     this.btn.setAttribute('aria-label', open ? 'Put the before sticker back' : 'Peel off the before sticker');
-    if (this.say) this.say.textContent = open ? 'Press the small sticker to put it back' : 'Peel the corner';
+    if (this.say) this.say.textContent = open ? 'Put it back' : 'Peel the corner';
   };
 
   // peel it off (true) or lay it back (false); quick = finishing a drag
@@ -249,6 +249,11 @@
       if (skipClick) { skipClick = false; return; }
       self.set(!self.want);
     });
+
+    // the words under the sticker and the sticker itself take a click or tap too (the corner stays the keyboard control)
+    var hint = fig.querySelector('.peel-hint');
+    if (hint) hint.addEventListener('click', function () { self.set(!self.want); });
+    this.top.addEventListener('click', function () { if (!self.want) self.set(true); });
 
     // arrow keys nudge the peel; Enter and Space arrive as a click
     btn.addEventListener('keydown', function (e) {
@@ -319,6 +324,15 @@
     var track = strip.querySelector('.evidence-track');
     var prev = strip.querySelector('[data-strip-prev]'), next = strip.querySelector('[data-strip-next]');
     if (!track || !prev || !next) return;
+    // the strip has come into view: fetch the rest of its photos, so a swipe never meets an empty sticker
+    if (hasIO) {
+      var fetchAll = new IntersectionObserver(function (entries) {
+        if (!entries[0].isIntersecting) return;
+        fetchAll.disconnect();
+        all('.peel-top img', track).forEach(function (im) { im.loading = 'eager'; });
+      });
+      fetchAll.observe(track);
+    }
     function move(dir) {
       var item = track.querySelector('li'), gap = parseFloat(getComputedStyle(track).columnGap) || 20;
       var one = item ? item.getBoundingClientRect().width + gap : 280;

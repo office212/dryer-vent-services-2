@@ -37,10 +37,15 @@
     this.paint();
     el.classList.add('is-live');
 
-    each(el.querySelectorAll('[data-split-grab], [data-split-handle]'), function (g) {
+    var grips = Array.prototype.slice.call(el.querySelectorAll('[data-split-grab], [data-split-handle]'));
+    if (el.hasAttribute('data-split-grab')) grips.push(el);      // the stage: grab it anywhere
+    grips.forEach(function (g) {
       g.addEventListener('pointerdown', function (e) { self.down(e, g); });
     });
-    if (this.knob) this.knob.addEventListener('keydown', function (e) { self.key(e); });
+    if (this.knob) {
+      this.knob.addEventListener('keydown', function (e) { self.key(e); });
+      this.knob.addEventListener('blur', function () { self.knob.classList.remove('by-pointer'); });
+    }
 
     // the line glides to its place the first time the figure is seen
     if (world === 'before' || calm()) { this.seen = true; }
@@ -136,11 +141,13 @@
   Split.prototype.down = function (e, grip) {
     if (e.pointerType === 'mouse' && e.button !== 0) return;
     if (e.target.closest && e.target.closest('a, button')) return;
+    if (this.knob && grip !== this.knob && this.knob.contains(e.target)) return;      // the handle has its own listener
     var self = this, touch = e.pointerType === 'touch';
     var onKnob = grip === this.knob;
     var x0 = e.clientX, y0 = e.clientY, moved = false, active = !touch;
     var offset = onKnob ? this.pct(x0) - this.p : 0;        // grabbing the handle off-centre must not make it jump
     var vx = 0, lx = x0, lt = performance.now();
+    if (this.knob) this.knob.classList.add('by-pointer');       // the focus ring is for the keyboard
     this.seen = true; this.touched = true;
     if (!touch) {
       e.preventDefault();
@@ -183,6 +190,7 @@
   };
 
   Split.prototype.key = function (e) {
+    this.knob.classList.remove('by-pointer');
     var step = e.shiftKey ? 10 : 2, to = null;
     switch (e.key) {
       case 'ArrowLeft': case 'ArrowDown': to = this.target - step; break;
@@ -289,9 +297,9 @@
         var el = en.target;
         wio.unobserve(el);
         el.classList.add('is-in');
-        setTimeout(function () { el.classList.add('is-done'); }, 1150);
+        setTimeout(function () { el.classList.add('is-done'); }, 1300);
       });
-    }, { rootMargin: '0px 0px -7% 0px', threshold: 0.08 });
+    }, { rootMargin: '100000px 0px -7% 0px', threshold: 0 });
     each(wipes, function (el) { wio.observe(el); });
   }
 

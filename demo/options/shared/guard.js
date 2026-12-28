@@ -83,7 +83,7 @@
     try {
       if (window.parent === window) return;
       var root = new URL('../', me).pathname;
-      var rel = location.pathname.indexOf(root) === 0 ? location.pathname.slice(root.length) : '';
+      var rel = window.__demoPage ? window.__demoPage : location.pathname.indexOf(root) === 0 ? location.pathname.slice(root.length) : '';
       window.parent.postMessage({ type: 'demo-page', page: rel, title: doc.title }, '*');
     } catch (e) {}
   }
