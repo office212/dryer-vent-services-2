@@ -66,7 +66,7 @@ and a rotary brush travels with them. Everything on the site is either *the duct
 6. **Frame** (`.frame`): a real photo in a rounded 2px navy outline, object-fit cover. Captions are small tags
    (`.tag`: white pill, 2px outline) pinned to a corner. One treatment for every photo on the site.
 7. **Before/after** (`.ba`): a frame with two photos; the divider handle is the brush (it spins as it is dragged); a range
-   input underneath it for keys; BEFORE / AFTER tags; a job stepper (“Job 3 of 18”, round arrow buttons).
+   input underneath it for keys; BEFORE / AFTER tags; a job stepper (“Job 3 of 18”, round arrow buttons). Crop 4:5 (1:1.12 on phones).
 8. **Speech card** (`.review`): white card, 2px outline, radius 20, a drawn tail at the bottom-left; five drawn stars;
    name in Bricolage 700. Cards are staggered, never a row of three equal boxes.
 9. **Outlet** (`.outlet`): a link that hangs from a duct: stub + round register + label. Areas (manifold), services
@@ -95,9 +95,11 @@ and a rotary brush travels with them. Everything on the site is either *the duct
 - Header 56px: logo, call button (handset in a ring), Book pill, menu button (a louvred vent cover; the louvres open).
   The menu is a full-screen cream sheet: a vertical duct with eight outlets (the navigation), then Book and Call.
 - Story: h1 first, then the stage as a full-bleed strip (40svh, max 340px) that pins under the header while the text
-  chapters scroll beneath it. The gauge sits in the strip's bottom-right corner. Horizontal drags on the strip scrub too.
-- Services: a vertical branch duct at the left, six outlets; each porthole shows the real photo with the drawn spot as a
-  badge (no hover on phones). Areas: the two branches stack, outlets are 48px rows. Before/after is full width.
+  chapters scroll beneath it. The gauge sits in the strip's bottom-right corner. The brush can be dragged by thumb.
+- Services (phone and tablet): the branch duct runs sideways; six portholes hang from it and the row is swiped. Each
+  porthole shows the real photo with the drawn spot as a badge (no hover on phones). Reviews are a swipe row too.
+  Areas: the two state branches stand side by side, outlets are 48px rows. Before/after is full width.
+- The homepage stays at or under nine 844px screens: section padding is 44px, the footer is compact.
 - Every target ≥ 44px. Body 16px. Nothing depends on hover.
 
 ## Signature: the scroll story (`.runstory`, script.js `story()`)
@@ -108,9 +110,13 @@ and a rotary brush travels with them. Everything on the site is either *the duct
 - The world is one inline SVG, 2200×640 units, scaled to the stage height. The camera is a CSS `translate3d` of that
   SVG (compositor only). Geometry is generated in theme.py (`scene()`): centreline → walls, bore, offsets.
 - Timeline `p` 0→4 from scroll: 0 hero · 1 Assessment & Testing · 2 Deep Brushing & Vacuuming · 3 Final Verification · 4 done.
-  0–1 the dryer struggles (heat, lint, slow drum). 1–2 the gauge arrives, needle settles on RESTRICTED, three clogs
+  0–1 the dryer struggles (heat, lint, slow drum). 1–2 the needle swings and settles on RESTRICTED, three clogs
   are ringed. 2–3 the brush enters at the dryer, spins, travels riser → elbow → run; lint is pulled back and fades, the
   bore turns white behind it, the camera follows. 3–4 the brush withdraws, the flap swings open, the bore fills with sky,
   air dashes run and leave the hood, the needle sweeps to CLEAR.
-- Ways in: scroll (wheel, touch, keys); drag the brush (pointer; maps movement along the duct to scroll); the brush is a
-  `role="slider"` (arrow keys, Home/End); step buttons 1·2·3 jump to a chapter.
+- The brush waits, ringed with orange dashes, at the dryer from the first screen, and the gauge already reads RESTRICTED.
+- Scroll anchors: chapter n starts when its numeral enters the lower third of the reading zone; `measure()` recomputes them.
+- Ways in: scroll (wheel, touch, keys); drag the brush: it chases the pointer along the duct and the camera follows, so
+  holding the pointer ahead keeps it running, and reaching the hood plays the finale; the page scrolls along with it.
+  A tap on the brush runs it to the next moment. The brush is a `role="slider"` (arrows, PageUp/PageDown, Home/End).
+  Step buttons 1·2·3 (desktop). A wheel or touch always cancels an automatic glide.

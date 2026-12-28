@@ -83,9 +83,8 @@ SPOTS = {
     'gauge': ('<path class="w" d="M10 66a38 38 0 0 1 76 0v5a4 4 0 0 1-4 4H14a4 4 0 0 1-4-4Z"/>'
               '<path class="band li-s" d="M22 66a26 26 0 0 1 22-25.7"/><path class="band sk-s" d="M52 40.3A26 26 0 0 1 74 66"/>'
               '<path d="M48 66 66 44"/><circle class="or" cx="66" cy="44" r="4"/><circle class="nv ns" cx="48" cy="66" r="4.5"/>'),
-    'nest': ('<circle class="w" cx="48" cy="48" r="36"/><circle class="c2" cx="48" cy="48" r="26"/>'
-             '<path class="or" d="M24 52q24 30 48 0q-24 9-48 0Z"/>'
-             '<path d="M21 50q27 12 54 0M28 60l14-12M68 60 56 47M40 66l5-16M57 66l-4-15M18 46l13 7M78 45l-12 8M34 42l9 9M63 41l-8 10"/>'),
+    'nest': ('<circle class="w" cx="48" cy="49" r="37"/><circle class="li" cx="48" cy="49" r="27"/>'
+             '<path d="M29 56L76 57M29 46L60 65M35 35L63 61M32 32L41 71M59 30L51 79M70 43L49 72M55 29L27 48M68 36L25 44M64 67L16 49M55 71L27 39M64 65L54 27M46 69L53 29M53 70L71 31M37 69L71 49M25 44L66 34M29 41L69 46M27 42L71 70"/><path class="tool" d="M30 58 63 37M37 34 60 64"/>'),
     'cage': ('<rect class="w" x="11" y="21" width="74" height="54" rx="9"/><rect class="c2" x="22" y="29" width="52" height="42" rx="12"/>'
              '<path d="M32 30v40M40 29v42M48 29v42M56 29v42M64 30v40M22 42h52"/>'
              '<circle class="nv ns" cx="16.5" cy="27" r="1.6"/><circle class="nv ns" cx="79.5" cy="27" r="1.6"/><circle class="nv ns" cx="16.5" cy="69" r="1.6"/><circle class="nv ns" cx="79.5" cy="69" r="1.6"/>'),
@@ -145,7 +144,7 @@ def _centre():
     pts = []
     for i in range(37):                                  # flexible transition, sagging in an S
         t = i / 36
-        pts.append((250 + 11 * (math.sin(2 * math.pi * t) - .5 * math.sin(4 * math.pi * t)), 334 - 112 * t))
+        pts.append((250 + 10 * math.sin(2 * math.pi * t) * math.sin(math.pi * t), 334 - 112 * t))
     flex = len(pts)
     for y in (209, 196, 183, 170):                       # rigid riser
         pts.append((250.0, float(y)))
@@ -183,10 +182,10 @@ def scene():
     centre = _d(pts)
     o = []
     # outside: sky, clouds, ground
-    o.append('<rect class="sk ns" x="%d" y="-10" width="700" height="%d"/>' % (XW2, FLOOR + 10))
+    o.append('<rect class="sk ns" x="%d" y="-10" width="1600" height="%d"/>' % (XW2, FLOOR + 10))
     o.append('<g class="w ns"><circle cx="1768" cy="214" r="24"/><circle cx="1800" cy="198" r="32"/><circle cx="1838" cy="212" r="26"/><rect x="1756" y="212" width="96" height="26" rx="13"/>'
              '<circle cx="1990" cy="372" r="17"/><circle cx="2014" cy="362" r="23"/><circle cx="2042" cy="372" r="18"/><rect x="1980" y="372" width="72" height="18" rx="9"/></g>')
-    o.append('<rect class="c2 ns" x="%d" y="%d" width="700" height="60"/><path d="M%d %dh700M1610 592l-5-12M1610 592l4-15M1610 592l11-9M1846 592l-6-11M1846 592l3-14M1846 592l10-8M2070 592l-5-12M2070 592l5-14"/>' % (XW2, FLOOR, XW2, FLOOR))
+    o.append('<rect class="c2 ns" x="%d" y="%d" width="1600" height="60"/><path d="M%d %dh1600M1610 592l-5-12M1610 592l4-15M1610 592l11-9M1846 592l-6-11M1846 592l3-14M1846 592l10-8M2070 592l-5-12M2070 592l5-14"/>' % (XW2, FLOOR, XW2, FLOOR))
     # the room: ceiling, floor slab, the cut exterior wall
     o.append('<rect class="c2 ns" x="-20" y="-10" width="%d" height="%d"/><path d="M-20 %dH%d"/>' % (XW + 20, CEIL + 10, CEIL, XW))
     o.append('<rect class="c2 ns" x="-20" y="%d" width="%d" height="60"/><path d="M-20 %dH%d"/>' % (FLOOR, XW + 20, FLOOR, XW))
@@ -195,7 +194,7 @@ def scene():
     o.append('<g class="prop"><rect class="w" x="430" y="150" width="200" height="206" rx="6"/><rect class="sk" x="443" y="163" width="174" height="180"/>'
              '<g class="w ns"><circle cx="492" cy="226" r="13"/><circle cx="510" cy="217" r="18"/><circle cx="532" cy="226" r="14"/><rect x="484" y="226" width="58" height="14" rx="7"/></g>'
              '<path d="M530 163v180M443 252h174"/><rect class="w" x="420" y="356" width="220" height="12" rx="4"/></g>')
-    o.append('<g class="prop"><rect class="sk" x="368" y="490" width="62" height="22" rx="8"/><rect class="c2" x="392" y="474" width="50" height="20" rx="8"/>'
+    o.append('<g class="prop" transform="translate(398 0)"><rect class="sk" x="368" y="490" width="62" height="22" rx="8"/><rect class="c2" x="392" y="474" width="50" height="20" rx="8"/>'
              '<path class="w" d="M353 520h100l-11 68a5 5 0 0 1-5 4h-68a5 5 0 0 1-5-4Z"/><rect class="w" x="346" y="508" width="114" height="15" rx="7.5"/>'
              '<path d="M378 538v36M395 538v36M412 538v36M429 538v36"/></g>')
     o.append('<g class="prop"><path class="c2" d="M792 296v26l24-26ZM968 296v26l-24-26Z"/><rect class="w" x="770" y="286" width="220" height="11" rx="4"/>'
@@ -268,7 +267,7 @@ def gauge():
     inner += '<path d="M88 44v10M51.2 59.2l7 7M124.8 59.2l-7 7"/>'
     inner += ('<text class="gauge-word"><textPath href="#gauge-l" startOffset="50%" text-anchor="middle">RESTRICTED</textPath></text>'
               '<text class="gauge-word"><textPath href="#gauge-r" startOffset="50%" text-anchor="middle">CLEAR</textPath></text>')
-    inner += '<g class="gauge-needle" transform="rotate(-45 88 96)"><path class="thick" d="M88 96V43"/><circle class="or" cx="88" cy="41" r="5"/></g><circle class="nv" cx="88" cy="96" r="6.5"/>'
+    inner += '<g class="gauge-needle" transform="rotate(-45 88 96)"><path class="thick" d="M88 96V54"/><circle class="or" cx="88" cy="51" r="5"/></g><circle class="nv" cx="88" cy="96" r="6.5"/>'
     return ('<div class="gauge" data-gauge role="img" aria-label="Airflow gauge: restricted">'
             '<span class="gauge-tag" data-gauge-tag>Before</span>'
             '<svg class="ill" viewBox="0 0 176 124" focusable="false" aria-hidden="true">%s</svg>'
@@ -299,7 +298,7 @@ def layout(ctx, meta, body, current=''):
     {book_link(ctx, 'Book', 'button small hdr-book')}
     <button class="menu-button" type="button" aria-expanded="false" aria-controls="site-nav"><span class="louvre" aria-hidden="true"><i></i><i></i><i></i></span><span class="menu-word">Menu</span></button>
   </div>
-  <div class="run" aria-hidden="true"><span class="run-clean"></span><span class="run-travel"><span class="run-brush">{BRUSH_ICON}</span></span></div>
+  <div class="run" aria-hidden="true"><span class="run-bore"><span class="run-clean"></span></span><span class="run-travel"><span class="run-brush">{BRUSH_ICON}</span></span></div>
 </header>
 <main id="main">
 {body}
@@ -377,8 +376,8 @@ def cta(ctx, h2, p='', btn='Book Now', first=None, demo_book=False, sid=''):
     """The closing band: outside, the flap is open and the air runs. On the booking page the button is the demo-safe one."""
     b = ('<button class="button" type="button" data-demo-book><span>%s</span>%s</button>' % (esc(btn), ARROW)) if demo_book else book_link(ctx, btn)
     hood = ill('0 0 220 200', (
-        '<g class="cta-air"><path d="M96 78C150 74 176 92 230 86"/><path d="M98 96C150 100 180 122 232 118"/><path d="M96 114C140 126 170 152 228 152"/></g>'
-        '<rect class="c2" x="-6" y="-10" width="46" height="220"/><rect class="w" x="40" y="26" width="10" height="126" rx="2"/>'
+        '<g class="cta-air"><path d="M94 80C130 76 160 92 206 88"/><path d="M96 97C132 101 160 119 210 118"/><path d="M92 114C126 126 156 146 204 148"/></g>'
+        '<rect class="c2" x="-206" y="-400" width="246" height="1200"/><rect class="w" x="40" y="26" width="10" height="126" rx="2"/>'
         '<rect class="w" x="50" y="62" width="20" height="56"/><g transform="rotate(-58 70 62)"><rect class="w" x="66.5" y="62" width="7" height="58" rx="3.5"/></g>'
         '<path class="w" d="M50 28 178 76v26h-10V84L50 44Z"/><circle class="nv" cx="70" cy="62" r="3.5"/>'), 'cta-hood')
     return f'''<section class="cta"{' id="%s"' % sid if sid else ''}>
@@ -498,7 +497,7 @@ def page_home(ctx, d):
     <button class="grip" type="button" role="slider" tabindex="-1" aria-label="Brush position along the duct" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-valuetext="At the dryer" data-grip><span></span></button>
     <div class="stage-ui">
       <div class="stepper" role="group" aria-label="Steps of the cleaning">{stepper}</div>
-      <p class="stage-hint" data-hint>Scroll, or drag the brush</p>
+      <p class="stage-hint" data-hint>Drag the brush</p>
     </div>
   </div>
   <div class="chapters" id="process">
