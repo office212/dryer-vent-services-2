@@ -63,13 +63,12 @@ Numbers use `font-variant-numeric: tabular-nums lining-nums` wherever they sit i
    outline. On teal sections the ghost is warm white. `.more`: text link with a thread underline that draws on hover.
    `.phone-link`: Fraunces number with a small round phone glyph.
 2. **Care label** `.care-label`: paper face, 3px corners, a folded top edge with a stitch line (`.care-label::before`), a drawn
-   symbol, Fraunces title, text, a caps line at the bottom. Used for the six services, and as the information panel on inner pages
+   symbol, Fraunces title, text, a caps line at the bottom. Used for the six services (`.big`: half photo), and as the information panel on inner pages
    (`.care-label.panel`: details, zones, aside box, embed note). Hover: it swings 1.2deg from its seam.
 3. **Care symbols** `SYM[...]` in theme.py: 48px grid, 2px stroke, round joins, built from the laundry grammar (square, circle in a
    square, bars, dots, cross-out). One per service; `check`, `plus`, `phone`, `star`, `stitch-x` in the same hand.
 4. **Swatch** `.swatch`: a fabric sample. Pinked (zigzag) edges cut with a CSS mask, tones `.t-linen .t-mint .t-paper .t-teal`,
-   weave texture, a rotation of under 1.2deg. Used for reviews; `.card` (services, areas, articles lists) is its straight cousin:
-   photo, Fraunces title, one line of text.
+   weave texture, a rotation of under 1.2deg. Used for reviews.
 5. **Stitched label** `.stitched`: a woven name tape: paper ground, an inner dashed stitch in teal thread that turns orange on
    hover. Used for the twelve areas, for Before/After tags, crumbs and small chips.
 6. **Thread** `.thread`: a thin teal line (SVG, non-scaling 1.5px stroke). In the process it starts as a tangle and ends straight,
@@ -92,6 +91,32 @@ Numbers use `font-variant-numeric: tabular-nums lining-nums` wherever they sit i
 16. **Page header** `.page-header` for inner pages: crumbs as small stitched text, h1, lead, actions, optional framed photo, and a
     light dusting of lint (`data-lint="dust"`) that drifts off as the page loads.
 17. **Form** `.form`: paper fields with a linen edge, 52px tall, mint focus ring with a teal stitch; checkboxes are round.
+
+18. **Washing line** `.washing` (homepage services, `washing_line`): two lines, `[big, small, small]` and `[small, small, big]`. The thread is a
+    polyline that bends where labels hang (`LINES` in theme.py, 1000 = width of the wrap); every label hangs by two loops `.cl-tabs`
+    and leans with its stretch (`--hang`, `--lean`). Under 1040px the line goes: big labels take the full width, small ones pair up; on
+    phones they become compact rows with a porthole and a small symbol badge.
+19. **Sheet** `.care-label.sheet` with `.reasons`: one label, four panels divided by stitches. The live "Name: sentence" becomes h3 and text.
+20. **Proof band** `proof(ctx, d, pairs, tone)`: before/after for any page. Service pages show only the jobs that match (`SERVICE_PAIRS`).
+
+## Inner pages (each has one idea)
+
+| page | idea |
+|---|---|
+| Services | one long woven label `.longlabel` with six panels; the sticky photo follows the panel being read; symbols in the header jump to panels |
+| Service | photo with a round symbol seal, four-panel sheet of reasons, thread process, matching before/after, symbol list of the others |
+| Areas | two sewn panels with six tapes each (porthole, name, line) |
+| Area | place names as a sewn sheet, one panel per zone; reasons beside a folded map sheet (`MAP_ART`, shows no streets); other areas |
+| Articles | lead + three beside it, then rows, trios and wide linen cards (`ART_KIND`); "Find an article" filters titles and descriptions |
+| Article | one 40rem column at 19px/1.7 (18px on phones), contents left, booking label right (both sticky), reading thread under the header |
+| About | oversized title, van across the page with a label, first paragraph as a statement beside the figures |
+| FAQ | title stays beside the eleven questions |
+| Gallery | four blocks of eleven (two large, one tall, eight small; every second block mirrored), before/after between them; lightbox with arrows, swipe, Escape |
+| Reviews | giant 5.0, ribbon of figures, wall of ten swatches in balanced columns (`review_wall`) |
+| Booking | hanging label with the button, stays in view beside the three steps; reviews are a swipe rail on phones |
+| Contact | ways to reach on the left, form as a label; services as symbol tiles; messages appear next to the field |
+| Thank you | mint seal with a tick that draws once; tips as swatches |
+| 404 | the number is buried in lint: the homepage game again |
 
 ## Motion
 

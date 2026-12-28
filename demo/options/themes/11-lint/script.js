@@ -470,16 +470,101 @@
     moments.forEach(function (el) { mo.observe(el); });
   } else moments.forEach(function (el) { el.classList.add('in'); });
 
-  /* ------------------------------------------------------------ 6 gallery: open a photo large */
-  var box = doc.querySelector('dialog.lightbox');
-  if (box && box.showModal) [].forEach.call(doc.querySelectorAll('.gallery .shot'), function (b) {
-    b.addEventListener('click', function () {
-      var im = b.querySelector('img');
-      box.querySelector('img').src = im.currentSrc || im.src;
-      box.querySelector('img').alt = im.alt;
-      box.querySelector('p').textContent = im.alt;
-      box.showModal();
+  /* ------------------------------------------------------------ 6 gallery: open a photo large, step with the arrows or a swipe */
+  var box = doc.querySelector('dialog.lightbox'), shots = [].slice.call(doc.querySelectorAll('.gallery .shot'));
+  if (box && box.showModal && shots.length) (function () {
+    var img = box.querySelector('img'), count = box.querySelector('.lb-count'), cap = box.querySelector('.lb-cap'), at = 0, sx = null;
+    function show(n) {
+      at = (n + shots.length) % shots.length;
+      var im = shots[at].querySelector('img');
+      img.src = im.src; img.alt = im.alt; img.width = im.getAttribute('width'); img.height = im.getAttribute('height');
+      count.textContent = 'Photo ' + (at + 1) + ' of ' + shots.length; cap.textContent = im.alt;
+      [at + 1, at - 1].forEach(function (k) { new Image().src = shots[(k + shots.length) % shots.length].querySelector('img').src; });
+    }
+    shots.forEach(function (b, i) { b.addEventListener('click', function () { show(i); box.showModal(); root.style.overflow = 'hidden'; }); });
+    box.querySelector('.lb-prev').addEventListener('click', function () { show(at - 1); });
+    box.querySelector('.lb-next').addEventListener('click', function () { show(at + 1); });
+    box.querySelector('.lb-close').addEventListener('click', function () { box.close(); });
+    box.addEventListener('keydown', function (e) { if (e.key === 'ArrowLeft') show(at - 1); else if (e.key === 'ArrowRight') show(at + 1); });
+    box.addEventListener('click', function (e) { if (e.target === box) { var r = box.getBoundingClientRect(); if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) box.close(); } });
+    box.addEventListener('touchstart', function (e) { sx = e.touches.length === 1 ? e.touches[0].clientX : null; }, { passive: true });
+    box.addEventListener('touchend', function (e) { if (sx === null) return; var dx = e.changedTouches[0].clientX - sx; sx = null; if (Math.abs(dx) > 44) show(at + (dx < 0 ? 1 : -1)); }, { passive: true });
+    box.addEventListener('close', function () { root.style.overflow = ''; shots[at].focus({ preventScroll: false }); });
+  })();
+
+  /* ------------------------------------------------------------ 7 services index: the photo follows the panel being read */
+  var panels = [].slice.call(doc.querySelectorAll('.ll-panel')), stack = doc.querySelectorAll('.rack-photo img');
+  if (panels.length && stack.length) (function () {
+    var cur = 0, held = false, tick = false;
+    function set(n) { if (n === cur) return; stack[cur].classList.remove('on'); stack[n].classList.add('on'); cur = n; }
+    function read() {
+      tick = false; if (held) return;
+      var mid = win.innerHeight * .5, n = 0;
+      panels.forEach(function (p, i) { if (p.getBoundingClientRect().top < mid) n = i; });
+      set(n);
+    }
+    win.addEventListener('scroll', function () { held = false; if (!tick) { tick = true; win.requestAnimationFrame(read); } }, { passive: true });
+    panels.forEach(function (p, i) {
+      p.addEventListener('pointermove', function (e) { if (e.pointerType !== 'touch') { held = true; set(i); } });
+      p.addEventListener('focusin', function () { held = true; set(i); });
     });
-  });
-  if (box) box.addEventListener('click', function (e) { if (e.target === box) box.close(); });
+    read();
+  })();
+
+  /* ------------------------------------------------------------ 8 articles: find one by a word in its title or description */
+  var find = doc.getElementById('find');
+  if (find) (function () {
+    var index = doc.getElementById('art-index'), arts = [].slice.call(index.querySelectorAll('.art')), note = doc.querySelector('.find-note');
+    var words = arts.map(function (a) { return a.textContent.toLowerCase(); });
+    find.addEventListener('input', function () {
+      var q = find.value.trim().toLowerCase().split(/\s+/).filter(Boolean), n = 0;
+      arts.forEach(function (a, i) { var ok = q.every(function (w) { return words[i].indexOf(w) >= 0; }); a.hidden = !ok; if (ok) n++; });
+      index.classList.toggle('finding', q.length > 0);
+      note.textContent = !q.length ? '' : n ? n + (n === 1 ? ' article' : ' articles') : 'Nothing found. Try another word.';
+    });
+  })();
+
+  /* ------------------------------------------------------------ 9 article: the thread under the header grows as you read */
+  var prose = doc.querySelector('.article-layout .prose'), bar = doc.querySelector('.read-thread');
+  if (prose && bar) (function () {
+    var links = [].slice.call(doc.querySelectorAll('.toc a')), heads = links.map(function (a) { return doc.getElementById(a.getAttribute('href').slice(1)); }), tick = false;
+    function read() {
+      tick = false;
+      var r = prose.getBoundingClientRect(), span = Math.max(1, r.height - win.innerHeight * .5), on = 0;
+      bar.style.setProperty('--read', Math.max(0, Math.min(1, (win.innerHeight * .4 - r.top) / span)).toFixed(4));
+      heads.forEach(function (h, i) { if (h && h.getBoundingClientRect().top < win.innerHeight * .35) on = i; });
+      links.forEach(function (a, i) { if (i === on) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current'); });
+    }
+    win.addEventListener('scroll', function () { if (!tick) { tick = true; win.requestAnimationFrame(read); } }, { passive: true });
+    win.addEventListener('resize', read, { passive: true }); read();
+  })();
+
+  /* ------------------------------------------------------------ 10 contact form: say what is missing, next to the field */
+  var form = doc.getElementById('contact-form');
+  if (form) (function () {
+    var send = form.querySelector('[type="submit"]'), set = form.querySelector('fieldset'), tried = false;
+    function mark(el, holder, msg) {
+      var id = 'err-' + (el.id || 'service'), p = doc.getElementById(id);
+      if (!msg) { if (p) p.parentNode.removeChild(p); if (el === set) set.removeAttribute('data-invalid'); else { el.removeAttribute('aria-invalid'); el.removeAttribute('aria-describedby'); } return true; }
+      if (!p) { p = doc.createElement('p'); p.className = 'err'; p.id = id; holder.appendChild(p); }
+      p.textContent = msg;
+      if (el === set) { set.setAttribute('data-invalid', ''); set.setAttribute('aria-describedby', id); } else { el.setAttribute('aria-invalid', 'true'); el.setAttribute('aria-describedby', id); }
+      return false;
+    }
+    function check() {
+      var first = null;
+      [].forEach.call(form.querySelectorAll('input[required]'), function (el) {
+        var v = el.value.trim(), msg = '';
+        if (!v) msg = 'Please fill this in.';
+        else if (el.type === 'email' && !el.validity.valid) msg = 'Please check this email address.';
+        else if (el.id === 'phone2' && v.replace(/\D/g, '') !== form.elements.phone.value.replace(/\D/g, '')) msg = 'The two phone numbers are not the same.';
+        if (!mark(el, el.parentNode, msg) && !first) first = el;
+      });
+      var none = !form.querySelector('[name="service"]:checked');
+      if (!mark(set, set, none ? 'Please choose at least one.' : '') && !first) first = set.querySelector('input');
+      return first;
+    }
+    send.addEventListener('click', function (e) { tried = true; var f = check(); if (f) { e.preventDefault(); f.focus(); } });
+    form.addEventListener('input', function () { if (tried) check(); });
+  })();
 })();
