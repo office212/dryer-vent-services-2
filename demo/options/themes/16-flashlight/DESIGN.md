@@ -50,16 +50,16 @@ Three Red Hat families, one variable file each.
 
 ## 3. Grid and rhythm
 
-- `.wrap`: 1240px + gutter `--gut: clamp(20px, 5vw, 72px)`.
+- No wrap element: every room pads itself with `--side` (1240px measure, gutter `--gut: clamp(20px, 5vw, 72px)`), so children sit straight on the grid.
 - 12 columns, 24px gap from 900px. Rooms are asymmetric: 4/8, 5/7 or 7/5; no two neighbouring rooms share a composition.
-- 8px unit. Room padding `--room: clamp(72px, 9.5vw, 148px)`. Stacks: 8 / 16 / 24 / 40 / 64.
+- 8px unit. Room padding `--room: clamp(40px, 8.4vw, 132px)`. Stacks: 8 / 16 / 24 / 40 / 64.
 - Two shapes only: **3px corners** for surfaces (panels, photos, sheets: crisp, like sheet metal) and **full round** for controls and lamps (buttons, switch, dots, the beam). No soft grey drop shadows: on dark, depth is a lit top edge; on paper, a navy hairline.
 
 ## 4. Light (the vocabulary)
 
 1. **Beam**: the hero flashlight (section 8).
 2. **Pool** `.pool`: a wide soft radial of `--beam` (7 to 10%) behind the head of a dark room. It fades in once when the room arrives. Text never depends on it.
-3. **Shade** `.shade`: every photo in a dark place sits under `--deep` at about 45%. It lifts on hover and focus; without hover (touch) it lifts when the photo is in view. Photos in lit rooms are simply lit. That is the one photo treatment.
+3. **Shade** `.shade`: every photo in a dark place sits under `--deep` at 20% (55% on touch until it arrives). It lifts on hover and focus; without hover (touch) it lifts when the photo is in view. Photos in lit rooms are simply lit. That is the one photo treatment.
 4. **Spot**: inside every `.panel`, a 340px radial of `--beam` follows the pointer (`--mx`, `--my`, moved by transform). Hover devices only.
 5. **Beacon** `.dot`: 8px orange core with a 4px ring at 22%. Index dot of a panel, marker of an area, current page in the menu. `.dot--off` is the hollow, unlit version ("Found").
 6. **Sill**: where a lit room meets a dark one, a 1px line of `--beam` and a soft glow leak onto the dark side, like light under a door.
@@ -71,7 +71,7 @@ Three Red Hat families, one variable file each.
 2. **Phone menu**: below 1120px the navigation becomes a full-screen *lit* sheet (paper, navy Display 800 links at 1.7rem, hairlines, beacon on the current page) with Book Online, the phone number and WhatsApp at the bottom. It fades on like a light; the bar stays above it and Menu becomes Close.
 3. **Buttons** `.button`: orange pill, 54px (44px `.small`), night text in Display 700, a drawn arrow, warm glow underneath. `.button--ghost`: 1.5px outline in the text colour. `.phone-link`: the number in mono with a drawn handset.
 4. **Tag** `.tag`: a mono label with a dot. Only on objects: photos (Found / Fixed), counters (Job 3 of 18), the checklist header and status.
-5. **Room** `.room` + `.room--dark` | `.room--lit` | `.room--lit2`: a full-width band with a `.wrap`. `.room-head` holds the h2 and lead. Dark and lit rooms alternate; never more than two of a kind in a row.
+5. **Room** `.room` + `.room--dark` | `.room--lit` | `.room--lit2`: a full-width band. `.room-head` holds the h2 and lead. Dark and lit rooms alternate; never more than two of a kind in a row.
 6. **Panel** `.panel`: the card. Navy, 3px corners, lit edge, pointer spot. As an *inspection point* (`.point`): photo left under shade, beacon, title, text, round arrow. Stacked variant `.card` for areas and articles.
 7. **Pair** `.ba`: Found / Fixed, two 2:3 prints side by side; Found under shade and set lower, Fixed lit with a pool behind. Stepper: "Job 1 of 18" in mono with two round buttons. Changing job dips the light and brings it back.
 8. **Checklist** `.sheet` + `.steps`: a navy sheet. Header in mono with a status word (Restricted → Clear). Each item: box, title, text, "1 of 3". Boxes tick in orange as the visitor scrolls; when all three are ticked the status turns Clear.
@@ -102,15 +102,15 @@ Three Red Hat families, one variable file each.
 
 ## 8. The signature: the visitor holds the flashlight
 
-Markup (homepage hero): `.scene > input.lights-input[role=switch] + .stage + .scene-bar`.
-Inside `.stage`: the *before* photo, `.stage-dark` (deep at 90%), `.beam-halo`, `.beam` (a round, soft-edged window holding a second, fully bright copy of the same photo), the *after* photo, `.stage-fade` (melts the scene into the page), `.prompt`.
+Markup (homepage hero): `.scene > input.lights[role=switch] + .stage + .halo + .prompt + .scene-bar`.
+Inside `.stage`: the *before* photo, `.st-shade` (deep at 86%), `.beam` (a round, soft-edged window holding a second, fully bright copy of the same photo), the *after* photo, `.st-fade` (melts the scene into the page).
 
 - The beam is positioned by two CSS variables on the stage, `--bx` and `--by` (px). The window moves by `translate3d(var(--bx), var(--by))` and its photo moves by the opposite amount, so the bright copy stays registered with the dark one. Only transforms change: no repaint per frame.
-- **Mouse**: the beam follows the pointer anywhere in the hero with a little weight (exponential easing, about 90ms). Over the stage the cursor is a small drawn lens. A faint glow follows over the text column too.
+- **Mouse**: the beam follows the pointer anywhere in the hero with a little weight (exponential easing, about 90ms). Over the stage the system cursor is hidden: the beam is the cursor. Its warm spill (`.halo`) reaches softly beyond the photo.
 - **Touch**: the beam goes to the finger and follows it; `touch-action: pan-y` keeps vertical scrolling.
 - **Keyboard**: the stage is focusable; arrow keys move the light, Home centres it.
-- **Idle**: after 3.5s without input the beam drifts in a slow figure of eight (16s) around the mouth of the duct. A small "Move the light" travels under it until the visitor first moves it.
-- **Lights on**: the switch (a real checkbox, `role="switch"`) fades in the matching *after* photo, fully lit, with one soft flicker; the tag changes from Found to Fixed and the caption to the after text. Off returns to the dark.
+- **Idle**: after 3.5s without input the beam drifts in a slow figure of eight (16s) around the mouth of the duct. A small "Move the light" tag rides on its upper edge until the visitor first moves it.
+- **Lights on**: the switch (a real checkbox, `role="switch"`) fades in the matching *after* photo, fully lit, with one soft flicker; the tag changes from Found to Fixed. Off returns to the dark.
 - The loop runs only while the hero is on screen, the tab is visible and the lights are off.
 - Reduce motion: the beam rests on the mouth of the duct and moves only with the pointer, finger or keys, without easing; no flicker.
 
@@ -121,4 +121,5 @@ The light then continues down the page: pools on arrival, shades that lift, pane
 `layout` · `page_header(ctx, trail, h1, sub, photo, actions, btn, extra)` (dark, with the title beam) · `room(body, tone, cls, sid, pool)` and
 `section(title, body, sid, lead, cls, tone)` · `room_head(title, lead, extra)` · `card_grid` · `point_grid` (services) · `before_after` ·
 `step_list` (checklist sheet) · `check_list` · `stat_list` · `review_list` · `area_groups` · `faq_list` · `cta` · `book_link`, `call_link`, `more_link`, `stars()`, `tag()`.
-Tones: `'dark'`, `'lit'`, `'lit2'`. Alternate them.
+Tones: `'dark'`, `'lit'`, `'lit2'`. A section without a tone gets one from `layout()` (lit, dark, lit2, dark ...).
+`flashlight` builds the hero scene. The homepage must stay at 9 phone screens (390 x 844) or fewer.
