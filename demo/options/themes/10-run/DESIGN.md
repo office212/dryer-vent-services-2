@@ -76,15 +76,22 @@ and a rotary brush travels with them. Everything on the site is either *the duct
 12. **Fact** (`.stats`): Bricolage numeral + label, separated by couplings. **Checklist** (`.checks`): ring-and-tick
     marker drawn in orange. **Page header** (`.page-header`): crumbs, spot, h1, lead, actions, optional frame.
     **Closing band** (`.cta`): sky ground, the hood with the open flap, air lines. **Footer**: navy, logo on a cream plate.
-    **Form field** (`.field`): white, 2px outline, radius 12, label above. **Embed note** (`.embed-note`): dashed duct box.
+    **Form field** (`.field`): white, 2px outline, radius 12, label above. **Embed note** (`.embed-note`): sits on `map.svg`, a drawn street plan.
+13. **Markers**: crumbs, small labels and captions start with a closed piece of pipe; lists of places are separated by
+    orange rings. Never two bare lines (they read as an equals sign).
+14. **Stations** (`.stations`): short reasons on a dusty riser, one orange outlet each. **Step run** (`.steprun`):
+    numbered steps on one duct; the brush cleans it with scroll. **Rail** (`.rail`): an article's contents on the same riser.
+15. **Branch row** (`.branchrow`): the other services as portholes hanging from a branch.
+16. **Gallery** (`.gallery`, `.filters`, `.lightbox`): one large and several small frames, photo groups set in `SHOTS`
+    (theme.py), a native dialog with arrows, swipe, Escape and a counter.
 
 ## Motion
 
 - Scroll-linked and precise. The story is scrubbed by scroll position (eased toward the target, about .25s lag);
   the header brush follows page progress. Nothing else moves because the page scrolled: no fade-up reveals.
 - Answers to actions: 160ms (hover, focus, press) and 240ms (open, close, swap) with `cubic-bezier(.2,.7,.2,1)`.
-- Only three things move on their own, slowly, and only while on screen: the heat waves and drum above the struggling
-  dryer, and the air lines once the vent is clear (story finale, closing band). All pause off screen and when the tab hides.
+- Only these move on their own, slowly, and only while on screen: the heat waves and drum above the struggling dryer,
+  the air lines once the vent is clear (story finale, closing band), and the brush in the wrong-turn drawing (404). All pause off screen and when the tab hides.
 - Reduce motion: no loops, no scrubbing, no smooth scrolling. The stage shows one still per chapter (it switches when a
   chapter becomes current). Before/after, menu and questions still work, without transitions.
 - No JavaScript: the stage shows the struggling dryer, chapters are plain text at natural height, the navigation is a
@@ -95,7 +102,8 @@ and a rotary brush travels with them. Everything on the site is either *the duct
 - Header 56px: logo, call button (handset in a ring), Book pill, menu button (a louvred vent cover; the louvres open).
   The menu is a full-screen cream sheet: a vertical duct with eight outlets (the navigation), then Book and Call.
 - Story: h1 first, then the stage as a full-bleed strip (40svh, max 340px) that pins under the header while the text
-  chapters scroll beneath it. The gauge sits in the strip's bottom-right corner. The brush can be dragged by thumb.
+  chapters scroll beneath it. The gauge (152px) sits in the strip's bottom-right corner; the drawn window
+  is scaled to .7 on phones so the two never overlap. The brush can be dragged by thumb.
 - Services (phone and tablet): the branch duct runs sideways; six portholes hang from it and the row is swiped. Each
   porthole shows the real photo with the drawn spot as a badge (no hover on phones). Reviews are a swipe row too.
   Areas: the two state branches stand side by side, outlets are 48px rows. Before/after is full width.
@@ -105,7 +113,8 @@ and a rotary brush travels with them. Everything on the site is either *the duct
 ## Signature: the scroll story (`.runstory`, script.js `story()`)
 
 - Markup: `.hero-copy` (h1 + `.hero-rest`), `.stage`, `.chapters` (intro + three `.chapter` steps taken from
-  `d['services'][0]['process']`). Desktop: two-column grid, stage `position: sticky` in the right column (no JS pinning,
+  `d['services'][0]['process']`). Desktop: the step list is one sticky panel beside the drawing (`.chapters` has
+  `min-height: 330vh`, which is the length of the story; `measure()` places the anchors along it). Two-column grid, stage `position: sticky` in the right column (no JS pinning,
   so the scroll is never trapped). Phone: flex column, order h1 → stage (sticky) → rest → chapters.
 - The world is one inline SVG, 2200×640 units, scaled to the stage height. The camera is a CSS `translate3d` of that
   SVG (compositor only). Geometry is generated in theme.py (`scene()`): centreline → walls, bore, offsets.
@@ -120,3 +129,25 @@ and a rotary brush travels with them. Everything on the site is either *the duct
   holding the pointer ahead keeps it running, and reaching the hood plays the finale; the page scrolls along with it.
   A tap on the brush runs it to the next moment. The brush is a `role="slider"` (arrows, PageUp/PageDown, Home/End).
   Step buttons 1·2·3 (desktop). A wheel or touch always cancels an automatic glide.
+
+## Inner pages: one duct idea each
+
+| page | how the duct shapes it |
+|---|---|
+| Services | one serpentine duct; each bend holds a service, its porthole sits on the bend. Phone: a straight riser |
+| Service | photo with the drawn part on it; reasons on stations beside a real before/after; step run; branch row |
+| Areas | the header porthole feeds a trunk with two legs, New York and New Jersey. Phone: two risers |
+| Area | wide photo with the county tag; towns as large type; stations beside the map; the other areas on the manifold |
+| Articles | 28 articles in four topics (`TOPICS` in theme.py) with a jump row |
+| Article | contents rail that the brush cleans while reading; text column 34-62ch, photos wider than the text |
+| Gallery | the before/after sits on the duct, then filters and frames |
+| Reviews | rating first, then a staggered wall of speech cards |
+| About | the van photo, the story, the checklist |
+| FAQ | questions with hinged flaps |
+| Booking | clipboard of facts beside the booking button, step run, a row of reviews |
+| Contact | the ways to reach us, and a form whose top edge is a duct that clears as fields are filled |
+| Thanks | sky ground (the air is outside), a large tick, the step run, tips on stations |
+| 404 | the number drawn in ductwork: two clogged, capped 4s and a clean loop the brush circles; popular pages below |
+
+Overlap rule for drawn joints: a tube is 32px outside and 28px inside, walls 2px. Where two tubes meet, share one wall
+line exactly (`--t: 32px`, `--in: 30px`); never leave a step or a gap in the outline.

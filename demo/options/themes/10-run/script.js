@@ -48,7 +48,7 @@
     var seen = new IntersectionObserver(function (es) {
       es.forEach(function (e) { e.target.classList.toggle('in-view', e.isIntersecting && !doc.hidden); });
     });
-    each('.cta, .proof-duct, main .duct.flow', function (el) { seen.observe(el); });
+    each('.cta, .proof-duct, .wrong, main .duct.flow', function (el) { seen.observe(el); });
   }
 
   /* ---------------------------------------------------------------- before / after: the brush is the handle */
@@ -79,6 +79,7 @@
   function story(box) {
     var stage = box.querySelector('[data-stage]'), world = stage.querySelector('.world');
     var chapters = Array.prototype.slice.call(box.querySelectorAll('.chapter'));
+    var list = box.querySelector('.chapters'), panel = box.querySelector('.chapters-in');
     var line = world.querySelector('#rw-centre'), len = line.getTotalLength();
     var grip = stage.querySelector('[data-grip]'), hint = stage.querySelector('[data-hint]');
     var gauge = stage.querySelector('[data-gauge]'), needle = gauge.querySelector('.gauge-needle'), tag = gauge.querySelector('[data-gauge-tag]');
@@ -105,6 +106,12 @@
       maxCam = Math.max(0, 2200 - seenW);
       endCam = clamp(1610 - seenW * .43, 0, maxCam);
       anchors[0] = 0;
+      if (wide && panel && getComputedStyle(panel).position === 'sticky' && panel.offsetHeight < list.offsetHeight - 40) {
+        // the three steps stand still beside the drawing: the length of their column sets the pace
+        var from = list.getBoundingClientRect().top + top - hdr, way = list.offsetHeight - panel.offsetHeight;
+        anchors[1] = from - vh * .22; anchors[2] = from + way * .2; anchors[3] = from + way * .72; anchors[4] = from + way * .97;
+        return;
+      }
       chapters.forEach(function (c, i) {
         anchors[i + 1] = c.querySelector('.step-n').getBoundingClientRect().top + top - enter;
       });
@@ -300,18 +307,113 @@
   }
   each('[data-story]', story);
 
-  /* ---------------------------------------------------------------- gallery: open a photo large */
-  var box = doc.querySelector('dialog.lightbox');
-  if (box && box.showModal) {
-    each('.gallery .shot', function (b) {
-      b.addEventListener('click', function () {
-        var im = b.querySelector('img');
-        box.querySelector('img').src = im.currentSrc || im.src;
-        box.querySelector('img').alt = im.alt;
-        box.querySelector('p').textContent = im.alt;
-        box.showModal();
+  /* ---------------------------------------------------------------- inner pages: things that follow the scroll */
+  var followers = [];
+  each('[data-steprun]', function (el) {                          // the brush clears the run while the section passes
+    var items = el.querySelectorAll('li');
+    followers.push(function (vh) {
+      var r = el.getBoundingClientRect(), tall = win.innerWidth < 900;
+      var p = calm.matches ? 1 : tall ? clamp((vh * .62 - r.top) / r.height, 0, 1) : clamp((vh * .84 - r.top) / (vh * .56), 0, 1);
+      el.style.setProperty('--p', p.toFixed(4));
+      var reach = tall ? r.top + 24 + p * (r.height - 24) : p * win.innerWidth;
+      Array.prototype.forEach.call(items, function (li) {
+        var b = li.getBoundingClientRect();
+        li.classList.toggle('done', p >= 1 || reach > (tall ? b.top + 20 : b.left + 30));
       });
     });
-    box.addEventListener('click', function (e) { if (e.target === box) box.close(); });
+  });
+  each('[data-rail]', function (el) {                             // the article rail fills up as you read
+    var links = Array.prototype.slice.call(el.querySelectorAll('a'));
+    var heads = links.map(function (a) { return doc.getElementById(a.getAttribute('href').slice(1)); });
+    followers.push(function (vh) {
+      if (!el.offsetHeight) return;
+      var line = vh * .42, now = -1, end = doc.querySelector('.prose').getBoundingClientRect();
+      heads.forEach(function (h, i) { if (h.getBoundingClientRect().top < line) now = i; });
+      links.forEach(function (a, i) { a.classList.toggle('past', i <= now); if (i === now) a.setAttribute('aria-current', 'location'); else a.removeAttribute('aria-current'); });
+      // the clean part ends between the current heading and the next one, in step with the text
+      var box = el.querySelector('ol').getBoundingClientRect();
+      function mid(i) { var b = links[i].getBoundingClientRect(); return b.top + b.height / 2 - box.top; }
+      var a0 = now < 0 ? 0 : mid(now), a1 = now + 1 < links.length ? mid(now + 1) : box.height;
+      var t0 = now < 0 ? end.top : heads[now].getBoundingClientRect().top, t1 = now + 1 < heads.length ? heads[now + 1].getBoundingClientRect().top : end.bottom;
+      el.style.setProperty('--p', clamp((a0 + (a1 - a0) * clamp((line - t0) / (t1 - t0 || 1), 0, 1)) / box.height, 0, 1).toFixed(4));
+    });
+  });
+  if (followers.length) {
+    var due = false, runAll = function () { due = false; var vh = win.innerHeight; followers.forEach(function (f) { f(vh); }); };
+    var askAll = function () { if (!due) { due = true; requestAnimationFrame(runAll); } };
+    win.addEventListener('scroll', askAll, { passive: true });
+    win.addEventListener('resize', askAll);
+    win.addEventListener('load', askAll);
+    runAll();
+  }
+
+  /* ---------------------------------------------------------------- booking: the row of reviews */
+  each('[data-row]', function (row) {
+    var bar = row.nextElementSibling, prev = bar.querySelector('[data-row-prev]'), next = bar.querySelector('[data-row-next]');
+    function by(d) { row.scrollBy({ left: d * (row.firstElementChild.offsetWidth + 20) * (row.clientWidth > 900 ? 2 : 1), behavior: calm.matches ? 'auto' : 'smooth' }); }
+    prev.addEventListener('click', function () { by(-1); });
+    next.addEventListener('click', function () { by(1); });
+  });
+
+  /* ---------------------------------------------------------------- contact: the duct clears as the form fills up */
+  each('[data-formrun]', function (duct) {
+    var form = duct.parentNode.querySelector('form'), need = form.querySelectorAll('[required]'), picks = form.querySelectorAll('[name="service"]');
+    function count() {
+      var n = 0;
+      Array.prototype.forEach.call(need, function (f) { if (f.value.trim() && f.checkValidity()) n++; });
+      if (Array.prototype.some.call(picks, function (p) { return p.checked; })) n++;
+      duct.style.setProperty('--prog', (n / (need.length + 1)).toFixed(3));
+    }
+    form.addEventListener('input', count); form.addEventListener('change', count);
+    count();
+  });
+
+  /* ---------------------------------------------------------------- gallery: filters, and a photo at full size */
+  var shots = Array.prototype.slice.call(doc.querySelectorAll('.gallery .shot'));
+  if (shots.length) {
+    var showing = shots, tabs = doc.querySelectorAll('.filters button');
+    var arrange = function (key) {
+      showing = shots.filter(function (s) { var on = !key || s.dataset.k === key; s.hidden = !on; return on; });
+      showing.forEach(function (s, i) { s.classList.toggle('big', i % 11 === 0 || i % 11 === 6); });
+    };
+    Array.prototype.forEach.call(tabs, function (b) {
+      b.addEventListener('click', function () {
+        Array.prototype.forEach.call(tabs, function (x) { x.setAttribute('aria-pressed', String(x === b)); });
+        arrange(b.dataset.f);
+      });
+    });
+    arrange('');
+    var box = doc.querySelector('dialog.lightbox');
+    if (box && box.showModal) {
+      var pic = box.querySelector('img'), cap = box.querySelector('.lb-cap'), num = box.querySelector('.lb-count'), at = 0;
+      var open = function (i) {
+        at = (i + showing.length) % showing.length;
+        var im = showing[at].querySelector('img');
+        pic.width = im.getAttribute('width'); pic.height = im.getAttribute('height');
+        pic.src = im.src; pic.alt = im.alt;
+        cap.textContent = showing[at].querySelector('.shot-cap').textContent;
+        num.textContent = 'Photo ' + (at + 1) + ' of ' + showing.length;
+        [1, showing.length - 1].forEach(function (d) { new Image().src = showing[(at + d) % showing.length].querySelector('img').src; });
+        if (!box.open) { box.showModal(); root.classList.add('menu-open'); }
+      };
+      shots.forEach(function (b) { b.addEventListener('click', function () { open(showing.indexOf(b)); }); });
+      box.querySelector('.lb-prev').addEventListener('click', function () { open(at - 1); });
+      box.querySelector('.lb-next').addEventListener('click', function () { open(at + 1); });
+      box.querySelector('.lb-close').addEventListener('click', function () { box.close(); });
+      box.addEventListener('keydown', function (e) {
+        if (e.key === 'ArrowLeft') { e.preventDefault(); open(at - 1); }
+        if (e.key === 'ArrowRight') { e.preventDefault(); open(at + 1); }
+      });
+      box.addEventListener('close', function () { root.classList.remove('menu-open'); if (showing[at]) { showing[at].focus(); } });
+      var view = box.querySelector('.lb-view'), x0 = null, y0 = 0;
+      view.addEventListener('pointerdown', function (e) { x0 = e.clientX; y0 = e.clientY; });
+      view.addEventListener('pointerup', function (e) {
+        if (x0 === null) return;
+        var dx = e.clientX - x0; x0 = null;
+        if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(e.clientY - y0)) open(at + (dx < 0 ? 1 : -1));
+      });
+      view.addEventListener('pointercancel', function () { x0 = null; });
+      view.addEventListener('dragstart', function (e) { e.preventDefault(); });
+    }
   }
 })();

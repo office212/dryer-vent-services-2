@@ -7,9 +7,9 @@ and a flat fill; lint, air and heat have no outline.
 Where things are
     drawing kit      ill(), spot(), scene(), gauge()            the SVG language, generated here so it stays consistent
     shell            layout()                                   header with the run duct, phone menu, footer
-    shared pieces    page_header, section, cta, faq_list, before_after, review_list, stat_list, check_list, step_list,
-                     card_grid, area_groups, outlets            every page is built from these
-    pages            page_home is composed in full; the other pages run through the shared pieces
+    shared pieces    page_header, cta, faq_list, before_after, job_pair, review_card, stat_list, check_list, step_run,
+                     area_groups, outlets                       every page is built from these
+    pages            one function per page type; each has a layout of its own (DESIGN.md, "Inner pages")
 """
 from kit import *
 import math
@@ -101,6 +101,8 @@ SPOTS = {
              '<path d="M34 42h28M34 52h28M34 62h18"/><circle class="or" cx="36" cy="29" r="4"/>'),
     'speech': ('<path class="w" d="M14 26a10 10 0 0 1 10-10h48a10 10 0 0 1 10 10v28a10 10 0 0 1-10 10H40L24 80V64a10 10 0 0 1-10-10Z"/>'
                '<path class="or" d="m48 25 4.3 9 9.8 1.3-7.2 6.9 1.8 9.8-8.7-4.8-8.7 4.8 1.8-9.8-7.2-6.9 9.8-1.3Z"/>'),
+    'question': ('<path class="w" d="M14 26a10 10 0 0 1 10-10h48a10 10 0 0 1 10 10v28a10 10 0 0 1-10 10H40L24 80V64a10 10 0 0 1-10-10Z"/>'
+                 '<path class="tool" d="M39 34a9 9 0 1 1 13 8c-3 1.6-4 3-4 6"/><circle class="or ns" cx="48" cy="55" r="3"/>'),
     'frame': ('<rect class="w" x="12" y="18" width="72" height="60" rx="11"/><circle class="c2" cx="48" cy="48" r="21"/><circle class="w" cx="48" cy="48" r="12"/><circle class="nv ns" cx="48" cy="48" r="4.5"/>'
               '<circle class="or" cx="74" cy="27" r="3.5"/>'),
     'clipboard': ('<rect class="w" x="20" y="18" width="56" height="66" rx="9"/><rect class="or" x="35" y="10" width="26" height="15" rx="5"/>'
@@ -191,7 +193,7 @@ def scene():
     o.append('<rect class="c2 ns" x="-20" y="%d" width="%d" height="60"/><path d="M-20 %dH%d"/>' % (FLOOR, XW + 20, FLOOR, XW))
     o.append('<rect class="c2" x="%d" y="-10" width="%d" height="670"/>' % (XW, XW2 - XW))
     # things in the room
-    o.append('<g class="prop"><rect class="w" x="430" y="150" width="200" height="206" rx="6"/><rect class="sk" x="443" y="163" width="174" height="180"/>'
+    o.append('<g class="prop prop-window"><rect class="w" x="430" y="150" width="200" height="206" rx="6"/><rect class="sk" x="443" y="163" width="174" height="180"/>'
              '<g class="w ns"><circle cx="492" cy="226" r="13"/><circle cx="510" cy="217" r="18"/><circle cx="532" cy="226" r="14"/><rect x="484" y="226" width="58" height="14" rx="7"/></g>'
              '<path d="M530 163v180M443 252h174"/><rect class="w" x="420" y="356" width="220" height="12" rx="4"/></g>')
     o.append('<g class="prop" transform="translate(398 0)"><rect class="sk" x="368" y="490" width="62" height="22" rx="8"/><rect class="c2" x="392" y="474" width="50" height="20" rx="8"/>'
@@ -337,11 +339,16 @@ def more_link(ctx, href, label):
     return '<a class="more" href="%s"><span>%s</span>%s</a>' % (ctx.url(href), esc(label), ARROW)
 
 
+def h1_text(s):
+    """The exact h1. A question mark the live site sets after a space may not start a line."""
+    return _re.sub(r'(\S+) \?', r'<span class="nb">\1 ?</span>', esc(s))
+
+
 def crumbs(ctx, trail):
     parts = ['<a href="%s">Home</a>' % ctx.url('/')]
     for href, name in trail:
         parts.append('<a href="%s">%s</a>' % (ctx.url(href), esc(name)) if href else '<span aria-current="page">%s</span>' % esc(name))
-    return '<nav class="crumbs" aria-label="Breadcrumb">%s</nav>' % '<i aria-hidden="true"></i>'.join(parts)
+    return '<nav class="crumbs%s" aria-label="Breadcrumb">%s</nav>' % (' deep' if len(trail) > 1 else '', '<i aria-hidden="true"></i>'.join(parts))
 
 
 def page_header(ctx, trail, h1, sub='', photo=None, actions=True, btn='Book Now', extra='', art=''):
@@ -364,14 +371,6 @@ def page_header(ctx, trail, h1, sub='', photo=None, actions=True, btn='Book Now'
 </section>'''
 
 
-def section(title, body, sid='', lead='', cls=''):
-    return f'''<section class="section {cls}"{' id="%s"' % sid if sid else ''}>
-  <div class="section-head"><h2>{esc(title)}</h2>
-  {'<p class="lead">%s</p>' % lead if lead else ''}</div>
-  <div class="section-body">{body}</div>
-</section>'''
-
-
 def cta(ctx, h2, p='', btn='Book Now', first=None, demo_book=False, sid=''):
     """The closing band: outside, the flap is open and the air runs. On the booking page the button is the demo-safe one."""
     b = ('<button class="button" type="button" data-demo-book><span>%s</span>%s</button>' % (esc(btn), ARROW)) if demo_book else book_link(ctx, btn)
@@ -385,7 +384,7 @@ def cta(ctx, h2, p='', btn='Book Now', first=None, demo_book=False, sid=''):
   <div class="cta-in">
     <h2>{esc(h2)}</h2>
     {'<p class="lead">%s</p>' % esc(p) if p else ''}
-    <p class="actions">{first or b} <a class="phone-link" href="{TEL}">{HANDSET}<span>Call {PHONE}</span></a> <a class="more" href="{WA}" target="_blank" rel="noopener"><span>Chat on WhatsApp</span>{ARROW}</a></p>
+    <p class="actions">{first or b} {'' if first and TEL in first else call_link()} <a class="more" href="{WA}" target="_blank" rel="noopener"><span>Chat on WhatsApp</span>{ARROW}</a></p>
   </div>
 </section>'''
 
@@ -403,7 +402,6 @@ def before_after(ctx, d, lazy=True):
     """Before/after over the 18 real jobs. The divider handle is the brush; script.js moves it and changes the job."""
     first = d['ba'][0]
     alt = d['ba_alt']
-    chev = '<svg class="arrow" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false"><path d="%s"/></svg>'
     return f'''<figure class="ba" data-pairs="{','.join(d['ba'])}">
   <div class="ba-view frame">
     {ctx.img({'src': first + '-before.webp', 'alt': alt['before']}, 'ba-before', lazy)}
@@ -412,21 +410,15 @@ def before_after(ctx, d, lazy=True):
     <span class="ba-handle" aria-hidden="true"><span class="ba-knob">{ill('-27 -27 54 54', BRUSH_HEAD)}</span></span>
     <input type="range" min="0" max="100" value="50" step="0.1" aria-label="Slide between the before and after photo">
   </div>
-  <figcaption class="ba-bar"><button type="button" class="round ba-prev" aria-label="Previous job">{chev % 'M19 12H5M10.5 6.5 5 12l5.5 5.5'}</button>
+  <figcaption class="ba-bar"><button type="button" class="round ba-prev" aria-label="Previous job">{chev(True)}</button>
     <span class="ba-count" aria-live="polite">Job 1 of {len(d['ba'])}</span>
-    <button type="button" class="round ba-next" aria-label="Next job">{chev % 'M5 12h14M13.5 6.5 19 12l-5.5 5.5'}</button></figcaption>
+    <button type="button" class="round ba-next" aria-label="Next job">{chev()}</button></figcaption>
 </figure>'''
 
 
 def review_card(r, cls=''):
     return ('<figure class="review%s"><blockquote>%s</blockquote><figcaption>%s<b>%s</b> <span>%s · Google</span></figcaption></figure>' % (
         ' ' + cls if cls else '', esc(r['text']), STARS, esc(reviewer(r)), esc(r['when'])))
-
-
-def review_list(rev, limit=None):
-    """Real Google reviews (the ten on the live booking page), as speech cards."""
-    items = rev['items'][:limit] if limit else rev['items']
-    return '<div class="reviews">%s</div>' % ''.join(review_card(r) for r in items)
 
 
 def stat_list(stats):
@@ -436,18 +428,6 @@ def stat_list(stats):
 
 def check_list(ctx, items):
     return '<ul class="checks">%s</ul>' % ''.join('<li>%s</li>' % ctx.rich(i) for i in items)
-
-
-def step_list(items):
-    return '<ol class="steps">%s</ol>' % ''.join('<li class="step"><span class="step-n" aria-hidden="true">%d</span><h3>%s</h3><p>%s</p></li>' % (i + 1, esc(s['h']), esc(s['p'])) for i, s in enumerate(items))
-
-
-def card_grid(ctx, items, eager=0):
-    """Cards with a framed photo, title and one line: services, areas, articles."""
-    return '<div class="cards">%s</div>' % ''.join(
-        '<a class="card" href="%s"><span class="frame">%s</span><strong>%s</strong><span class="card-text">%s</span></a>' % (
-            ctx.url(c['href']), ctx.img(c['img'], lazy=i >= eager), esc(c['title']), esc(c['desc']))
-        for i, c in enumerate(items))
 
 
 def outlets(ctx, cards, skip=''):
@@ -476,8 +456,8 @@ def page_home(ctx, d):
     chapters = ''.join(f'''
     <article class="chapter" data-step="{i + 1}">
       <span class="step-n" aria-hidden="true">{i + 1}</span>
-      <h3>{esc(s['h'])}</h3>
-      <p>{esc(s['p'])}</p>
+      <div class="chapter-text"><h3>{esc(s['h'])}</h3>
+      <p>{esc(s['p'])}</p></div>
     </article>''' for i, s in enumerate(steps))
     stepper = ''.join('<button type="button" data-go="%d" aria-label="Step %d: %s">%d</button>' % (i + 1, i + 1, esc(s['h']), i + 1) for i, s in enumerate(steps))
     story = f'''<section class="runstory" data-story>
@@ -500,12 +480,12 @@ def page_home(ctx, d):
       <p class="stage-hint" data-hint>Drag the brush</p>
     </div>
   </div>
-  <div class="chapters" id="process">
+  <div class="chapters" id="process"><div class="chapters-in">
     <header class="chapter-intro">
       <h2>{esc(cl['process']['h2'])}</h2>
       <p class="lead">{esc(cl['process']['p'])}</p>
-    </header>{chapters}
-  </div>
+    </header><div class="chapter-list">{chapters}</div>
+  </div></div>
 </section>'''
 
     svc = ''
@@ -584,66 +564,208 @@ def page_home(ctx, d):
     return layout(ctx, h['meta'], body, '/')
 
 
+# ------------------------------------------------------------------ pieces of the inner pages
+def chev(back=False):
+    return '<svg class="arrow" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false"><path d="%s"/></svg>' % (
+        'M19 12H5M10.5 6.5 5 12l5.5 5.5' if back else 'M5 12h14M13.5 6.5 19 12l-5.5 5.5')
+
+
+def step_run(items):
+    """A real sequence, drawn as a dusty duct with one porthole per step. The brush cleans it as the section scrolls by
+    (script.js sets --p, 0 to 1). Sideways on wide screens, downwards on phones."""
+    lis = ''.join('<li><span class="step-n" aria-hidden="true">%d</span><div><h3>%s</h3><p>%s</p></div></li>' % (i + 1, esc(s['h']), esc(s['p'])) for i, s in enumerate(items))
+    return ('<div class="steprun" data-steprun><div class="steprun-duct" aria-hidden="true"><i class="steprun-clean"></i></div>'
+            '<div class="steprun-travel" aria-hidden="true"><span>%s</span></div><ol>%s</ol></div>' % (ill('-27 -27 54 54', BRUSH_HEAD), lis))
+
+
+def job_pair(ctx, d, name):
+    """One fixed before/after pair, chosen to match the page."""
+    n = d['ba'].index(name) + 1
+    return f'''<figure class="ba ba-one">
+  <div class="ba-view frame">
+    {ctx.img({'src': name + '-before.webp', 'alt': 'Before: job %d' % n}, 'ba-before')}
+    {ctx.img({'src': name + '-after.webp', 'alt': 'After: job %d' % n}, 'ba-after')}
+    <span class="ba-tag before">Before</span><span class="ba-tag after">After</span>
+    <span class="ba-handle" aria-hidden="true"><span class="ba-knob">{ill('-27 -27 54 54', BRUSH_HEAD)}</span></span>
+    <input type="range" min="0" max="100" value="50" step="0.1" aria-label="Slide between the before and after photo">
+  </div>
+</figure>'''
+
+
+VH = '<span class="vh">%s</span>'
+
+
+def split_strong(html):
+    """'<strong>Fire Prevention:</strong> Lint is ...' -> (title, text). The title is set as a heading, so its colon is
+    there for screen readers and copying only."""
+    m = _re.match(r'\s*<strong>(.*?):?\s*</strong>:?\s*(.*)$', html, _re.S)
+    return (m.group(1) + VH % ':', m.group(2)) if m else ('', html)
+
+
+def slug_of(href):
+    return href.strip('/').split('/')[-1]
+
+
+# ------------------------------------------------------------------ inner pages
 def page_services(ctx, d):
+    """The six services on one serpentine duct: each bend holds one service, its drawn part sits on the bend."""
     si = d['services_index']
-    body = page_header(ctx, [('', 'Services')], si['h1'], si['sub']) + f'''
-<section class="section plain">{card_grid(ctx, si['rows'], eager=3)}</section>
-{section('Before and After', before_after(ctx, d), '', 'Drag the slider to see the difference.', 'split')}
+    rows = ''.join(f'''
+    <li><a href="{ctx.url(r['href'])}">
+      <span class="frame">{ctx.img(r['img'], lazy=i > 0)}</span>
+      <span class="serp-text"><h2>{esc(r['title'])}</h2><span>{esc(r['desc'])}</span><span class="round" aria-hidden="true">{ARROW}</span></span>
+      {spot(SERVICE_SPOT.get(slug_of(r['href']), 'brush'), 'l')}</a></li>''' for i, r in enumerate(si['rows']))
+    body = page_header(ctx, [('', 'Services')], si['h1'], si['sub'], art='elbow') + f'''
+<section class="serp-sec">
+  <ol class="serp">{rows}
+  </ol>
+  <span class="serp-exit" aria-hidden="true"></span>
+</section>
 {cta(ctx, d['about']['cta']['h2'])}'''
     return layout(ctx, si['meta'], body, '/services/')
 
 
+SERVICE_JOB = {'cleaning': 'ba03', 'repairs': 'ba04', 'installations': 'ba05', 'inspection': 'ba16', 'bird-nest': 'ba07', 'bird-guard': 'ba08'}
+
+
 def page_service(ctx, d, s):
-    """One of the six services. s['why'] = h2, p[], list[], img.  s['process'] = h2, p, steps[].  s['cta'] = h2, btn."""
-    others = [r for r in d['services_index']['rows'] if not r['href'].endswith('/%s/' % s['slug'])]
-    why = ''.join('<p>%s</p>' % ctx.rich(p) for p in s['why']['p']) + check_list(ctx, s['why']['list'])
-    body = page_header(ctx, [('/services/', 'Services'), ('', s['h1'])], s['h1'], s['sub'], photo=s['why']['img'], art=SERVICE_SPOT.get(s['slug'], 'brush')) + f'''
-{section(s['why']['h2'], why, '', '', 'split')}
-{section(s['process']['h2'], step_list(s['process']['steps']), '', esc(s['process']['p']))}
-{section(d['services_index']['h1'], card_grid(ctx, others[:3]) + '<p>%s</p>' % more_link(ctx, '/services/', 'View All Services'))}
+    """One of the six services: the part large beside its photo, the reasons as four stations on a dusty riser next to a
+    matching real job, the process on the horizontal run, the other five as a branch."""
+    name = SERVICE_SPOT.get(s['slug'], 'brush')
+    others = [r for r in d['services_index']['rows'] if slug_of(r['href']) != s['slug']]
+    reasons = ''.join('<li><i aria-hidden="true"></i><h3>%s</h3><p>%s</p></li>' % (ctx.rich(t), ctx.rich(x)) for t, x in map(split_strong, s['why']['list']))
+    more = ''.join('<li><a href="%s">%s<span>%s</span></a></li>' % (ctx.url(r['href']), spot(SERVICE_SPOT.get(slug_of(r['href']), 'brush'), 'm'), esc(r['title'])) for r in others)
+    body = f'''<section class="svc-top">
+  <div class="svc-top-copy">
+    {crumbs(ctx, [('/services/', 'Services'), ('', s['h1'])])}
+    <h1>{esc(s['h1'])}</h1>
+    <p class="lead">{esc(s['sub'])}</p>
+    <p class="actions">{book_link(ctx)} {call_link()}</p>
+  </div>
+  <div class="svc-top-art">
+    <figure class="frame">{ctx.img(s['why']['img'], lazy=False)}</figure>
+    {spot(name, 'l')}
+  </div>
+</section>
+<section class="why">
+  <div class="why-head"><h2>{esc(s['why']['h2'])}</h2>{''.join('<p>%s</p>' % ctx.rich(p) for p in s['why']['p'])}</div>
+  <ul class="stations">{reasons}</ul>
+  <div class="why-job">{job_pair(ctx, d, SERVICE_JOB.get(s['slug'], 'ba01'))}</div>
+</section>
+<section class="process">
+  <div class="duo-head"><h2>{esc(s['process']['h2'])}</h2><p class="lead">{esc(s['process']['p'])}</p></div>
+  {step_run(s['process']['steps'])}
+</section>
+<section class="others">
+  <div class="others-head"><h2>{esc(d['services_index']['h1'])}</h2><p>{more_link(ctx, '/services/', 'View All Services')}</p></div>
+  <ul class="branchrow">{more}</ul>
+</section>
 {cta(ctx, s['cta']['h2'], btn=s['cta']['btn'] or 'Book Now')}'''
     return layout(ctx, s['meta'], body, '/services/')
 
 
 def page_areas(ctx, d):
+    """One trunk, two legs: New York on the left, New Jersey on the right, six outlets on each."""
     ai = d['areas_index']
-    groups = ''.join(section(g['h2'], card_grid(ctx, g['cards'], eager=3 if i == 0 else 0), '', esc(g['p'])) for i, g in enumerate(ai['groups']))
-    body = page_header(ctx, [('', 'Service Areas')], ai['h1'], ai['sub']) + groups + cta(ctx, d['about']['cta']['h2'])
+    groups = ''
+    for i, g in enumerate(ai['groups']):
+        cards = ''.join('<li><a href="%s"><span class="disc">%s</span><span class="fork-text"><h3>%s</h3><span>%s</span></span></a></li>' % (
+            ctx.url(c['href']), ctx.img(c['img'], lazy=j > 1), esc(c['title']), esc(c['desc'])) for j, c in enumerate(g['cards']))
+        groups += '<div class="fork-leg"><h2>%s</h2><p>%s</p><ul>%s</ul></div>' % (esc(g['h2']), esc(g['p']), cards)
+    body = page_header(ctx, [('', 'Service Areas')], ai['h1'], ai['sub']) + f'''
+<section class="fork-sec"><div class="fork">{groups}</div></section>
+{cta(ctx, d['about']['cta']['h2'])}'''
     return layout(ctx, ai['meta'], body, '/areas/')
 
 
 def page_area(ctx, d, a):
-    """One of the twelve areas. a['label'], a['photo'] (photo name), a['btn'], a['serve'] = h2, p, zones[{name, places[]}],
-    a['why'] = h3, list[], btn.  a['map'] = h2, p, src (a Google map on the live site)."""
-    zones = '<dl class="zones">%s</dl>' % ''.join('<div><dt>%s</dt><dd>%s</dd></div>' % (esc(z['name']), ', '.join(esc(p) for p in z['places'])) for z in a['serve']['zones'])
-    extra = '<p class="label">%s</p>' % esc(a['label']) if a['label'] else ''
-    body = page_header(ctx, [('/areas/', 'Service Areas'), ('', a['h1'])], a['h1'], a['sub'], photo=a['photo'], extra=extra, btn=a['btn'] or 'Book Now') + f'''
-{section(a['serve']['h2'], zones, '', esc(a['serve']['p']), 'split')}
-{section(a['why']['h3'], check_list(ctx, a['why']['list']) + '<p class="actions">%s</p>' % book_link(ctx, a['why']['btn'] or 'Book Now'), '', '', 'split')}
-{section(a['map']['h2'], ctx.embed(a['map']['src'], 'Map of the coverage area'), '', esc(a['map']['p']), 'split')}
-{section(d['areas_index']['h1'], area_groups(ctx, d['areas_index']['groups'], skip=a['slug']))}
+    """One of the twelve areas: a wide picture under the title, the places as a large readable run of names,
+    the map stand-in beside the reasons, the other eleven areas on the manifold."""
+    zones = ''.join('<div class="zone"><h3>%s</h3><ul>%s</ul></div>' % (esc(z['name']), ''.join('<li>%s</li>' % esc(p) for p in z['places'])) for z in a['serve']['zones'])
+    reasons = ''.join('<li><i aria-hidden="true"></i><h3>%s</h3><p>%s</p></li>' % (ctx.rich(t), ctx.rich(x)) for t, x in map(split_strong, a['why']['list']))
+    body = f'''<section class="area-top">
+  <div class="area-top-copy">
+    {crumbs(ctx, [('/areas/', 'Service Areas'), ('', a['h1'])])}
+    <h1>{esc(a['h1'])}</h1>
+  </div>
+  <figure class="area-photo frame">{ctx.img(a['photo'], lazy=False)}{'<figcaption class="tag"><b>%s</b></figcaption>' % esc(a['label']) if a['label'] else ''}</figure>
+  <div class="area-top-side">
+    <p class="lead">{esc(a['sub'])}</p>
+    <p class="actions">{book_link(ctx, a['btn'] or 'Book Now')} {call_link()}</p>
+  </div>
+</section>
+<section class="serve">
+  <div class="duo-head"><h2>{esc(a['serve']['h2'])}</h2><p>{esc(a['serve']['p'])}</p></div>
+  <div class="zones">{zones}</div>
+</section>
+<section class="local">
+  <div class="local-why">
+    <h2>{esc(a['why']['h3'])}</h2>
+    <ul class="stations">{reasons}</ul>
+    <p class="actions">{book_link(ctx, a['why']['btn'] or 'Book Now')}</p>
+  </div>
+  <div class="local-map">
+    <h2>{esc(a['map']['h2'])}</h2>
+    <p>{esc(a['map']['p'])}</p>
+    <div class="mapbox">{ctx.embed(a['map']['src'], 'Map of the coverage area')}</div>
+  </div>
+</section>
+<section class="other-areas">
+  <h2>{esc(d['areas_index']['h1'])}</h2>
+  {area_groups(ctx, d['areas_index']['groups'], skip=a['slug'])}
+</section>
 {cta(ctx, d['about']['cta']['h2'], btn=a['btn'] or 'Book Now')}'''
     return layout(ctx, a['meta'], body, '/areas/')
 
 
+# The 28 articles in four topics; the first of each topic leads it.
+TOPICS = [
+    ('signs', 'Signs of trouble', 'gauge', ['warnings', 'hot-room', 'exterior-signs', 'burning-smell', 'towels-vs-shirts', 'condensation', 'thermal-fuse', 'clothes-damage', 'energy']),
+    ('fire', 'Fire and gas safety', 'dryer', ['unattended', 'gas', 'lint-trap', 'dryer-sheets', 'diy-trap', 'vent-covers', 'insurance']),
+    ('home', 'Your home and household', 'manifold', ['birds', 'stacked', 'older-homes', 'moving', 'new-dryers', 'large-family', 'pets', 'air']),
+    ('upkeep', 'Upkeep through the year', 'brush', ['how-often', 'winter-hazards', 'summer', 'local-advantage']),
+]
+
+
 def page_articles(ctx, d):
+    """28 articles in four topics. One leads each topic with a large picture; the rest are quick rows."""
     ax = d['articles_index']
-    body = page_header(ctx, [('', 'Articles')], ax['h1'], ax['sub'], actions=False) + f'''
-<section class="section plain">{card_grid(ctx, ax['cards'], eager=3)}</section>
+    by = {slug_of(c['href']): c for c in ax['cards']}
+    topics = [(sid, name, ic, [by.pop(s) for s in slugs if s in by]) for sid, name, ic, slugs in TOPICS]
+    topics[-1][3].extend(by.values())                    # an article nobody sorted yet still shows up
+    jump = ''.join('<li><a href="#%s">%s<span>%s</span></a></li>' % (sid, spot(ic), esc(name)) for sid, name, ic, _c in topics)
+    out = ''
+    for t, (sid, name, _ic, cards) in enumerate(topics):
+        lead = cards[0]
+        rows = ''.join('<li><a href="%s"><span class="thumb">%s</span><span><h3>%s</h3><span class="card-text">%s</span></span></a></li>' % (
+            ctx.url(c['href']), ctx.img(c['img']), esc(c['title']), esc(c['desc'])) for c in cards[1:])
+        out += f'''
+<section class="topic" id="{sid}">
+  <h2>{esc(name)}</h2>
+  <a class="topic-lead" href="{ctx.url(lead['href'])}"><span class="frame">{ctx.img(lead['img'], lazy=t > 0)}</span>
+    <span class="topic-lead-text"><h3>{esc(lead['title'])}</h3><span>{esc(lead['desc'])}</span></span></a>
+  <ul class="topic-rows">{rows}</ul>
+</section>'''
+    body = f'''<section class="page-header art-index">
+  <div class="page-header-copy">{crumbs(ctx, [('', 'Articles')])}<h1>{esc(ax['h1'])}</h1><p class="lead">{esc(ax['sub'])}</p></div>
+  <nav class="jump" aria-label="Topics"><ul>{jump}</ul></nav>
+</section>{out}
 {cta(ctx, d['about']['cta']['h2'])}'''
     return layout(ctx, ax['meta'], body, '/articles/')
 
 
 def page_article(ctx, d, a):
-    """One of the 28 articles. a['lead'], a['blocks'] = [{t: 'h2'|'h3'|'p'|'ul'|'ol'|'quote'|'img', ...}], a['box'] = h3, p, btn,
-    a['related'] = [{href, title}], a['final'] = h2, p."""
-    parts, first_img = [], True
+    """A long read. The text column is the design; the rail beside it is a duct with one outlet per heading that clears as you read."""
+    parts, toc, first_img = [], [], True
     for b in a['blocks']:
         if b['t'] == 'img':
-            parts.append('<figure class="frame">%s</figure>' % ctx.img(b['img'], lazy=not first_img))
+            parts.append('<figure><span class="frame">%s</span><figcaption>%s</figcaption></figure>' % (ctx.img(b['img'], lazy=not first_img), esc(b['img'].get('alt', ''))))
             first_img = False
-        elif b['t'] in ('h2', 'h3'):
-            parts.append('<%s>%s</%s>' % (b['t'], ctx.rich(b['html']), b['t']))
+        elif b['t'] == 'h2':
+            toc.append(b['html'])
+            parts.append('<h2 id="part-%d">%s</h2>' % (len(toc), ctx.rich(b['html'])))
+        elif b['t'] == 'h3':
+            parts.append('<h3>%s</h3>' % ctx.rich(b['html']))
         elif b['t'] == 'p':
             parts.append('<p>%s</p>' % ctx.rich(b['html']))
         elif b['t'] in ('ul', 'ol'):
@@ -651,148 +773,296 @@ def page_article(ctx, d, a):
         elif b['t'] == 'quote':
             parts.append('<blockquote>%s</blockquote>' % ctx.rich(b['html']))
     box = a['box'] or {'h3': 'Book Now', 'p': '', 'btn': 'Book Now'}
-    related = ''.join('<li><a class="outlet" href="%s"><i aria-hidden="true"></i><span>%s</span></a></li>' % (ctx.url(r['href']), esc(r['title'])) for r in a['related'])
+    cards = {c['href']: c for c in d['articles_index']['cards']}
+    related = ''
+    for r in a['related']:
+        pic = ctx.img(cards[r['href']]['img']) if r['href'] in cards else ''
+        related += '<li><a href="%s"><span class="frame">%s</span><h3>%s</h3></a></li>' % (ctx.url(r['href']), pic, esc(r['title']))
     fin = a['final'] or {'h2': d['about']['cta']['h2'], 'p': ''}
-    body = page_header(ctx, [('/articles/', 'Articles'), ('', a['h1'])], a['h1'], a['lead'], actions=False) + f'''
-<div class="article-layout">
-  <article class="prose">{''.join(parts)}</article>
-  <aside class="article-aside">
-    <div class="aside-box"><h2>{esc(box['h3'])}</h2><p>{ctx.rich(box['p'])}</p><p class="actions">{book_link(ctx, box['btn'] or 'Book Now')} {call_link()}</p></div>
-    {'<nav class="aside-more" aria-label="Keep reading"><h2>Keep Reading</h2><ul class="outlets">%s</ul></nav>' % related if related else ''}
-  </aside>
+    rail = ''.join('<li><a href="#part-%d"><i aria-hidden="true"></i><span>%s</span></a></li>' % (i + 1, plain(t)) for i, t in enumerate(toc))
+    body = f'''<div class="read">
+  <header class="read-head">
+    {crumbs(ctx, [('/articles/', 'Articles')])}
+    <h1>{h1_text(a['h1'])}</h1>
+    <p class="lead">{esc(a['lead'])}</p>
+  </header>
+  <nav class="rail" aria-label="In this article" data-rail><p>In this article</p><ol><li class="rail-duct" aria-hidden="true"><i></i></li>{rail}</ol></nav>
+  <article class="prose">{''.join(parts)}
+    <aside class="read-box"><span class="spot m">{ill('0 0 96 96', SPOTS['brush'])}</span><div><h2>{esc(box['h3'])}</h2><p>{ctx.rich(box['p'])}</p><p class="actions">{book_link(ctx, box['btn'] or 'Book Now')} {call_link()}</p></div></aside>
+  </article>
 </div>
+{'<section class="keep"><h2>Keep Reading</h2><ul>%s</ul><p>%s</p></section>' % (related, more_link(ctx, '/articles/', 'All articles')) if related else ''}
 {cta(ctx, fin['h2'], fin['p'])}'''
     return layout(ctx, a['meta'], body, '/articles/')
 
 
 def page_about(ctx, d):
+    """The van at full width, the opening sentence as a statement, the contact facts as the rating plate of an appliance."""
     ab = d['about']
 
-    def cell(v):
+    def cell(k, v):
         if '@' in v:
             return '<a href="mailto:%s">%s</a>' % (esc(v), esc(v))
         if v.startswith('347'):
             return '<a href="%s">%s</a>' % (TEL, esc(v))
+        if k == 'Hours':
+            return (VH % ' · ').join('<span class="row">%s</span>' % esc(x) for x in v.split(' · '))
         return esc(v)
-    rows = '<dl class="details">%s</dl>' % ''.join('<div><dt>%s</dt><dd>%s</dd></div>' % (esc(r[0]), cell(r[1])) for r in ab['details']['rows'])
-    story = ''.join('<p>%s</p>' % ctx.rich(p) for p in ab['story'][:-1])
-    body = page_header(ctx, [('', 'About')], ab['h1'], ab['sub'], photo=ab['img']) + f'''
-<section class="section plain">{stat_list([(n['value'], n['label']) for n in ab['numbers']])}</section>
-<section class="section plain story"><div class="prose">{story}<p class="callout"><strong>{esc(ab['card']['h3'])}</strong> {esc(ab['card']['p'])}</p></div></section>
-{section(ab['way']['h2'], check_list(ctx, ab['way']['list']) + '<p class="actions">%s</p>' % book_link(ctx), '', '', 'split')}
-{section(ab['details']['h2'], rows, '', '', 'split')}
+    rows = ''.join('<div><dt>%s</dt><dd>%s</dd></div>' % (esc(r[0]), cell(r[0], r[1])) for r in ab['details']['rows'])
+    story = ab['story'][:-1]
+    body = f'''<section class="who">
+  <div class="who-copy">
+    {crumbs(ctx, [('', 'About')])}
+    <h1>{esc(ab['h1'])}</h1>
+    <p class="lead">{esc(ab['sub'])}</p>
+    <p class="actions">{book_link(ctx)} {call_link()}</p>
+  </div>
+  <figure class="who-van frame">{ctx.img(ab['img'], lazy=False)}</figure>
+  <div class="who-facts">{stat_list([(n['value'], n['label']) for n in ab['numbers']])}</div>
+</section>
+<section class="tale">
+  <p class="tale-first">{ctx.rich(story[0])}</p>
+  <div class="tale-rest">{''.join('<p>%s</p>' % ctx.rich(p) for p in story[1:])}
+    <p class="tale-card"><b>{esc(ab['card']['h3'])}</b> {esc(ab['card']['p'])}</p></div>
+</section>
+<section class="way">
+  <div class="way-list"><h2>{esc(ab['way']['h2'])}</h2>{check_list(ctx, ab['way']['list'])}<p class="actions">{book_link(ctx)}</p></div>
+  <div class="plate"><i></i><i></i><i></i><i></i><h2>{esc(ab['details']['h2'])}</h2><dl>{rows}</dl></div>
+</section>
 {cta(ctx, ab['cta']['h2'])}'''
     return layout(ctx, ab['meta'], body, '/about/')
 
 
 def page_faq(ctx, d):
+    """Title and help stay in view at the left while the eleven questions run at the right."""
     f = d['faq']
-    body = page_header(ctx, [('', 'FAQ')], f['h1'], f['sub'], actions=False) + f'''
-<section class="section plain narrow">{faq_list(ctx, f['items'], 'faq')}</section>
+    out = ''
+    for i, it in enumerate(f['items']):
+        a = it['a']
+        if len(a) > 3 and a[0].rstrip().endswith(':'):   # an introduction followed by its points
+            ans = '<p>%s</p><ul>%s</ul>' % (ctx.rich(a[0]), ''.join('<li>%s</li>' % ctx.rich(x) for x in a[1:]))
+        else:
+            ans = ''.join('<p>%s</p>' % ctx.rich(x) for x in a)
+        out += '<details name="faq"%s><summary><h2>%s</h2><i class="flap" aria-hidden="true"></i></summary><div class="answer">%s</div></details>' % (' open' if i == 0 else '', esc(it['q']), ans)
+    body = f'''<section class="ask">
+  <div class="ask-head">
+    {crumbs(ctx, [('', 'FAQ')])}
+    <h1>{esc(f['h1'])}</h1>
+    <p class="lead">{esc(f['sub'])}</p>
+    <div class="ask-art" aria-hidden="true">{spot('question', 'l')}</div>
+  </div>
+  <div class="faq">{out}</div>
+</section>
 {cta(ctx, f['cta']['h2'], f['cta']['p'], first='<a class="button" href="%s"><span>Contact Us</span>%s</a>' % (ctx.url('/contact/'), ARROW))}'''
     return layout(ctx, f['meta'], body, '/faq/')
 
 
+SHOTS = [('inside', 'Inside the duct', '32 41 45 44 33 40 38 39 19 26 16 11 01 02'), ('outside', 'Outside the house', '24 34 29 28 37 43 27 30 17 20 15 07 08 05 22 04 25'),
+         ('guards', 'Bird guards', '23 18 31 21 14 10 13'), ('job', 'On the job', '36 35 03 06 09 12')]
+
+
 def page_gallery(ctx, d):
-    """44 real job photos, each with a caption. script.js opens them in the <dialog>."""
+    """The before/after slider opens the page; below it 44 real job photos, filtered by where they were taken.
+    script.js opens them in the <dialog> (arrows, swipe, Escape)."""
     g = d['gallery']
-    figs = ''.join('<button type="button" class="shot" aria-label="Open photo: %s"><span class="frame">%s</span><span class="shot-cap">%s</span></button>' % (
-        esc(f['cap']), ctx.img(f['img'], lazy=i > 3), esc(f['cap'])) for i, f in enumerate(g['figs']))
-    body = page_header(ctx, [('', 'Gallery')], g['h1'], g['sub'], actions=False) + f'''
-<section class="section plain"><div class="gallery">{figs}</div></section>
-{section('Before and After', before_after(ctx, d), '', 'Drag the slider to see the difference.', 'split')}
-<dialog class="lightbox" aria-label="Photo"><img src="{ctx.pic(g['figs'][0]['img']['src'])}" alt=""><p></p><form method="dialog"><button class="button small"><span>Close</span></button></form></dialog>
+    kind = {'g-%s.webp' % n: key for key, _n2, nums in SHOTS for n in nums.split()}
+    figs = ''.join('<button type="button" class="shot" data-k="%s" aria-label="Open photo: %s"><span class="frame">%s</span><span class="shot-cap">%s</span></button>' % (
+        kind.get(f['img']['src'], 'job'), esc(f['cap']), ctx.img(f['img'], lazy=True), esc(f['cap'])) for f in g['figs'])
+    filters = '<button type="button" data-f="" aria-pressed="true">All photos</button>' + ''.join('<button type="button" data-f="%s" aria-pressed="false">%s</button>' % (k, esc(n)) for k, n, _x in SHOTS)
+    body = f'''<section class="gal-top">
+  <div class="gal-copy">
+    <div>{crumbs(ctx, [('', 'Gallery')])}
+    <h1>{esc(g['h1'])}</h1>
+    <p class="lead">{esc(g['sub'])}</p></div>
+    <div><h2>Before and After</h2>
+    <p>Drag the slider to see the difference.</p></div>
+  </div>
+  {before_after(ctx, d, lazy=False)}
+  <span class="duct dirty" aria-hidden="true"></span><span class="duct flow" aria-hidden="true"></span>
+</section>
+<section class="gal" aria-label="Job photos">
+  <div class="filters" role="group" aria-label="Show">{filters}</div>
+  <div class="gallery">{figs}</div>
+</section>
+<dialog class="lightbox" aria-label="Photo">
+  <div class="lb-view frame"><img src="{ctx.pic(g['figs'][0]['img']['src'])}" width="{g['figs'][0]['img']['w']}" height="{g['figs'][0]['img']['h']}" alt=""></div>
+  <div class="lb-side"><p class="lb-count" aria-live="polite"></p><p class="lb-cap"></p>
+    <div class="lb-bar"><button type="button" class="round lb-prev" aria-label="Previous photo">{chev(True)}</button><button type="button" class="round lb-next" aria-label="Next photo">{chev()}</button>
+      <button type="button" class="button ghost small lb-close"><span>Close</span></button></div></div>
+</dialog>
 {cta(ctx, d['about']['cta']['h2'])}'''
     return layout(ctx, g['meta'], body, '/gallery/')
 
 
 def page_reviews(ctx, d):
+    """The rating as the headline figure, ten speech cards in uneven columns, then the live list and the invitation to rate."""
     r, bk = d['reviews'], d['booking']
+    (sc, sc_l), rest = r['stats'][0], r['stats'][1:]
     rate = '<a class="button" href="%s" target="_blank" rel="noopener"><span>%s</span>%s</a>' % (esc(r['rate']['href']), esc(r['rate']['btn']), ARROW)
-    body = page_header(ctx, [('', 'Reviews')], r['h1'], r['sub']) + f'''
-<section class="section plain">{stat_list(r['stats'])}</section>
-{section(bk['reviews']['h2'], review_list(bk['reviews']), '', esc(bk['reviews']['p']))}
-{section(r['h2'], ctx.embed(r['iframe'], 'Live Google reviews'), '', '', 'split')}
+    cards = ''.join(review_card(x, 'big' if i in (0, 7) else '') for i, x in enumerate(bk['reviews']['items']))
+    body = f'''<section class="rev-top">
+  <div class="rev-copy">
+    {crumbs(ctx, [('', 'Reviews')])}
+    <h1>{esc(r['h1'])}</h1>
+    <p class="lead">{esc(r['sub'])}</p>
+    <p class="actions">{book_link(ctx)} {call_link()}</p>
+  </div>
+  <div class="rev-score"><dl><div><dt>{esc(sc_l)}</dt><dd>{esc(sc)}</dd></div></dl>{STARS}</div>
+  <div class="rev-facts">{stat_list(rest)}</div>
+</section>
+<section class="rev-wall">
+  <div class="duo-head"><h2>{esc(bk['reviews']['h2'])}</h2><p class="lead">{esc(bk['reviews']['p'])}</p></div>
+  <div class="wall">{cards}</div>
+</section>
+<section class="rev-live"><h2>{esc(r['h2'])}</h2><div class="livebox">{STARS}{ctx.embed(r['iframe'], 'Live Google reviews')}</div></section>
 {cta(ctx, r['rate']['text'][0], r['rate']['text'][1], first=rate)}'''
     return layout(ctx, r['meta'], body, '/reviews/')
 
 
 def page_booking(ctx, d):
-    """The booking page. Its main button must be <button type="button" data-demo-book>: the demo never books anything."""
+    """The booking page. Its main button must be <button type="button" data-demo-book>: the demo never books anything.
+    First screen: the promise, the button, and a clipboard with what the visitor can count on."""
     b = d['booking']
     band = ''.join('<li>%s</li>' % esc(x) for x in _re.findall(r'<strong>(.*?)</strong>', b['band']))
-    body = f'''<section class="page-header">
-  <div class="page-header-copy">
+    lead_in = plain(b['band'].split('<strong>')[0]).strip()
+    book = '<button class="button big" type="button" data-demo-book><span>%s</span>%s</button>' % (esc(b['btn']), ARROW)
+    body = f'''<section class="bk-top">
+  <div class="bk-copy">
     {crumbs(ctx, [('', 'Book Online')])}
     <h1>{esc(b['h1'])}</h1>
     <p class="lead">{esc(b['promise'])}</p>
-    <p class="actions"><button class="button" type="button" data-demo-book><span>{esc(b['btn'])}</span>{ARROW}</button> {call_link()} <a class="more" href="{esc(b['wa'])}" target="_blank" rel="noopener"><span>Chat on WhatsApp</span>{ARROW}</a></p>
+    <p class="actions">{book} {call_link()}</p>
     <p class="note">{esc(b['note'])}</p>
-    <p class="note rating">{STARS} {esc(b['rating'])}</p>
-    <ul class="trust">{''.join('<li>%s</li>' % esc(x) for x in b['assurances'])}</ul>
   </div>
-  <div class="page-art">{spot('clipboard', 'l')}</div>
+  <div class="clip">
+    <span class="clip-top" aria-hidden="true"></span>
+    <p class="rating">{STARS} <span>{esc(b['rating'])}</span></p>
+    {check_list(ctx, [esc(x) for x in b['assurances']])}
+    <p class="clip-foot"><a class="more" href="{esc(b['wa'])}" target="_blank" rel="noopener"><span>Chat on WhatsApp</span>{ARROW}</a></p>
+  </div>
 </section>
-{section(b['steps']['h2'], step_list(b['steps']['items']), '', esc(b['steps']['p']))}
-{section('Before and After', before_after(ctx, d), '', 'Drag the slider to see the difference.', 'split')}
-{section(b['included']['h2'], check_list(ctx, b['included']['items']) + '<p class="note">%s</p>' % esc(b['included']['note']), '', esc(b['included']['p']), 'split')}
-{section(b['reviews']['h2'], review_list(b['reviews']) + '<p class="band-label">Proudly serving</p><ul class="trust">%s</ul>' % band, '', '%s %s. %s' % (esc(b['reviews']['score']), esc(b['reviews']['count']), more_link(ctx, '/reviews/', 'Read all reviews')))}
-{section(b['faq']['h2'], faq_list(ctx, b['faq']['items'], 'booking-faq'), '', esc(b['faq']['p']), 'split')}
+<section class="process bk-steps">
+  <div class="duo-head"><h2>{esc(b['steps']['h2'])}</h2><p class="lead">{esc(b['steps']['p'])}</p></div>
+  {step_run(b['steps']['items'])}
+</section>
+<section class="bk-inc">
+  <div class="bk-inc-copy"><h2>{esc(b['included']['h2'])}</h2><p class="lead">{esc(b['included']['p'])}</p>
+    {check_list(ctx, [esc(x) for x in b['included']['items']])}
+    <p class="note">{esc(b['included']['note'])}</p></div>
+  <div class="bk-inc-job"><h2>Before and After</h2><p>Drag the slider to see the difference.</p>{before_after(ctx, d)}</div>
+</section>
+<section class="bk-talk">
+  <div class="duo-head"><h2>{esc(b['reviews']['h2'])}</h2>
+    <div><p class="lead">{esc(b['reviews']['p'])}</p><p class="bk-score"><b>{esc(b['reviews']['score'])}</b> {esc(b['reviews']['count'])} {more_link(ctx, '/reviews/', 'Read all reviews')}</p></div></div>
+  <div class="talkrow" data-row tabindex="0" role="group" aria-label="Customer reviews">{''.join(review_card(x) for x in b['reviews']['items'])}</div>
+  <div class="talkbar"><button type="button" class="round" data-row-prev aria-label="Previous reviews">{chev(True)}</button><button type="button" class="round" data-row-next aria-label="Next reviews">{chev()}</button>
+    <p>{esc(lead_in)}</p><ul class="trust">{band}</ul></div>
+</section>
+<section class="bk-faq">
+  <div><h2>{esc(b['faq']['h2'])}</h2><p class="lead">{esc(b['faq']['p'])}</p></div>
+  {faq_list(ctx, b['faq']['items'], 'booking-faq')}
+</section>
 {cta(ctx, b['final']['h2'], b['final']['p'], btn=b['btn'], demo_book=True)}'''
     return layout(ctx, b['meta'], body)
 
 
 def page_contact(ctx, d):
-    """The contact form. The demo guard stops it from sending. Keep every field, its label and its id."""
+    """The contact form. The demo guard stops it from sending. Keep every field, its label and its id.
+    The duct on top of the form clears as the required fields are filled in."""
     c = d['contact']
-    ways = ''.join('<div><dt>%s</dt><dd><a href="%s"%s>%s</a> <span>%s</span></dd></div>' % (
-        esc(w['label']), esc(w['href']), ' target="_blank" rel="noopener"' if w['href'].startswith('http') else '', esc(w['big']), esc(w['desc'])) for w in c['ways'])
-    body = page_header(ctx, [('', 'Contact')], c['h1'], '', actions=False) + f'''
-<section class="section plain contact">
-  <div>
-    <h2>{esc(c['form_h2'])}</h2><p class="lead">{esc(c['form_note'])}</p>
+    icon = {'tel': HANDSET, 'mai': '<svg class="handset" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false"><rect x="3" y="5.5" width="18" height="13" rx="2.5"/><path d="m4 7.5 8 6 8-6"/></svg>',
+            'htt': '<svg class="handset" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false"><path d="M4 7a3 3 0 0 1 3-3h10a3 3 0 0 1 3 3v7a3 3 0 0 1-3 3h-6l-4.5 3.5V17A3 3 0 0 1 4 14Z"/></svg>'}
+    ways = ''.join('<div><dt><span class="spot" aria-hidden="true">%s</span>%s</dt><dd><a href="%s"%s>%s</a><span>%s</span></dd></div>' % (
+        icon.get(w['href'][:3], HANDSET), esc(w['label']), esc(w['href']), ' target="_blank" rel="noopener"' if w['href'].startswith('http') else '',
+        esc(w['big']).replace('@', '<wbr>@'), esc(w['desc'])) for w in c['ways'])
+
+    def pick(i, v, name, ic):
+        return '<label class="pick"><input type="checkbox" id="%s" name="service" value="%s">%s<span>%s</span></label>' % (i, v, spot(ic), name)
+    body = f'''<section class="touch">
+  <div class="touch-copy">
+    {crumbs(ctx, [('', 'Contact')])}
+    <h1>{esc(c['h1'])}</h1>
+    <h2>Other Ways to Reach Us</h2>
+    <dl class="ways">{ways}</dl>
+  </div>
+  <div class="formcard">
+    <div class="form-run" data-formrun aria-hidden="true"><span class="run-bore"><span class="run-clean"></span></span><span class="run-travel"><span class="run-brush">{BRUSH_ICON}</span></span></div>
+    <h2>{esc(c['form_h2'])}</h2>
+    <p class="note">{esc(c['form_note'])}</p>
     <form class="form" id="contact-form" novalidate>
-      <div class="field"><label for="name">Full Name *</label><input id="name" name="name" type="text" autocomplete="name" required></div>
-      <div class="field"><label for="email">Email *</label><input id="email" name="email" type="email" autocomplete="email" required></div>
+      <div class="field wide"><label for="name">Full Name *</label><input id="name" name="name" type="text" autocomplete="name" required></div>
+      <div class="field wide"><label for="email">Email *</label><input id="email" name="email" type="email" autocomplete="email" required></div>
       <div class="field"><label for="phone">Phone *</label><input id="phone" name="phone" type="tel" autocomplete="tel" required></div>
-      <div class="field"><label for="phone2">Confirm Phone *</label><input id="phone2" name="phone2" type="tel" required></div>
+      <div class="field"><label for="phone2">Confirm Phone *</label><input id="phone2" name="phone2" type="tel" autocomplete="tel" required></div>
       <div class="field"><label for="zip">ZIP code *</label><input id="zip" name="zip" type="text" inputmode="numeric" autocomplete="postal-code" required></div>
-      <fieldset><legend>Which service do you need? (select at least one) *</legend>
-        <label><input type="checkbox" id="svc-cleaning" name="service" value="cleaning"> <span>Dryer Vent Cleaning</span></label>
-        <label><input type="checkbox" id="svc-repair" name="service" value="repair"> <span>Repair</span></label>
-        <label><input type="checkbox" id="svc-install" name="service" value="install"> <span>New Installation</span></label>
+      <fieldset class="wide"><legend>Which service do you need? (select at least one) *</legend>
+        <div class="picks">{pick('svc-cleaning', 'cleaning', 'Dryer Vent Cleaning', 'brush')}{pick('svc-repair', 'repair', 'Repair', 'clamp')}{pick('svc-install', 'install', 'New Installation', 'hood')}</div>
       </fieldset>
-      <div class="field"><label for="message">How can we help? (optional)</label><textarea id="message" name="message" rows="5"></textarea></div>
-      <button class="button" type="submit"><span>{esc(c['submit'])}</span>{ARROW}</button>
+      <div class="field wide"><label for="message">How can we help? (optional)</label><textarea id="message" name="message" rows="4"></textarea></div>
+      <button class="button big wide" type="submit"><span>{esc(c['submit'])}</span>{ARROW}</button>
     </form>
   </div>
-  <div><h2>Other Ways to Reach Us</h2><dl class="ways">{ways}</dl></div>
 </section>
 {cta(ctx, c['skip'], btn=c['skip_btn'])}'''
     return layout(ctx, c['meta'], body, '/contact/')
 
 
 def page_thanks(ctx, d):
+    """The vent is clear: sky, the open flap, the air running. Then what happens next."""
     t = d['thanks']
-    body = page_header(ctx, [('', 'Thank You')], t['h1'], t['sub'], actions=False) + f'''
-{section(t['next']['h2'], step_list(t['next']['steps']), '', esc(t['next']['p']))}
-{section(t['tips']['h2'], check_list(ctx, t['tips']['items']), '', esc(t['tips']['p']), 'split')}
+    body = f'''<section class="booked">
+  <div class="done-copy">
+    {crumbs(ctx, [('', 'Thank You')])}
+    <h1>{esc(t['h1'])}</h1>
+    <p class="lead">{esc(t['sub'])}</p>
+  </div>
+  <div class="done-art">{spot('check', 'l')}</div>
+  <span class="duct flow" aria-hidden="true"></span>
+</section>
+<section class="process">
+  <div class="duo-head"><h2>{esc(t['next']['h2'])}</h2><p class="lead">{esc(t['next']['p'])}</p></div>
+  {step_run(t['next']['steps'])}
+</section>
+<section class="tips">
+  <div class="tips-head"><h2>{esc(t['tips']['h2'])}</h2><p class="lead">{esc(t['tips']['p'])}</p></div>
+  <ul class="stations">{''.join('<li><i aria-hidden="true"></i><h3>%s</h3><p>%s</p></li>' % (ctx.rich(h), ctx.rich(x)) for h, x in map(split_strong, t['tips']['items']))}</ul>
+</section>
 {cta(ctx, t['help']['h'], t['help']['p'], first='<a class="button" href="%s"><span>Call %s</span>%s</a>' % (TEL, PHONE, ARROW))}'''
     return layout(ctx, t['meta'], body)
 
 
+def lost():
+    """404 built from duct. The run takes a wrong turn: the brush goes round and round in the zero, and the way on
+    leaves the page at the right."""
+    zero = 'M330 150a110 110 0 0 1 220 0v40a110 110 0 0 1-220 0Z'
+
+    def tube(p, cls=''):
+        return '<path class="t-out" d="%s"/><path class="t-in%s" d="%s"/>' % (p, cls, p)
+
+    def four(x, end):
+        return tube('M%d 90V300' % (x + 120), ' dusty') + tube('M%d 40V170Q%d 200 %d 200H%d' % (x, x, x + 30, end), ' dusty')
+    clumps = ''.join('<g class="li ns" transform="translate(%d %d) scale(%s)"><circle r="12"/><circle cx="-12" cy="5" r="8"/><circle cx="11" cy="6" r="9"/><circle cx="2" cy="-9" r="7"/></g>' % c for c in (
+        (62, 112, 1.1), (110, 212, .9), (182, 282, 1), (196, 150, .7), (642, 80, .8), (690, 214, 1), (770, 130, 1), (764, 276, .7), (900, 212, 1), (1080, 216, .7), (1300, 212, 1.1)))
+    caps = ''.join('<rect class="or" x="%d" y="%d" width="%d" height="%d" rx="5"/>' % c for c in (
+        (36, 30, 68, 15), (156, 80, 68, 15), (156, 296, 68, 15), (256, 166, 15, 68), (616, 30, 68, 15), (736, 80, 68, 15), (736, 296, 68, 15)))
+    return ill('34 0 800 340', four(70, 262) + tube(zero) + four(650, 3000) + clumps + caps +
+               '<g class="lost-brush">%s</g>' % BRUSH_HEAD, 'lost', 'preserveAspectRatio="xMinYMid meet"')
+
+
 def page_404(ctx, d):
     n = d['notfound']
-    links = '<ul class="outlets link-list">%s</ul>' % ''.join('<li><a class="outlet" href="%s"><i aria-hidden="true"></i><span>%s</span></a></li>' % (ctx.url(l['href']), esc(l['title'])) for l in n['popular']['links'])
-    body = f'''<section class="page-header">
-  <div class="page-header-copy">
-    <p class="label">Error 404</p>
+    links = ''.join('<li><a class="outlet" href="%s"><i aria-hidden="true"></i><span>%s</span></a></li>' % (ctx.url(l['href']), esc(l['title'])) for l in n['popular']['links'])
+    body = f'''<section class="wrong">
+  <div class="wrong-art">{lost()}</div>
+  <div class="wrong-copy">
     <h1>{esc(n['h1'])}</h1>
-    <p class="lead">{esc(n['sub'])}</p>
-    <p class="actions"><a class="button" href="{ctx.url('/')}"><span>Back to Home</span>{ARROW}</a> {more_link(ctx, '/services/', 'View Services')}</p>
+    <div><p class="lead">{esc(n['sub'])}</p>
+    <p class="actions"><a class="button" href="{ctx.url('/')}"><span>Back to Home</span>{ARROW}</a> {more_link(ctx, '/services/', 'View Services')}</p></div>
   </div>
-  <div class="page-art">{spot('cap', 'l')}</div>
 </section>
-{section(n['popular']['h2'], links, '', esc(n['popular']['p']), 'split')}
+<section class="popular">
+  <div><h2>{esc(n['popular']['h2'])}</h2><p class="lead">{esc(n['popular']['p'])}</p></div>
+  <ul class="outlets">{links}</ul>
+</section>
 {cta(ctx, n['strip']['h2'], n['strip']['p'], btn='Book Online Now')}'''
     return layout(ctx, n['meta'], body)
