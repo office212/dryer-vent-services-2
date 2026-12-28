@@ -95,8 +95,10 @@ One language: things are handled. Nothing fades up on scroll.
 - The header is the plate and a Menu button; it scrolls away. A dock (Menu, Call, Book) slides up after the first
   screen and leaves before the footer.
 - The menu is a paper index sheet sliding down over the page: eight links in Antonio, Book and Call pinned below.
-- The process reel turns vertical: film down the left edge, captions on the right.
-- Cards become rows (print left, text right). Stack cards are swiped. Lists are single column, rows 48px or more.
+- The process reel stays a reel: film and captions are pulled sideways, one frame at a time, the next one peeking in.
+- The loupe lies on the hero sheet and can be picked up with a finger; it rides above the fingertip.
+- The homepage stays within nine 844px screens: section padding 36px, service cards with an 82px print, areas in two columns.
+- Cards become rows (print left, text right). Stack cards are swiped. List rows are 48px or more.
 
 ## 7. The signature interaction: the loupe
 
@@ -104,7 +106,7 @@ One language: things are handled. Nothing fades up on scroll.
 clone of `.sheet-body`, scaled 2.2x and translated so that the point under the pointer sits at the centre of the lens.
 Because it is a clone, the loupe magnifies everything truly: frames across their edges, the edge print, the grease ring,
 the typed header. The film is desaturated; in the lens the photo is in full colour, so the loupe is where a frame comes
-alive. On the hero sheet the loupe rests on the lower right corner before anyone touches it (the invitation), glides to
+alive. On the hero sheet it first passes once over the ringed pair, then rests on the lower right corner (the invitation); it glides to
 the pointer when it enters the sheet and goes back to rest when it leaves. The native cursor is hidden over the sheet;
 the lens never takes pointer events, so a click always lands on the frame under the pointer.
 Keyboard: frames are links; focus moves the loupe to the focused frame; arrow keys walk the sheet; Enter opens the print.

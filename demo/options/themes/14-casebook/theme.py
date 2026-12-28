@@ -383,7 +383,7 @@ def page_home(ctx, d):
     # six strong pairs in job order; the phone shows the first four
     cells = pair_frames(ctx, d, ['ba01', 'ba07', 'ba13', 'ba15', 'ba16', 'ba18'], eager=6, ring='ba07', wide_from=8)
     hero_sheet = sheet(cells, head=''.join('<li>%s</li>' % esc(t) for t in h['trust']),
-                       foot='<p>Choose a frame to enlarge it.</p>' + more_link(ctx, '/gallery/', 'See more photos'), cls='sheet--hero')
+                       foot='<p>Enlarge any frame</p>' + more_link(ctx, '/gallery/', 'See more photos'), cls='sheet--hero')
 
     service_cards = ''
     for i, c in enumerate(si['rows']):
