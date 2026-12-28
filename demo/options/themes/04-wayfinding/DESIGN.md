@@ -33,7 +33,7 @@ Overpass (variable 400 to 900) for everything; Overpass Mono 500/700 for the boa
 | use | size | weight | tracking / leading |
 |---|---|---|---|
 | station sign h1 (home) | clamp(2.5rem, min(8.7vw, 14.4vh), about 7.9rem) | 800 | -0.022em / 0.92 |
-| station sign h1 (inner) | clamp(2.1rem, 5vw, 4.25rem) | 800 | -0.015em / 1.0 |
+| station sign h1 (inner) | clamp(2.1rem, 5vw, 4.25rem) | 800 | -0.018em / 1.0 |
 | section sign h2 | clamp(1.75rem, 3vw, 2.75rem) | 800 | -0.01em / 1.02 |
 | h3 / row titles | 1.25 to 1.75rem | 800 | -0.005em / 1.15 |
 | lead | clamp(1.19rem, 1.6vw, 1.44rem) | 500 | 1.42 |
@@ -74,8 +74,27 @@ Figures are tabular. Nothing under 13px.
 10. **Line map** `.map` + rollsign `.roll`: two lines, twelve stations, an interchange and a station sign. Signature 2.
 11. **Customer information** `.info`: questions as enamel rows that open (details/summary).
 12. **Exit** `.exit`: the red sign band that closes every page and leads to booking; yellow platform edge above the footer.
-Also: `.checks` (arrow list), `.cards` (poster cards for services, areas, articles), `.notice` / `.embed-note`
-(service notice), `.form` fields, `.gallery` tile wall, `.crumbs`.
+Also: `.checks` (check list), `.reasons` (bold lead-in + sentence), `.embed-note` (stand-in panel with a pale line drawing).
+
+## Inner pages (one layout idea each; all start with `station_sign` + `page_top`)
+
+The sign holds crumbs, h1 and an optional module row; the first content hangs directly under it (no empty wall).
+
+| page | idea | classes |
+|---|---|---|
+| services | line directory: each service drawn as its line with its three real process steps as stops | `.routes .route` |
+| service | the line drops out of the bullet in the sign and runs down the page to the exit; reasons, numbered steps and transfers are stops on it | `.trunk`, `.trunk-at`, `.trunk-steps`, `.transfers` |
+| areas | the line map, then both lines as rows of picture stations; on phones the vertical lines replace the map | `.stoprow` |
+| area | sign with the stations of its line (`.platform`; a phone shows three), places served as local lines | `.locals`, `.local-why`, `.coverage-grid` |
+| articles | notice board: one lead, four posters, a two-column list, a field that filters | `.notices .nb`, `.find` |
+| article | white sheet hanging from the sign, max 40em measure; the h2s are stops on a line that fills while reading, on phones a line under the header | `.prose`, `.toc`, `.readline`, `.keep-list` |
+| about | van poster with figures, story beside the way they work, timetable | `.van`, `.story-grid`, `.timetable` |
+| FAQ | the big i and the question rows | `.info-page` |
+| gallery | tiled wall with white grout, seven double tiles (4 / 10 / 17 / 22 / 31 / 34 / 41); full-height lightbox with keys, arrows, swipe, Escape | `.gallery .shot`, `.lightbox` |
+| reviews | figures in the sign module, ten car cards in columns, stand-in | `.figures`, `.reviews` |
+| booking | ticket machine: steel frame, big red key, two white keys | `.machine`, `.mkey` |
+| contact | white form sheet, service choices with their bullets, three signs for the other ways | `.sheet`, `.form`, `.way` |
+| thanks / 404 | arrival check / flaps and a line that runs into a buffer stop | `.arrived`, `.e404`, `.deadend`, `.lost-stops` |
 
 ## Motion (brisk, mechanical, transform/opacity only)
 

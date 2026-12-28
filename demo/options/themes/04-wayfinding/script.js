@@ -478,16 +478,100 @@
     }
   });
 
-  /* ---------------------------------------------------------------- gallery: open a photo large */
-  var box = $('dialog.lightbox');
-  if (box && box.showModal) $$('.gallery .shot').forEach(function (b) {
-    b.addEventListener('click', function () {
-      var im = $('img', b), big = $('img', box);
-      big.src = im.currentSrc || im.src;
-      big.alt = im.alt;
-      $('p', box).textContent = im.alt;
-      box.showModal();
+  /* ---------------------------------------------------------------- gallery: open a photo large, walk along the wall */
+  (function () {
+    var box = $('dialog.lightbox'), shots = $$('.gallery .shot');
+    if (!box || !box.showModal || !shots.length) return;
+    var frame = $('.lightbox-frame', box), cap = $('.lightbox-cap', box), count = $('.count', box), at = 0, sx = null, sy = 0;
+    function put(i, dir) {
+      at = (i + shots.length) % shots.length;
+      var im = $('img', shots[at]), old = $('img', frame), nu = new Image();
+      nu.width = im.getAttribute('width'); nu.height = im.getAttribute('height');
+      nu.alt = im.alt; nu.draggable = false; nu.src = im.src;
+      frame.replaceChild(nu, old);
+      if (dir && !reduce && canAnimate) nu.animate([{ transform: 'translateX(' + 36 * dir + 'px)', opacity: 0 }, { transform: 'none', opacity: 1 }], { duration: 200, easing: EASE });
+      cap.textContent = $('span', shots[at]).textContent;
+      count.textContent = 'Photo ' + (at + 1) + ' of ' + shots.length;
+      [at + 1, at - 1].forEach(function (k) { new Image().src = $('img', shots[(k + shots.length) % shots.length]).src; });
+    }
+    shots.forEach(function (b, i) {
+      b.addEventListener('click', function () { put(i, 0); box.showModal(); root.classList.add('lightbox-open'); });
     });
+    $('.lightbox-prev', box).addEventListener('click', function () { put(at - 1, -1); });
+    $('.lightbox-next', box).addEventListener('click', function () { put(at + 1, 1); });
+    $('.lightbox-close', box).addEventListener('click', function () { box.close(); });
+    box.addEventListener('close', function () { root.classList.remove('lightbox-open'); shots[at].focus(); });
+    box.addEventListener('click', function (e) { if (e.target === box) box.close(); });
+    box.addEventListener('keydown', function (e) {
+      if (e.key === 'ArrowRight') put(at + 1, 1); else if (e.key === 'ArrowLeft') put(at - 1, -1);
+      else if (e.key === 'Home') put(0, -1); else if (e.key === 'End') put(shots.length - 1, 1); else return;
+      e.preventDefault();
+    });
+    frame.addEventListener('pointerdown', function (e) { sx = e.button ? null : e.clientX; sy = e.clientY; });
+    frame.addEventListener('pointercancel', function () { sx = null; });
+    frame.addEventListener('pointerup', function (e) {
+      if (sx === null) return;
+      var dx = e.clientX - sx, dy = e.clientY - sy;
+      sx = null;
+      if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)) put(at + (dx < 0 ? 1 : -1), dx < 0 ? 1 : -1);
+    });
+  })();
+
+  /* ---------------------------------------------------------------- articles: find a notice */
+  (function () {
+    var field = $('#find'), list = $('#notices'), out = $('.find-count');
+    if (!field || !list) return;
+    var items = $$('.nb', list), texts = items.map(function (n) { return n.textContent.toLowerCase(); });
+    field.addEventListener('input', function () {
+      var words = field.value.toLowerCase().split(/\s+/).filter(Boolean), n = 0;
+      items.forEach(function (it, i) {
+        var hit = words.every(function (w) { return texts[i].indexOf(w) > -1; });
+        it.hidden = !hit;
+        if (hit) n++;
+      });
+      list.classList.toggle('is-filtered', words.length > 0);
+      out.textContent = words.length ? (n ? n + (n === 1 ? ' article' : ' articles') : 'No article with these words') : '';
+    });
+  })();
+
+  /* ---------------------------------------------------------------- article: the line fills while you read */
+  (function () {
+    var prose = $('.prose'), toc = $('.toc'), hdr = $('.hdr');
+    if (!prose || !toc) return;
+    var links = $$('a', toc), heads = links.map(function (a) { return doc.getElementById(a.getAttribute('href').slice(1)); });
+    var ol = $('ol', toc), bar = el('div', 'readline'), raf = 0;
+    bar.setAttribute('aria-hidden', 'true');
+    bar.appendChild(el('i'));
+    if (hdr) hdr.appendChild(bar);
+    function draw() {
+      raf = 0;
+      var mark = win.innerHeight * 0.4, r = prose.getBoundingClientRect(), now = -1;
+      bar.style.setProperty('--read', clamp((mark - r.top) / r.height, 0, 1).toFixed(3));
+      heads.forEach(function (h, i) { if (h && h.getBoundingClientRect().top <= mark) now = i; });
+      links.forEach(function (a, i) {
+        a.classList.toggle('is-past', i < now); a.classList.toggle('is-now', i === now);
+        if (i === now) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current');
+      });
+      /* between two stops the line fills in proportion to the text between their headings */
+      var f = 0;
+      if (now > -1 && links.length > 1) {
+        var a = heads[now].getBoundingClientRect().top, b = heads[now + 1] ? heads[now + 1].getBoundingClientRect().top : a + 1;
+        f = clamp((now + (heads[now + 1] ? (mark - a) / (b - a) : 0)) / (links.length - 1), 0, 1);
+      }
+      ol.style.setProperty('--read', f.toFixed(3));
+    }
+    function ask() { if (!raf) raf = requestAnimationFrame(draw); }
+    win.addEventListener('scroll', ask, { passive: true });
+    win.addEventListener('resize', ask);
+    draw();
+  })();
+
+  /* ---------------------------------------------------------------- 404: the number on the flaps */
+  $$('[data-flaps]').forEach(function (f) {
+    var t = f.getAttribute('data-flaps');
+    f.setAttribute('aria-label', t);
+    f.setAttribute('role', 'img');
+    f.textContent = '';
+    t.split('').forEach(function (ch, i) { var c = makeFlap(); f.appendChild(c); setFlap(c, reduce || !canAnimate ? ch : '9'); flipTo(c, ch, 250 + i * 160, 6, 110); });
   });
-  if (box) box.addEventListener('click', function (e) { if (e.target === box) box.close(); });
 })();

@@ -7,7 +7,7 @@ templates. Every page is built from the shared pieces in the first half of the f
     layout(ctx, d, meta, body, current)   the document: header sign, phone directory, footer
     bullet(slug) / line_label(...)        route bullet of a service (always followed by its name)
     book_link / call_link / more_link     sign buttons and the arrow link
-    page_header(...)                      inner pages: the station sign with crumbs, h1, intro, photo poster
+    station_sign / page_top / intro_row   inner pages: the station sign (crumbs, h1, module row) and what hangs under it
     section(...) / sign_head(...)         a block on the wall under a heading sign
     lines_table / poster / before_after / step_list / plates / check_list / car_cards / line_map / faq_list / cta
 """
@@ -20,26 +20,26 @@ HEAD_EXTRA = '<script>document.documentElement.className += " js";</script>\n'
 # The six lines. Letters come from the service names; none pairs a letter with the colour a real line uses.
 LINES = {'cleaning': 'C', 'repairs': 'R', 'installations': 'N', 'inspection': 'A', 'bird-nest': 'B', 'bird-guard': 'G'}
 
-# The line map is a diagram, not geography. Station positions in a 1000 x 410 box (wide) and a 360 x 500 box (phone),
+# The line map is a diagram, not geography. Station positions in a 1000 x 410 box (wide) and a 360 x 424 box (phone),
 # each with the side its label sits on.
-MAP_BOX = {'d': (1000, 410), 'm': (360, 500)}
+MAP_BOX = {'d': (1000, 410), 'm': (360, 424)}
 MAP_STN = {
-    'staten-island': ((218, 140, 'n'), (150, 100, 'w')),
-    'brooklyn': ((350, 140, 'n'), (150, 160, 'w')),
-    'queens': ((482, 140, 'n'), (150, 220, 'w')),
-    'five-towns': ((614, 140, 'n'), (150, 280, 'w')),
-    'monsey': ((806, 66, 'n'), (110, 396, 'w')),
-    'upstate-ny': ((930, 66, 'n'), (110, 456, 'w')),
-    'lakewood': ((218, 272, 's'), (210, 100, 'e')),
-    'linden': ((350, 272, 's'), (210, 160, 'e')),
-    'clifton': ((482, 272, 's'), (210, 220, 'e')),
-    'edison': ((614, 272, 's'), (210, 280, 'e')),
-    'teaneck': ((806, 346, 's'), (250, 396, 'e')),
-    'fair-lawn': ((930, 346, 's'), (250, 456, 'e')),
+    'staten-island': ((218, 140, 'n'), (150, 90, 'w')),
+    'brooklyn': ((350, 140, 'n'), (150, 140, 'w')),
+    'queens': ((482, 140, 'n'), (150, 190, 'w')),
+    'five-towns': ((614, 140, 'n'), (150, 240, 'w')),
+    'monsey': ((806, 66, 'n'), (110, 342, 'w')),
+    'upstate-ny': ((930, 66, 'n'), (110, 392, 'w')),
+    'lakewood': ((218, 272, 's'), (210, 90, 'e')),
+    'linden': ((350, 272, 's'), (210, 140, 'e')),
+    'clifton': ((482, 272, 's'), (210, 190, 'e')),
+    'edison': ((614, 272, 's'), (210, 240, 'e')),
+    'teaneck': ((806, 346, 's'), (250, 342, 'e')),
+    'fair-lawn': ((930, 346, 's'), (250, 392, 'e')),
 }
 MAP_PATHS = {
     'd': {'ny': 'M150 140H658L732 66H930', 'nj': 'M150 272H658L732 346H930', 'x': 'M218 140L350 272'},
-    'm': {'ny': 'M150 52V316L110 356V456', 'nj': 'M210 52V316L250 356V456', 'x': 'M150 100L210 160'},
+    'm': {'ny': 'M150 46V266L110 304V392', 'nj': 'M210 46V266L250 304V392', 'x': 'M150 90L210 140'},
 }
 MAP_INTERCHANGE = ('staten-island', 'linden')
 
@@ -187,27 +187,32 @@ def crumbs(ctx, trail):
 
 
 # ------------------------------------------------------------------ signs, sections, posters
-def page_header(ctx, trail, h1, sub='', photo=None, actions=True, btn='Book Now', extra='', mark='', wide=False, demo_book=False, after=''):
-    """Top of every inner page: the station sign (crumbs, optional bullet or line tag, the page's h1, an arrow),
-    then on the wall the intro line, the actions and, where the live page has one, the photo as a poster."""
-    primary = demo_book_button(btn) if demo_book else book_link(ctx, btn)
-    act = '<p class="actions">%s%s</p>' % (primary, call_link()) if actions else ''
-    pic = ''
-    if photo:
-        pic = '<figure class="poster station-photo%s">%s</figure>' % (' poster--wide' if wide else '', ctx.img(photo, lazy=False))
-    copy = ''
-    if sub or extra or act or after:
-        copy = '<div class="station-copy">%s%s%s%s</div>' % (extra, '<p class="lead">%s</p>' % esc(sub) if sub else '', act, after)
-    wall = '<div class="station-wall%s">%s%s</div>' % (' has-photo' if pic else '', copy, pic) if (copy or pic) else ''
-    return f'''<section class="station">
+def station_sign(ctx, trail, h1, mark='', module='', cls='', dir='s'):
+    """The station sign of every inner page: crumbs, an optional bullet or line tag, the page's h1, an arrow, and
+    an optional module row along the bottom edge (the other lines, the stations of a line, the figures ...)."""
+    title = esc(h1).replace(' ?', '&nbsp;?')
+    return f'''<div class="sign sign--station{' ' + cls if cls else ''}">
+      <div class="station-main">
+        {crumbs(ctx, trail) if trail else ''}
+        <div class="station-title">{mark}<h1>{title}</h1>{arrow(dir)}</div>
+      </div>
+      {'<div class="station-module">%s</div>' % module if module else ''}
+    </div>'''
+
+
+def page_top(sign, wall='', cls=''):
+    """Top of an inner page: the station sign, and directly under it on the wall whatever that page needs first."""
+    return '''<section class="station%s">
   <div class="wrap">
-    <div class="sign sign--station">
-      {crumbs(ctx, trail) if trail else ''}
-      <div class="station-title">{mark}<h1>{esc(h1)}</h1>{arrow('s')}</div>
-    </div>
-    {wall}
+    %s
+    %s
   </div>
-</section>'''
+</section>''' % (' ' + cls if cls else '', sign, wall)
+
+
+def intro_row(ctx, sub, actions=True, btn='Book Now'):
+    """The intro line with the two sign buttons beside it."""
+    return '<div class="intro-row"><p class="lead">%s</p>%s</div>' % (esc(sub), '<p class="actions">%s%s</p>' % (book_link(ctx, btn), call_link()) if actions else '')
 
 
 def sign_head(title, lead='', dir='s', inv=False, extra=''):
@@ -225,17 +230,6 @@ def section(title, body, sid='', lead='', cls='', dir='s'):
   {body}
   </div>
 </section>'''
-
-
-def block(body, cls=''):
-    """A section without its own heading."""
-    return '<section class="section%s"><div class="wrap">%s</div></section>' % (' ' + cls if cls else '', body)
-
-
-def poster(ctx, im, cap='', cls='', lazy=True):
-    """The one photo treatment: a framed poster with an optional caption plate."""
-    return '<figure class="poster%s"><div class="poster-frame">%s</div>%s</figure>' % (
-        ' ' + cls if cls else '', ctx.img(im, lazy=lazy), '<figcaption class="poster-cap">%s</figcaption>' % cap if cap else '')
 
 
 def cta(ctx, h2, p='', btn='Book Now', first=None, demo_book=False, sid=''):
@@ -258,6 +252,8 @@ def faq_list(ctx, items, name):
     out = []
     for i, it in enumerate(items):
         ans = ''.join('<p>%s</p>' % ctx.rich(a) for a in it['a'])
+        if it.get('points'):
+            ans += '<ul>%s</ul>' % ''.join('<li>%s</li>' % ctx.rich(x) for x in it['points'])
         out.append('<details name="%s"%s><summary><span>%s</span><i class="info-mark" aria-hidden="true"></i></summary><div class="answer">%s</div></details>' % (
             name, ' open' if i == 0 else '', esc(it['q']), ans))
     return '<div class="info">%s</div>' % ''.join(out)
@@ -323,14 +319,9 @@ def step_list(items, slug=''):
     return '<ol class="strip%s" style="--n:%d">%s</ol>' % (' strip--' + letter.lower() if letter else '', len(items), stops)
 
 
-def card_grid(ctx, items, eager=0):
-    """Poster cards with photo, title and one line: services (with their bullet), areas, articles."""
-    out = []
-    for i, c in enumerate(items):
-        b = bullet(slug_of(c['href'])) if c['href'].startswith('/services/') else ''
-        out.append('<a class="card" href="%s"><span class="poster card-photo"><span class="poster-frame">%s</span></span><strong class="card-title">%s<span>%s</span></strong><span class="card-desc">%s</span>%s</a>' % (
-            ctx.url(c['href']), ctx.img(c['img'], lazy=i >= eager), b, esc(c['title']), esc(c['desc']), ARROW))
-    return '<div class="cards">%s</div>' % ''.join(out)
+def index_rows(d):
+    """The services index rows by slug."""
+    return {slug_of(r['href']): r for r in d['services_index']['rows']}
 
 
 def lines_table(ctx, rows, eager=0):
@@ -451,7 +442,7 @@ def page_home(ctx, d):
       <div class="hero-copy">
         <p class="lead">{esc(h['sub'])}</p>
         <p class="actions">{book_link(ctx)}{call_link()}</p>
-        <p class="rating">{stars()}{''.join('<span>%s</span> ' % esc(x) for x in bk['rating'].split(' · '))}</p>
+        <p class="rating">{stars()}{'<span>%s</span> <span class="rating-n">%s</span>' % tuple(esc(x) for x in bk['rating'].split(' · '))}</p>
       </div>
       {flap_board(d)}
     </div>
@@ -537,73 +528,176 @@ def page_home(ctx, d):
     return layout(ctx, d, h['meta'], body, '/')
 
 
-def page_services(ctx, d):
-    si = d['services_index']
-    body = page_header(ctx, [('', 'Services')], si['h1'], si['sub']) + f'''
-{block(lines_table(ctx, si['rows'], eager=3), 'lines-sec')}
-<section class="section band-black ba-sec">
+def ba_band(ctx, d):
+    """The before/after posters as a black band (services, gallery, booking)."""
+    return f'''<section class="section band-black ba-sec">
   <div class="wrap ba-grid">
     <div class="ba-side">{sign_head('Before and After', dir='', inv=True)}</div>
     {before_after(ctx, d)}
   </div>
-</section>
+</section>'''
+
+
+def page_services(ctx, d):
+    """The line directory: every service drawn as its line, with the stops of its real process on it."""
+    si = d['services_index']
+    steps = {s['slug']: s['process']['steps'] for s in d['services']}
+    out = []
+    for i, r in enumerate(si['rows']):
+        slug = slug_of(r['href'])
+        stops = ''.join('<span class="route-stop"><i aria-hidden="true"></i><span>%s</span></span> ' % esc(x['h']) for x in steps[slug])
+        out.append(f'''<li class="route" style="--line: var(--{LINES[slug].lower()})"><a href="{ctx.url(r['href'])}">
+      <span class="route-main">{bullet(slug)}<strong class="route-name">{esc(r['title'])}</strong><span class="route-desc">{esc(r['desc'])}</span></span>
+      <span class="route-stops">{stops}</span>
+      <span class="route-photo poster"><span class="poster-frame">{ctx.img(r['img'], lazy=i > 1)}</span></span>
+      <span class="route-go">{ARROW}</span>
+    </a></li>''')
+    body = page_top(station_sign(ctx, [('', 'Services')], si['h1']), intro_row(ctx, si['sub']) + '<ul class="routes">%s</ul>' % ''.join(out)) + f'''
+{ba_band(ctx, d)}
 {cta(ctx, d['about']['cta']['h2'])}'''
     return layout(ctx, d, si['meta'], body, '/services/')
 
 
+def reasons(ctx, items):
+    """Reasons with a bold lead-in ("<strong>Fire Prevention:</strong> ...") as a two-column list: what, and why."""
+    import re as _re
+    out = []
+    for it in items:
+        m = _re.match(r'\s*<strong>(.*?)</strong>\s*(.*)$', it, _re.S)
+        out.append('<li><strong>%s</strong> <span>%s</span></li>' % (ctx.rich(m.group(1)), ctx.rich(m.group(2))) if m else '<li><span>%s</span></li>' % ctx.rich(it))
+    return '<ul class="reasons">%s</ul>' % ''.join(out)
+
+
 def page_service(ctx, d, s):
-    """One of the six services: a line page. s['why'] = h2, p[], list[], img.  s['process'] = h2, p, steps[].  s['cta'] = h2, btn."""
-    others = [r for r in d['services_index']['rows'] if not r['href'].endswith('/%s/' % s['slug'])]
-    why = ''.join('<p>%s</p>' % ctx.rich(p) for p in s['why']['p']) + check_list(ctx, s['why']['list'])
-    body = page_header(ctx, [('/services/', 'Services'), ('', s['h1'])], s['h1'], s['sub'], photo=s['why']['img'], mark=bullet(s['slug'], 'bullet--xl')) + f'''
-{section(s['why']['h2'], '<div class="prose-block">%s</div>' % why)}
-{section(s['process']['h2'], '<div class="strip-panel">%s</div>' % step_list(s['process']['steps'], s['slug']), '', esc(s['process']['p']))}
-{section(d['services_index']['h1'], card_grid(ctx, others[:3]) + '<p class="sec-more">%s</p>' % more_link(ctx, '/services/', 'View All Services'))}
+    """One of the six services: a line page. The line drops out of the bullet in the sign and runs down the page;
+    the reasons, the numbered steps of the process and the transfers to the other lines are stops on it."""
+    rows = d['services_index']['rows']
+    letter = LINES[s['slug']].lower()
+    name = index_rows(d)[s['slug']]['title']
+    others = ''.join('<li><a href="%s">%s<span>%s</span>%s</a></li>' % (ctx.url(r['href']), bullet(slug_of(r['href'])), esc(r['title']), ARROW) for r in rows if slug_of(r['href']) != s['slug'])
+    steps = ''.join('<li><span class="stop-dot" aria-hidden="true">%d</span><h3>%s</h3><p>%s</p></li>' % (i + 1, esc(x['h']), esc(x['p'])) for i, x in enumerate(s['process']['steps']))
+    im = s['why']['img']
+    body = page_top(station_sign(ctx, [('/services/', 'Services'), ('', name)], s['h1'], bullet(s['slug'], 'bullet--xl')), cls='station--line') + f'''
+<div class="wrap"><div class="trunk" style="--line: var(--{letter})">
+  <div class="trunk-top">
+    <div class="trunk-intro">
+      <p class="lead">{esc(s['sub'])}</p>
+      <p class="actions">{book_link(ctx)}{call_link()}</p>
+    </div>
+    <figure class="poster trunk-photo"><div class="poster-frame">{ctx.img(im, lazy=False)}</div><figcaption class="poster-cap">{line_label(s['slug'], name)}</figcaption></figure>
+    <section class="trunk-why trunk-at">
+      {sign_head(s['why']['h2'])}
+      {''.join('<p class="trunk-p">%s</p>' % ctx.rich(p) for p in s['why']['p'])}
+      {reasons(ctx, s['why']['list'])}
+    </section>
+  </div>
+  <section class="trunk-at">
+    {sign_head(s['process']['h2'], esc(s['process']['p']))}
+    <ol class="trunk-steps">{steps}</ol>
+  </section>
+  <section class="trunk-at trunk-end">
+    {sign_head(d['services_index']['h1'])}
+    <ul class="transfers">{others}<li class="transfers-all"><a href="{ctx.url('/services/')}"><span>View All Services</span>{ARROW}</a></li></ul>
+  </section>
+</div></div>
 {cta(ctx, s['cta']['h2'], btn=s['cta']['btn'] or 'Book Now')}'''
     return layout(ctx, d, s['meta'], body, '/services/')
 
 
 def page_areas(ctx, d):
+    """The system map first, then both lines as rows of stations with their pictures."""
     ai = d['areas_index']
-    groups = ''.join(section(g['h2'], card_grid(ctx, g['cards'], eager=3 if i == 0 else 0), '', esc(g['p'])) for i, g in enumerate(ai['groups']))
-    body = page_header(ctx, [('', 'Service Areas')], ai['h1'], ai['sub']) + groups + cta(ctx, d['about']['cta']['h2'])
+    out = ''
+    for gi, (key, g) in enumerate(zip(('ny', 'nj'), ai['groups'])):
+        cards = ''.join('<li><a href="%s"><span class="stn-dot" aria-hidden="true"></span><span class="poster"><span class="poster-frame">%s</span></span><strong>%s</strong><span class="stoprow-desc">%s</span></a></li>' % (
+            ctx.url(c['href']), ctx.img(c['img']), esc(c['title']), esc(c['desc'])) for c in g['cards'])
+        out += f'''<section class="section stoprow-sec">
+  <div class="wrap">
+  {sign_head(g['h2'], esc(g['p']))}
+  <ul class="stoprow stoprow--{key}">{cards}</ul>
+  </div>
+</section>
+'''
+    body = page_top(station_sign(ctx, [('', 'Service Areas')], ai['h1']), intro_row(ctx, ai['sub']) + '<div class="areas-map">%s</div>' % line_map(ctx, ai['groups']).replace('<h3>', '<h2>').replace('</h3>', '</h2>')) + out + cta(ctx, d['about']['cta']['h2'])
     return layout(ctx, d, ai['meta'], body, '/areas/')
 
 
+def platform(ctx, d, slug):
+    """The bottom module of an area's station sign: the stations of its line, this one marked. A phone shows the
+    three around it."""
+    for key, g in zip(('ny', 'nj'), d['areas_index']['groups']):
+        cards = g['cards']
+        at = next((i for i, c in enumerate(cards) if slug_of(c['href']) == slug), -1)
+        if at < 0:
+            continue
+        lo = min(max(at - 1, 0), len(cards) - 3)
+        out = ''
+        for i, c in enumerate(cards):
+            near = ' class="is-near"' if lo <= i < lo + 3 else ''
+            short = esc(c['title'].split(',')[0])
+            inner = '<i class="stn-dot" aria-hidden="true"></i><span>%s</span>' % short
+            out += '<li%s>%s</li>' % (near, '<span class="platform-at" aria-current="true">%s</span>' % inner if i == at else '<a href="%s">%s</a>' % (ctx.url(c['href']), inner))
+        return '<ol class="platform platform--%s" aria-label="%s">%s</ol>' % (key, esc(g['h2']), out)
+    return ''
+
+
 def page_area(ctx, d, a):
-    """One of the twelve areas: a station page. a['label'], a['photo'] (photo name), a['btn'], a['serve'] = h2, p, zones[{name, places[]}],
-    a['why'] = h3, list[], btn.  a['map'] = h2, p, src (a Google map on the live site)."""
+    """One of the twelve areas: a station page. The places served are the stops of small local lines."""
     key, line_name = area_line(d, a['slug'])
-    zones = '<dl class="zones">%s</dl>' % ''.join('<div><dt>%s</dt><dd>%s</dd></div>' % (esc(z['name']), ', '.join(esc(p) for p in z['places'])) for z in a['serve']['zones'])
-    extra = '<p class="label">%s</p>' % esc(a['label']) if a['label'] else ''
-    mark = tag(key, line_name) if key else ''
-    body = page_header(ctx, [('/areas/', 'Service Areas'), ('', a['h1'])], a['h1'], a['sub'], photo=a['photo'], extra=extra, btn=a['btn'] or 'Book Now', mark=mark, wide=True) + f'''
-{section(a['serve']['h2'], zones, '', esc(a['serve']['p']))}
-{section(a['why']['h3'], check_list(ctx, a['why']['list']) + '<p class="actions">%s</p>' % book_link(ctx, a['why']['btn'] or 'Book Now'))}
-{section(a['map']['h2'], ctx.embed(a['map']['src'], 'Map of the coverage area'), '', esc(a['map']['p']))}
-{section(d['areas_index']['h1'], area_groups(ctx, d['areas_index']['groups'], skip=a['slug']))}
+    card = next(c for g in d['areas_index']['groups'] for c in g['cards'] if slug_of(c['href']) == a['slug'])
+    zones = ''.join('<div class="local"><h3>%s</h3><ul>%s</ul></div>' % (esc(z['name']), ''.join('<li>%s</li>' % esc(p) for p in z['places'])) for z in a['serve']['zones'])
+    label = '<p class="label">%s</p>' % esc(a['label']) if a['label'] else ''
+    wall = f'''<div class="area-wall">
+      <div class="area-copy">{label}<p class="lead">{esc(a['sub'])}</p><p class="actions">{book_link(ctx, a['btn'] or 'Book Now')}{call_link()}</p></div>
+      <figure class="poster area-photo"><div class="poster-frame">{ctx.img({'src': a['photo'], 'alt': card['title']} if isinstance(a['photo'], str) else a['photo'], lazy=False)}</div></figure>
+    </div>'''
+    body = page_top(station_sign(ctx, [('/areas/', 'Service Areas'), ('', card['title'])], a['h1'], tag(key, line_name) if key else '', platform(ctx, d, a['slug'])), wall) + f'''
+<section class="section serve-sec">
+  <div class="wrap">
+    {sign_head(a['serve']['h2'], esc(a['serve']['p']))}
+    <div class="locals locals--{key} locals--n{len(a['serve']['zones'])}">{zones}</div>
+  </div>
+</section>
+<section class="section band-black local-why">
+  <div class="wrap local-why-grid">
+    <div>{sign_head(a['why']['h3'], inv=True)}<p class="actions">{book_link(ctx, a['why']['btn'] or 'Book Now')}</p></div>
+    {reasons(ctx, a['why']['list'])}
+  </div>
+</section>
+<section class="section coverage">
+  <div class="wrap coverage-grid">
+    <div class="coverage-map">{sign_head(a['map']['h2'], esc(a['map']['p']))}{ctx.embed(a['map']['src'], 'Map of the coverage area')}</div>
+    <div class="coverage-more">{sign_head(d['areas_index']['h1'])}{area_groups(ctx, d['areas_index']['groups'], skip=a['slug'])}</div>
+  </div>
+</section>
 {cta(ctx, d['about']['cta']['h2'], btn=a['btn'] or 'Book Now')}'''
     return layout(ctx, d, a['meta'], body, '/areas/')
 
 
 def page_articles(ctx, d):
+    """The notice board: one big notice, four posters, then the rest as a two-column list, and a field that finds one."""
     ax = d['articles_index']
-    body = page_header(ctx, [('', 'Articles')], ax['h1'], ax['sub'], actions=False) + f'''
-{block(card_grid(ctx, ax['cards'], eager=3), 'articles-sec')}
-{cta(ctx, d['about']['cta']['h2'])}'''
+    items = ''.join('<li class="nb"><a href="%s"><span class="poster nb-photo"><span class="poster-frame">%s</span></span><strong class="nb-title">%s</strong><span class="nb-desc">%s</span></a></li>' % (
+        ctx.url(c['href']), ctx.img(c['img'], lazy=i > 0), esc(c['title']), esc(c['desc'])) for i, c in enumerate(ax['cards']))
+    find = '<div class="find"><label for="find">Find an article</label><input id="find" type="search" autocomplete="off" spellcheck="false" aria-controls="notices"><p class="find-count" role="status"></p></div>'
+    body = page_top(station_sign(ctx, [('', 'Articles')], ax['h1']),
+                    '<div class="intro-row"><p class="lead">%s</p>%s</div><ul class="notices" id="notices">%s</ul>' % (esc(ax['sub']), find, items)) + cta(ctx, d['about']['cta']['h2'])
     return layout(ctx, d, ax['meta'], body, '/articles/')
 
 
 def page_article(ctx, d, a):
-    """One of the 28 articles: a service notice. a['lead'], a['blocks'] = [{t: 'h2'|'h3'|'p'|'ul'|'ol'|'quote'|'img', ...}],
-    a['box'] = h3, p, btn, a['related'] = [{href, title}], a['final'] = h2, p."""
-    parts, first_img = [], True
+    """One of the 28 articles: a service notice. The white sheet hangs from the station sign; beside it the headings
+    are the stops of a small line that fills while you read (on a phone: a line under the header)."""
+    parts, stops, first_img = [], [], True
     for b in a['blocks']:
         if b['t'] == 'img':
-            parts.append('<figure class="poster poster--wide">%s</figure>' % ctx.img(b['img'], lazy=not first_img))
+            parts.append('<figure>%s</figure>' % ctx.img(b['img'], lazy=not first_img))
             first_img = False
-        elif b['t'] in ('h2', 'h3'):
-            parts.append('<%s>%s</%s>' % (b['t'], ctx.rich(b['html']), b['t']))
+        elif b['t'] == 'h2':
+            stops.append(plain(b['html']))
+            parts.append('<h2 id="stop-%d">%s</h2>' % (len(stops), ctx.rich(b['html'])))
+        elif b['t'] == 'h3':
+            parts.append('<h3>%s</h3>' % ctx.rich(b['html']))
         elif b['t'] == 'p':
             parts.append('<p>%s</p>' % ctx.rich(b['html']))
         elif b['t'] in ('ul', 'ol'):
@@ -611,146 +705,220 @@ def page_article(ctx, d, a):
         elif b['t'] == 'quote':
             parts.append('<blockquote>%s</blockquote>' % ctx.rich(b['html']))
     box = a['box'] or {'h3': 'Book Now', 'p': '', 'btn': 'Book Now'}
-    related = ''.join('<li><a href="%s"><span>%s</span>%s</a></li>' % (ctx.url(r['href']), esc(r['title']), ARROW) for r in a['related'])
+    cards = {c['href']: c for c in d['articles_index']['cards']}
+    related = ''
+    for r in a['related']:
+        c = cards.get(r['href'])
+        related += '<li class="nb"><a href="%s">%s<strong class="nb-title">%s</strong></a></li>' % (
+            ctx.url(r['href']), '<span class="poster nb-photo"><span class="poster-frame">%s</span></span>' % ctx.img(c['img']) if c else '', esc(r['title']))
     fin = a['final'] or {'h2': d['about']['cta']['h2'], 'p': ''}
-    body = page_header(ctx, [('/articles/', 'Articles'), ('', a['h1'])], a['h1'], a['lead'], actions=False) + f'''
+    toc = ''.join('<li><a href="#stop-%d"><i class="stn-dot" aria-hidden="true"></i><span>%s</span></a></li>' % (i + 1, esc(t)) for i, t in enumerate(stops))
+    body = page_top(station_sign(ctx, [('/articles/', 'Articles')], a['h1']), cls='station--notice') + f'''
 <div class="article-layout wrap">
-  <article class="prose notice">{''.join(parts)}</article>
-  <aside class="article-aside">
-    <div class="sign aside-box"><h2>{esc(box['h3'])}</h2><p>{ctx.rich(box['p'])}</p><p class="actions">{book_link(ctx, box['btn'] or 'Book Now')}{call_link()}</p></div>
-    {'<nav class="aside-nav" aria-label="Keep reading"><h2>Keep Reading</h2><ul>%s</ul></nav>' % related if related else ''}
-  </aside>
+  <article class="prose">
+    <p class="prose-lead">{esc(a['lead'])}</p>
+    {''.join(parts)}
+  </article>
+  <div class="article-aside">
+    <nav class="toc" aria-label="In this article"><h2>In this article</h2><ol>{toc}</ol></nav>
+    <aside class="sign aside-box"><h2>{esc(box['h3'])}</h2><p>{ctx.rich(box['p'])}</p><p class="actions">{book_link(ctx, box['btn'] or 'Book Now')}{call_link()}</p></aside>
+  </div>
 </div>
+{'<section class="section keep"><div class="wrap">%s<ul class="keep-list">%s</ul></div></section>' % (sign_head('Keep Reading', dir='', extra='<p class="sec-more">%s</p>' % more_link(ctx, '/articles/', 'All articles')), related) if related else ''}
 {cta(ctx, fin['h2'], fin['p'])}'''
     return layout(ctx, d, a['meta'], body, '/articles/')
 
 
 def page_about(ctx, d):
+    """The van as a full-width poster with the figures under it, the story beside the way they work, the timetable."""
     ab = d['about']
+    rows = ab['details']['rows']
+    hours = ''.join('<li><b>%s:</b> <span>%s</span></li>' % tuple(esc(t.strip()) for t in x.split(':', 1)) for x in rows[0][1].split('·')).replace('</li><li>', '<span class="sr-only"> · </span></li><li>')
 
     def cell(v):
         if '@' in v:
             return '<a href="mailto:%s">%s</a>' % (esc(v), esc(v))
         if v.startswith('347'):
             return '<a href="%s">%s</a>' % (TEL, esc(v))
-        return esc(v)
-    rows = '<dl class="details">%s</dl>' % ''.join('<div><dt>%s</dt><dd>%s</dd></div>' % (esc(r[0]), cell(r[1])) for r in ab['details']['rows'])
+        return '<span>%s</span>' % esc(v)
+    details = ''.join('<div><dt>%s</dt><dd>%s</dd></div>' % (esc(r[0]), cell(r[1])) for r in rows[1:])
     story = ''.join('<p>%s</p>' % ctx.rich(p) for p in ab['story'][:-1])
-    body = page_header(ctx, [('', 'About')], ab['h1'], ab['sub'], photo=ab['img'], wide=True) + f'''
-{block(stat_list([(n['value'], n['label']) for n in ab['numbers']]))}
-{block('<div class="prose-block story">%s<p class="callout"><strong>%s</strong> %s</p></div>' % (story, esc(ab['card']['h3']), esc(ab['card']['p'])))}
-{section(ab['way']['h2'], check_list(ctx, ab['way']['list']) + '<p class="actions">%s</p>' % book_link(ctx))}
-{section(ab['details']['h2'], rows)}
+    body = page_top(station_sign(ctx, [('', 'About')], ab['h1']), f'''{intro_row(ctx, ab['sub'])}
+    <figure class="poster van"><div class="poster-frame">{ctx.img(ab['img'], lazy=False)}</div>
+      <figcaption class="van-cap"><p><strong>{esc(ab['card']['h3'])}</strong> {esc(ab['card']['p'])}</p>{stat_list([(n['value'], n['label']) for n in ab['numbers']], 'plates--van')}</figcaption></figure>''') + f'''
+<section class="section">
+  <div class="wrap story-grid">
+    <div class="story">{story}</div>
+    <div class="story-way">{sign_head(ab['way']['h2'])}{check_list(ctx, ab['way']['list'])}<p class="actions">{book_link(ctx)}</p></div>
+  </div>
+</section>
+<section class="section band-black timetable-sec">
+  <div class="wrap">
+    {sign_head(ab['details']['h2'], inv=True)}
+    <div class="timetable">
+      <div class="tt-hours"><h3>{esc(rows[0][0])}</h3><ul>{hours}</ul></div>
+      <dl class="tt-rows">{details}</dl>
+    </div>
+  </div>
+</section>
 {cta(ctx, ab['cta']['h2'])}'''
     return layout(ctx, d, ab['meta'], body, '/about/')
 
 
 def page_faq(ctx, d):
     f = d['faq']
-    body = page_header(ctx, [('', 'FAQ')], f['h1'], f['sub'], actions=False) + f'''
-{block(faq_list(ctx, f['items'], 'faq'), 'info-sec')}
-{cta(ctx, f['cta']['h2'], f['cta']['p'], first=sign_button(ctx.url('/contact/'), 'Contact Us'))}'''
+    items = []
+    for it in f['items']:
+        a = it['a']
+        if len(a) > 2 and a[0].rstrip().endswith(':'):   # an intro line followed by its points
+            it = dict(it, a=[a[0]], points=a[1:])
+        items.append(it)
+    lst = faq_list(ctx, items, 'faq')
+    body = page_top(station_sign(ctx, [('', 'FAQ')], f['h1']), f'''<div class="info-grid info-page">
+      <div class="info-side"><p class="info-big" aria-hidden="true">i</p><p class="lead">{esc(f['sub'])}</p><p class="actions">{call_link()}</p></div>
+      {lst}
+    </div>''') + cta(ctx, f['cta']['h2'], f['cta']['p'], first=sign_button(ctx.url('/contact/'), 'Contact Us'))
     return layout(ctx, d, f['meta'], body, '/faq/')
 
 
 def page_gallery(ctx, d):
-    """44 real job photos, each with a caption, as a tiled wall. script.js opens them in the <dialog>."""
+    """44 real job photos, each with a caption, as a tiled wall with white grout. script.js opens them in the <dialog>."""
     g = d['gallery']
-    figs = ''.join('<button type="button" class="shot" aria-label="Open photo: %s">%s<span>%s</span></button>' % (esc(f['cap']), ctx.img(f['img'], lazy=i > 3), esc(f['cap'])) for i, f in enumerate(g['figs']))
-    body = page_header(ctx, [('', 'Gallery')], g['h1'], g['sub'], actions=False) + f'''
-{block('<div class="gallery">%s</div>' % figs, 'gallery-sec')}
-<section class="section band-black ba-sec">
-  <div class="wrap ba-grid">
-    <div class="ba-side">{sign_head('Before and After', dir='', inv=True)}</div>
-    {before_after(ctx, d)}
-  </div>
-</section>
-<dialog class="lightbox" aria-label="Photo"><img src="{ctx.pic(g['figs'][0]['img']['src'])}" alt=""><p></p><form method="dialog"><button class="btn btn--sm"><span>Close</span></button></form></dialog>
+    figs = ''.join('<li><button type="button" class="shot" aria-label="Open photo: %s">%s<span>%s</span></button></li>' % (esc(f['cap']), ctx.img(f['img'], lazy=i > 5), esc(f['cap'])) for i, f in enumerate(g['figs']))
+    first = g['figs'][0]
+    body = page_top(station_sign(ctx, [('', 'Gallery')], g['h1']), '<p class="lead gallery-lead">%s</p><ul class="gallery">%s</ul>' % (esc(g['sub']), figs)) + f'''
+{ba_band(ctx, d)}
+<dialog class="lightbox" aria-label="Photo">
+  <figure><div class="lightbox-frame"><img src="{ctx.pic(first['img']['src'])}" width="{first['img']['w']}" height="{first['img']['h']}" alt="{esc(first['img']['alt'])}" loading="lazy"></div>
+  <figcaption><p class="lightbox-cap" aria-live="polite">{esc(first['cap'])}</p><p class="count">Photo 1 of {len(g['figs'])}</p></figcaption></figure>
+  <div class="lightbox-keys"><button type="button" class="key lightbox-prev" aria-label="Previous photo">{arrow('w')}</button><button type="button" class="key lightbox-next" aria-label="Next photo">{ARROW}</button><button type="button" class="btn btn--plate btn--sm lightbox-close"><span>Close</span></button></div>
+</dialog>
 {cta(ctx, d['about']['cta']['h2'])}'''
     return layout(ctx, d, g['meta'], body, '/gallery/')
 
 
 def page_reviews(ctx, d):
+    """The figures in the sign itself, all ten reviews as car cards in the car, the live stand-in, the rating exit."""
     r, bk = d['reviews'], d['booking']
     rate = sign_button(r['rate']['href'], r['rate']['btn'], ext=True)
-    body = page_header(ctx, [('', 'Reviews')], r['h1'], r['sub']) + f'''
-{block(stat_list(r['stats']))}
-{section(bk['reviews']['h2'], review_list(bk['reviews']), '', esc(bk['reviews']['p']))}
-{section(r['h2'], ctx.embed(r['iframe'], 'Live Google reviews'))}
+    figures = '<dl class="figures">%s</dl>' % ''.join('<div><dt>%s</dt><dd>%s</dd></div>' % (esc(l), esc(v)) for v, l in r['stats'])
+    body = page_top(station_sign(ctx, [('', 'Reviews')], r['h1'], module=figures), intro_row(ctx, r['sub'])) + f'''
+<section class="section band-steel reviews-all">
+  <div class="wrap">
+    {sign_head(bk['reviews']['h2'], esc(bk['reviews']['p']))}
+    {review_list(bk['reviews'])}
+  </div>
+</section>
+<section class="section live-sec">
+  <div class="wrap live-grid">{sign_head(r['h2'], dir='')}{ctx.embed(r['iframe'], 'Live Google reviews')}</div>
+</section>
 {cta(ctx, r['rate']['text'][0], r['rate']['text'][1], first=rate)}'''
     return layout(ctx, d, r['meta'], body, '/reviews/')
 
 
 def page_booking(ctx, d):
-    """The booking page. Its main button must be <button type="button" data-demo-book>: the demo never books anything."""
+    """The ticket machine: three big keys, the red one first. The main button must be <button type="button"
+    data-demo-book>: the demo never books anything."""
     b = d['booking']
     import re as _re
     band = ''.join('<li>%s</li>' % esc(x) for x in _re.findall(r'<strong>(.*?)</strong>', b['band']))
-    after = f'''<p class="actions actions--alt">{wa_link('Chat on WhatsApp', b['wa'])}</p>
-      <p class="note">{esc(b['note'])}</p>
-      <p class="rating">{stars()}<span>{esc(b['rating'])}</span></p>
-      <ul class="trust">{''.join('<li>%s</li>' % esc(x) for x in b['assurances'])}</ul>'''
-    body = page_header(ctx, [('', 'Book Online')], b['h1'], b['promise'], btn=b['btn'], demo_book=True, after=after) + f'''
+    rating = '<span>%s</span><span class="sr-only"> · </span><span class="rating-n">%s</span>' % tuple(esc(x) for x in b['rating'].split(' · '))
+    machine = f'''<div class="machine">
+      <div class="machine-say"><p class="lead">{esc(b['promise'])}</p><p class="rating">{stars()}{rating}</p></div>
+      <div class="machine-keys">
+        {demo_book_button(b['btn'], 'mkey mkey--go')}
+        {call_link(cls='mkey')}
+        <a class="btn btn--plate mkey" href="{esc(b['wa'])}" target="_blank" rel="noopener"><span>Chat on WhatsApp</span>{arrow('ne')}</a>
+        <p class="note">{esc(b['note'])}</p>
+      </div>
+      <div class="machine-more">{check_list(ctx, [esc(x) for x in b['assurances']])}</div>
+    </div>'''
+    body = page_top(station_sign(ctx, [('', 'Book Online')], b['h1']), machine, 'station--machine') + f'''
 {section(b['steps']['h2'], '<div class="strip-panel">%s</div>' % step_list(b['steps']['items']), '', esc(b['steps']['p']))}
-<section class="section band-black ba-sec">
-  <div class="wrap ba-grid">
-    <div class="ba-side">{sign_head('Before and After', dir='', inv=True)}</div>
-    {before_after(ctx, d)}
+<section class="section included-sec">
+  <div class="wrap included">
+    <figure class="poster included-photo"><div class="poster-frame">{ctx.img(index_rows(d)['inspection']['img'])}</div></figure>
+    <div>{sign_head(b['included']['h2'])}<p class="lead">{esc(b['included']['p'])}</p>{check_list(ctx, b['included']['items'])}<p class="note">{esc(b['included']['note'])}</p></div>
   </div>
 </section>
-{section(b['included']['h2'], check_list(ctx, b['included']['items']) + '<p class="note">%s</p>' % esc(b['included']['note']), '', esc(b['included']['p']))}
-{section(b['reviews']['h2'], review_list(b['reviews']) + '<div class="serving"><p>Proudly serving</p><ul class="trust">%s</ul></div>' % band, '', '%s %s. %s' % (esc(b['reviews']['score']), esc(b['reviews']['count']), more_link(ctx, '/reviews/', 'Read all reviews')))}
-{section(b['faq']['h2'], faq_list(ctx, b['faq']['items'], 'booking-faq'), '', esc(b['faq']['p']), 'info-sec')}
+{ba_band(ctx, d)}
+<section class="section band-steel reviews-sec">
+  <div class="wrap"><div class="cars-head">
+    {sign_head(b['reviews']['h2'], '%s <b>%s</b> %s' % (esc(b['reviews']['p']), esc(b['reviews']['score']), esc(b['reviews']['count'])))}
+    <p class="cars-nav"><button type="button" class="key cars-prev" aria-label="Previous reviews">{arrow('w')}</button><button type="button" class="key cars-next" aria-label="Next reviews">{ARROW}</button></p>
+  </div></div>
+  {car_cards(b['reviews'])}
+  <div class="wrap serving"><p>Proudly serving</p><ul>{band}</ul>{more_link(ctx, '/reviews/', 'Read all reviews')}</div>
+</section>
+<section class="section info-sec">
+  <div class="wrap info-grid">
+    <div class="info-side">{sign_head(b['faq']['h2'], esc(b['faq']['p']), dir='')}</div>
+    {faq_list(ctx, b['faq']['items'], 'booking-faq')}
+  </div>
+</section>
 {cta(ctx, b['final']['h2'], b['final']['p'], btn=b['btn'], demo_book=True)}'''
     return layout(ctx, d, b['meta'], body)
 
 
 def page_contact(ctx, d):
-    """The contact form. The demo guard stops it from sending. Keep every field, its label and its id."""
+    """The form as a white sheet, the three other ways as signs beside it. The demo guard stops the form from
+    sending. Keep every field, its label and its id."""
     c = d['contact']
-    ways = ''.join('<div><dt>%s</dt><dd><a href="%s"%s>%s</a> <span>%s</span></dd></div>' % (
-        esc(w['label']), esc(w['href']), ' target="_blank" rel="noopener"' if w['href'].startswith('http') else '', esc(w['big']), esc(w['desc'])) for w in c['ways'])
-    body = page_header(ctx, [('', 'Contact')], c['h1'], '', actions=False) + f'''
-<section class="section contact-sec">
-  <div class="wrap contact">
-  <div>
-    <h2>{esc(c['form_h2'])}</h2><p class="lead">{esc(c['form_note'])}</p>
+    ways = ''.join('<li><a class="sign way" href="%s"%s><span class="way-label">%s</span><strong>%s</strong><span class="way-desc">%s</span>%s</a></li>' % (
+        esc(w['href']), ' target="_blank" rel="noopener"' if w['href'].startswith('http') else '', esc(w['label']), esc(w['big']).replace('@', '<wbr>@'), esc(w['desc']), arrow('ne')) for w in c['ways'])
+
+    def svc(val, slug, name):
+        return '<label><input type="checkbox" id="svc-%s" name="service" value="%s">%s <span>%s</span></label>' % (val, val, bullet(slug), name)
+    body = page_top(station_sign(ctx, [('', 'Contact')], c['h1']), f'''<div class="contact">
+    <div class="sheet">
+    <div class="sheet-head"><h2>{esc(c['form_h2'])}</h2><p>{esc(c['form_note'])}</p></div>
     <form class="form" id="contact-form" novalidate>
-      <div class="field"><label for="name">Full Name *</label><input id="name" name="name" type="text" autocomplete="name" required></div>
-      <div class="field"><label for="email">Email *</label><input id="email" name="email" type="email" autocomplete="email" required></div>
+      <div class="field field--full"><label for="name">Full Name *</label><input id="name" name="name" type="text" autocomplete="name" required></div>
       <div class="field"><label for="phone">Phone *</label><input id="phone" name="phone" type="tel" autocomplete="tel" required></div>
-      <div class="field"><label for="phone2">Confirm Phone *</label><input id="phone2" name="phone2" type="tel" required></div>
+      <div class="field"><label for="phone2">Confirm Phone *</label><input id="phone2" name="phone2" type="tel" autocomplete="off" required></div>
+      <div class="field"><label for="email">Email *</label><input id="email" name="email" type="email" autocomplete="email" required></div>
       <div class="field"><label for="zip">ZIP code *</label><input id="zip" name="zip" type="text" inputmode="numeric" autocomplete="postal-code" required></div>
       <fieldset><legend>Which service do you need? (select at least one) *</legend>
-        <label><input type="checkbox" id="svc-cleaning" name="service" value="cleaning"> <span>Dryer Vent Cleaning</span></label>
-        <label><input type="checkbox" id="svc-repair" name="service" value="repair"> <span>Repair</span></label>
-        <label><input type="checkbox" id="svc-install" name="service" value="install"> <span>New Installation</span></label>
+        {svc('cleaning', 'cleaning', 'Dryer Vent Cleaning')}
+        {svc('repair', 'repairs', 'Repair')}
+        {svc('install', 'installations', 'New Installation')}
       </fieldset>
-      <div class="field"><label for="message">How can we help? (optional)</label><textarea id="message" name="message" rows="5"></textarea></div>
+      <div class="field field--full"><label for="message">How can we help? (optional)</label><textarea id="message" name="message" rows="4"></textarea></div>
       <button class="btn btn--exit" type="submit"><span>{esc(c['submit'])}</span>{ARROW}</button>
     </form>
-  </div>
-  <div><h2>Other Ways to Reach Us</h2><dl class="ways">{ways}</dl></div>
-  </div>
-</section>
+    </div>
+    <div class="ways-col"><h2>Other Ways to Reach Us</h2><ul class="ways">{ways}</ul></div>
+  </div>''') + f'''
 {cta(ctx, c['skip'], btn=c['skip_btn'])}'''
     return layout(ctx, d, c['meta'], body, '/contact/')
 
 
 def page_thanks(ctx, d):
+    """Arrival: the three things that happen next as a strip map, the tips as three plates."""
     t = d['thanks']
-    body = page_header(ctx, [('', 'Thank You')], t['h1'], t['sub'], actions=False) + f'''
+    check = '<span class="arrived" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12.500l4.600 4.600L19 7" fill="none" stroke="currentColor" stroke-width="3.400"/></svg></span>'
+    tips = '<div class="tips">%s</div>' % reasons(ctx, t['tips']['items'])
+    body = page_top(station_sign(ctx, [('', 'Thank You')], t['h1'], check), '<div class="intro-row"><p class="lead">%s</p></div>' % esc(t['sub'])) + f'''
 {section(t['next']['h2'], '<div class="strip-panel">%s</div>' % step_list(t['next']['steps']), '', esc(t['next']['p']))}
-{section(t['tips']['h2'], check_list(ctx, t['tips']['items']), '', esc(t['tips']['p']))}
-{cta(ctx, t['help']['h'], t['help']['p'], first='<a class="btn" href="%s"><span>Call %s</span>%s</a>' % (TEL, PHONE, ARROW))}'''
+{section(t['tips']['h2'], tips, '', esc(t['tips']['p']))}
+{cta(ctx, t['help']['h'], t['help']['p'], first='<a class="btn" href="%s"><span>Call %s</span>%s</a>' % (TEL, PHONE, ARROW)).replace(call_link(), '', 1)}'''
     return layout(ctx, d, t['meta'], body)
 
 
 def page_404(ctx, d):
+    """The line that took a wrong turn: it leaves the route and runs into a buffer stop. The popular pages are the
+    stops that are still served."""
     n = d['notfound']
-    links = '<ul class="link-list">%s</ul>' % ''.join('<li><a href="%s"><span>%s</span>%s</a></li>' % (ctx.url(l['href']), esc(l['title']), ARROW) for l in n['popular']['links'])
-    after = '<p class="actions">%s%s</p>' % (sign_button(ctx.url('/'), 'Back to Home'), more_link(ctx, '/services/', 'View Services'))
-    body = page_header(ctx, [], n['h1'], n['sub'], actions=False, extra='<p class="label">Error 404</p>', after=after) + f'''
-{section(n['popular']['h2'], links, '', esc(n['popular']['p']))}
-{cta(ctx, n['strip']['h2'], n['strip']['p'], btn='Book Online Now')}'''
+    dead_end = ('<svg class="deadend" viewBox="0 0 1200 150" preserveAspectRatio="xMinYMid slice" aria-hidden="true" focusable="false">'
+                '<path d="M430 112H1200" fill="none" stroke="#fff" stroke-width="5" stroke-dasharray="5 13"/>'
+                '<path d="M0 112H290L364 38H540" fill="none" stroke="#ff6319" stroke-width="18"/>'
+                '<path d="M546 12V64" stroke="#fff" stroke-width="12"/>'
+                '<circle cx="130" cy="112" r="13" fill="#fff" stroke="#111" stroke-width="5"/><circle cx="244" cy="112" r="13" fill="#fff" stroke="#111" stroke-width="5"/></svg>')
+    links = ''.join('<li><a href="%s"><i class="stn-dot" aria-hidden="true"></i><span>%s</span>%s</a></li>' % (ctx.url(l['href']), esc(l['title']), ARROW) for l in n['popular']['links'])
+    mark = '<p class="e404"><span class="sr-only">Error </span><span class="flaps" data-flaps="404">404</span></p>'
+    wall = f'''<div class="lost">
+      <div class="lost-copy"><p class="lead">{esc(n['sub'])}</p><p class="actions">{sign_button(ctx.url('/'), 'Back to Home')}{more_link(ctx, '/services/', 'View Services')}</p></div>
+      <section class="lost-stops"><h2>{esc(n['popular']['h2'])}</h2><p>{esc(n['popular']['p'])}</p><ul>{links}</ul></section>
+    </div>'''
+    body = page_top(station_sign(ctx, [], n['h1'], mark, dead_end, 'sign--404', 'ne'), wall) + cta(ctx, n['strip']['h2'], n['strip']['p'], btn='Book Online Now')
     return layout(ctx, d, n['meta'], body)
