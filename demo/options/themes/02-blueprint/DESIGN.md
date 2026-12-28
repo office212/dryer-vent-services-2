@@ -27,11 +27,11 @@ and as the button fill with an ink border. Grid: 16px minor / 96px major lines, 
 
 | role | face | size / leading | notes |
 |---|---|---|---|
-| h1 (sheet title) | Barlow Condensed 600, caps | home: 104/1344 of the sheet width (56px on phones); inner pages clamp(44px, 6.4vw, 96px) / .92 | tracking .005em |
+| h1 (sheet title) | Barlow Condensed 600, caps | home: 116/1344 of the sheet width (15.4vw on phones); inner pages clamp(44px, 6.4vw, 96px) / .92 | tracking .005em |
 | h2 (drawing title) | Barlow Condensed 600, caps | clamp(40px, 5vw, 72px) / .95 | always sits on a 2px rule; note line under the rule |
 | h3 (item, detail title) | Barlow Condensed 600, caps | 26–34px / 1.02 | tracking .015em |
 | figures | Barlow Condensed 600 | clamp(56px, 7vw, 104px) | only inside a dimension line |
-| lead | IBM Plex Sans 400 | 20px / 1.5 (18px phones) | max 34em |
+| lead | IBM Plex Sans 400 | 20px / 1.5 (17px phones) | max 34em |
 | body | IBM Plex Sans 400 (600 for strong) | 17px / 1.6 (16px phones) | max 68ch |
 | label / sheet data | IBM Plex Mono 500, caps | 13px / 1.35, tracking .08em | never smaller than 13px |
 | buttons, nav | Barlow Condensed 700 / 600, caps | 20px / 17px, tracking .06em | |
@@ -43,7 +43,7 @@ Three families only. No italics. Numerals in tables are tabular.
 - Sheet frame: a 1px line inset `--frame` (8px phone → 24px desktop) on the left and right of every sheet; content inset `--pad` (20px → 48px).
   Max content width 1344px (1600px cap for the home sheet).
 - 12 columns, 24px gutter (4 columns, 16px on phones). Compositions are asymmetric: 4/8, 5/7, 7/5. Never three equal cards.
-- Spacing steps: 4 8 12 16 24 32 48 64 96 128. Sheet padding top/bottom clamp(56px, 8vw, 120px).
+- Spacing steps: 4 8 12 16 24 32 48 64 96 128. Sheet padding top/bottom clamp(38px, 7vw, 100px), 34px on phones.
 - Corners are square everywhere. Only balloons and detail marks are round. No shadows, no gradients, no blur.
 
 ## Components (the whole site is built from these)
@@ -94,7 +94,7 @@ Drawn in SVG by `drawings.py` (pure geometry; all lettering and balloons are HTM
   balloons), small chevrons then travel along the duct, and the key steps once through 1 to 6 so the visitor sees what it does.
 - Hover, focus or tap a balloon or the part itself: the part turns marker yellow and the legend card shows the service's real
   name, description and link. Arrow keys (and Home/End) move between balloons; the card has previous/next buttons. Over the drawing
-  the cursor is a drafting crosshair (two hairlines that follow the pointer).
+  the cursor is a drafting crosshair (two short hairlines that follow the pointer).
 - Three layouts from two drawings: ≥1280px one sheet in proportion (container units: headline top left, detail top right, section along
   the floor line that runs to the frame, legend standing on the floor); 760–1279px headline above, drawing full width with the legend
   in its upper left; phones a compact drawing (section above, detail below) at 1:1, and the legend is a swipeable row of six cards
@@ -113,9 +113,10 @@ Drawn in SVG by `drawings.py` (pure geometry; all lettering and balloons are HTM
 ## Phone behaviour
 
 - Frame 8px, content 20px, body 16px, labels 13px, tap targets at least 44px.
-- Headline in three lines at 56px, intro, Book and Call side by side, then the drawing edge to edge inside the frame.
-- Tables become stacked rows (number, item, description, thumbnail print, arrow). The two prints of a job stay side by side.
-  The job register is a 6 × 3 grid of 48px cells. Title blocks fold to two columns. Nothing depends on hover.
+- Headline in three lines (15.4vw), intro, Book and Call side by side, then the drawing edge to edge inside the frame.
+- The home sheet stays at nine screens or fewer: the service rows drop their description (it stands in the legend just above), the
+  areas sit side by side as two name columns, the field notes are a swipeable row, process drawings show their telling part beside the text. The two prints of a job stay side by side.
+  The job register is a 6 × 3 grid of 44px cells; the prints can be swiped. Title blocks fold to two columns. Nothing depends on hover.
 
 ## Files
 

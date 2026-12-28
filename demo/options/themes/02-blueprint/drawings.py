@@ -299,7 +299,7 @@ WIDE = dict(vb=(520, 40, 824, 680), floor=676, floor_from=-1400, floor_hatch=(54
             callout=(1118, 438, 40), detail=(1104, 178, 122), link=True,
             keys={1: (944, 524), 2: (842, 598), 3: (1262, 86), 4: (1284, 524), 5: (1262, 284), 6: (1296, 180)},
             labels=[('Dryer', None, None, 'c'), ('Inside', 972, 658, 'l'), ('Outside', 1338, 584, 'r'),
-                    ('Detail A / at the wall hood', 972, 292, 'r'), ('Section / dryer to outside wall / not to scale', 566, 698, 'l')],
+                    ('Detail A / at the wall hood', 972, 292, 'r'), ('Section, dryer to outside wall, not to scale', 566, 703, 'l')],
             marks=[('A', 1146.3, 466.3), ('A', None, None)])
 
 TALL = dict(vb=(0, 0, 360, 462), floor=240, floor_from=-600, floor_hatch=(6, 250), grade=188, grade_to=1000, grade_hatch=356,
@@ -308,7 +308,7 @@ TALL = dict(vb=(0, 0, 360, 462), floor=240, floor_from=-600, floor_hatch=(6, 250
             lint=(182, 256), meter=(340, 68), k=0.78,
             callout=(303, 56, 30), detail=(110, 354, 100), link=False,
             keys={1: (214, 118), 2: (206, 190), 3: (262, 272), 4: (334, 150), 5: (262, 430), 6: (322, 350)},
-            labels=[('Dryer', None, None, 'c'), ('Detail A', 228, 456, 'l')],
+            labels=[('Dryer', None, None, 'c'), ('Detail A', 284, 430, 'l')],
             marks=[('A', 324.2, 77.2), ('A', None, None)])
 
 
@@ -427,3 +427,46 @@ def crop(key):
     x, y, w, h = boxes[key]
     svg = svg.replace('viewBox="520 40 824 680"', 'viewBox="%d %d %d %d"' % (x, y, w, h), 1).replace('preserveAspectRatio="xMidYMid meet"', 'preserveAspectRatio="xMidYMid slice"', 1)
     return svg, '%d / %d' % (w, h)
+
+
+# ------------------------------------------------------------------------------------------------ process details A, B, C
+def process_details():
+    """Three detail drawings for the process: A the meter in the exhaust, B the rotary brush in the duct, C the reconnected line.
+    A and C are 260 x 190, B is 420 x 190, so that one row of them shares a height."""
+    def svg(w, cls, *parts):
+        return ('<svg class="dwg-svg dwg-part %s" viewBox="0 0 %d 190" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">%s</svg>' % (cls, w, ''.join(parts)))
+
+    # A: section at the wall, airflow measured in front of the hood
+    a = [P(hatch(34, 70, -4, 57) + hatch(34, 70, 103, 194), 'w1 ink', 300, 800),
+         P('M34 -4V57M34 103V194M70 -4V57M70 103V194', 'w3 ink', 0, 500),
+         P('M34 57H70M34 103H70', 'w1 ink', 400, 200),
+         P('M-4 62H80M-4 98H80', 'w2 ink', 200, 400), P('M80 62V98', 'w1 ink', 500, 150),
+         hood_small(70, 80, 16, 1.35, 400),
+         P('M4 80H50M128 88H150M204 88H236', 'w1 ink', 900, 300),
+         '<path class="solid fade" d="%s" style="--i:1100"/>' % (arrowhead(58, 80, 0) + arrowhead(158, 88, 0) + arrowhead(244, 88, 0)),
+         G('hot', meter(180, 88, 1.3, 600))]
+    # B: the brush turning in the duct, lint ahead of it, clean metal behind
+    y0, y1, ym = 52, 138, 95
+    bristle = ''.join('M%s %sL%s %s' % (n(x), n(y0 + 3), n(x + 9), n(y1 - 3)) for x in range(196, 262, 5))
+    wind = ''.join('M%s %sL%s %s' % (n(x), n(ym - 4), n(x + 4), n(ym + 4)) for x in range(192, 270, 8))
+    seam = ''.join('M%s %sV%sM%s %sV%s' % (n(x), n(y0 - 3), n(y1 + 3), n(x + 6), n(y0 - 3), n(y1 + 3)) for x in (58, 330))
+    b = [P('M-4 %sH424M-4 %sH424' % (n(y0), n(y1)), 'w3 ink', 0, 600), P(seam, 'w1 ink', 400, 300),
+         lint(286, 430, y0, y1, 23, 600),
+         G('hot', P('M-4 %sH188M-4 %sH188' % (n(ym - 2.6), n(ym + 2.6)), 'w2 ink', 300, 500),
+           P('M188 %sh86v10h-86z' % n(ym - 5), 'w2 ink', 600, 250), P(wind, 'w1 ink', 700, 250), P(bristle, 'w2 ink', 750, 600),
+           P('M274 %sq7 5 0 10' % n(ym - 5), 'w2 ink', 900, 120)),
+         P('M116 %sA13 25 0 1 0 118 %s' % (n(ym - 24), n(ym + 24)), 'w2 ink', 1100, 350),
+         '<path class="solid fade" d="%s" style="--i:1300"/>' % (arrowhead(126, ym + 21, -30, 11, 3.6) + arrowhead(14, 72, 180) + arrowhead(14, 118, 180)),
+         P('M22 72H48M22 118H48M72 72H98M72 118H88', 'w1 ink', 1100, 300)]
+    # C: the dryer back in place on a clamped rigid line, air leaving through the open flap
+    d, _c = dryer(14, 106, 58, 166, 138, 13, 100)
+    c = [P('M194 166H-4', 'w3 ink', 0, 400), P(ground_ticks(2, 190, 166), 'w1 ink', 400, 400),
+         P(hatch(194, 220, -4, 122) + hatch(194, 220, 154, 194), 'w1 ink', 300, 700),
+         P('M194 -4V122M194 154V194M220 -4V122M220 154V194', 'w3 ink', 0, 500), P('M194 122H220M194 154H220', 'w1 ink', 300, 200), d,
+         G('hot', P('M116 125H228M116 151H228', 'w2 ink', 600, 400), P('M228 125V151', 'w1 ink', 800, 100),
+           P('M122 122h7v32h-7z', 'w2 ink', 800, 250), P('M123.5 122v-5h4v5', 'w1 ink', 950, 100)),
+         P('M164 123.5V152.5M169 123.5V152.5', 'w1 ink', 800, 200),
+         hood_small(220, 138, 13, 0.95, 700),
+         P('M136 138H152M176 138H200', 'w1 ink', 1000, 250),
+         '<path class="solid fade" d="%s" style="--i:1150"/>' % (arrowhead(160, 138, 0) + arrowhead(209, 138, 0))]
+    return [svg(260, 'dp-a', *a), svg(420, 'dp-b', *b), svg(260, 'dp-c', *c)]

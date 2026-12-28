@@ -305,7 +305,7 @@ def keyed_drawing(ctx, rows):
         out = ''
         for text, x, y, al in info['labels']:
             parts = ''.join('<span>%s</span>' % esc(p.strip()) for p in text.split('/'))
-            out += '<span class="dwg-label on-%s al-%s" style="--x:%.2f%%;--y:%.2f%%" aria-hidden="true">%s</span>' % (which, al, x, y, parts)
+            out += '<span class="dwg-label on-%s al-%s%s" style="--x:%.2f%%;--y:%.2f%%" aria-hidden="true">%s</span>' % (which, al, ' lb-detail' if text.startswith('Detail') else '', x, y, parts)
         for text, x, y in info['marks']:
             out += '<span class="dwg-mark on-%s" style="--x:%.2f%%;--y:%.2f%%" aria-hidden="true">%s</span>' % (which, x, y, esc(text))
         return out
